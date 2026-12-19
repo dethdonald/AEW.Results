@@ -3,1356 +3,2032 @@
   "name": "Mercedes Moné",
   "sub": "AEW WOMEN'S WORLD CHAMPION",
   "url": "https://www.allelitewrestling.com/roster/116",
-  "img": "https://www.allelitewrestling.com/imgproxy/AVbzdsjeAETCmWVQwmA3HwtLn8b-K3Mp0godrafLQBI/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTAvMjMvMTgyZTM1YmUtMGQ5NS00ZjZmLTk4N2ItNzhkNzkwNTc1Nzc5LmpwZw.jpg"
+  "img": "https://www.allelitewrestling.com/imgproxy/AVbzdsjeAETCmWVQwmA3HwtLn8b-K3Mp0godrafLQBI/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTAvMjMvMTgyZTM1YmUtMGQ5NS00ZjZmLTk4N2ItNzhkNzkwNTc1Nzc5LmpwZw.jpg",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Jon Moxley",
   "sub": "AEW CONTINENTAL CHAMPION",
   "url": "https://www.allelitewrestling.com/roster/73",
-  "img": "https://www.allelitewrestling.com/imgproxy/3stSUJxccxAX5qt4r2v48jpKOtvthChe6rVYJ8diIwg/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMDgvMjEvZTI3MTk4ZGYtMjNkZS00MjI3LWI4NjYtMDQ3YjdmM2IwM2UwLmpwZw.jpg"
+  "img": "https://www.allelitewrestling.com/imgproxy/3stSUJxccxAX5qt4r2v48jpKOtvthChe6rVYJ8diIwg/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMDgvMjEvZTI3MTk4ZGYtMjNkZS00MjI3LWI4NjYtMDQ3YjdmM2IwM2UwLmpwZw.jpg",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Young Bucks",
   "sub": "AEW WORLD TAG TEAM CHAMPIONS",
   "url": "https://www.allelitewrestling.com/roster/193",
-  "img": "https://www.allelitewrestling.com/imgproxy/M0LRz6aDsOX9e4RuB4GiEO7s9ydsbmxmMYXVI3WtcDE/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTEvMDMvMThiODIyZjUtYjZiMi00MDZkLWI0MmYtNmMxNTc4NmIxMjc2LmpwZw.jpg"
+  "img": "https://www.allelitewrestling.com/imgproxy/M0LRz6aDsOX9e4RuB4GiEO7s9ydsbmxmMYXVI3WtcDE/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTEvMDMvMThiODIyZjUtYjZiMi00MDZkLWI0MmYtNmMxNTc4NmIxMjc2LmpwZw.jpg",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Darby Allin",
   "sub": "TNT CHAMPION",
   "url": "https://www.allelitewrestling.com/roster/42",
-  "img": "https://www.allelitewrestling.com/imgproxy/LADgxkqGV-JsDN39JaC4bJTcSdO_v12cfmGgYN_BgZ8/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTAvMjMvM2FmOGYxZTQtZWVjMy00ZmY3LTk1YWItNDljNTRlNjJjMjUzLmpwZw.jpg"
+  "img": "https://www.allelitewrestling.com/imgproxy/LADgxkqGV-JsDN39JaC4bJTcSdO_v12cfmGgYN_BgZ8/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTAvMjMvM2FmOGYxZTQtZWVjMy00ZmY3LTk1YWItNDljNTRlNjJjMjUzLmpwZw.jpg",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "The Dangerous New Level",
   "sub": "AEW WORLD TRIOS CHAMPIONS",
   "url": "https://www.allelitewrestling.com/roster/190",
-  "img": "https://www.allelitewrestling.com/imgproxy/ADtk5xqqeRTJjoeNLWkWextjAqh8TB0MP6nIZ8eT-WU/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMDkvMTQvMGNiZTk3ZTktM2E5ZC00NDg4LWIwYTMtODQxNWNhYjI1YmZiLmpwZw.jpg"
+  "img": "https://www.allelitewrestling.com/imgproxy/ADtk5xqqeRTJjoeNLWkWextjAqh8TB0MP6nIZ8eT-WU/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMDkvMTQvMGNiZTk3ZTktM2E5ZC00NDg4LWIwYTMtODQxNWNhYjI1YmZiLmpwZw.jpg",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Queen Aminata",
   "sub": "TBS CHAMPION",
   "url": "https://www.allelitewrestling.com/roster/141",
-  "img": "https://www.allelitewrestling.com/imgproxy/CqgYYymqGLnwmZneFu7msj0V1UZ85pOH27V8ua3IuNE/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTEvMjUvM2YyMTU0MTUtYjU3ZC00ZjNlLWFhNzUtZTRlYTExMWQzZWI1LmpwZw.jpg"
+  "img": "https://www.allelitewrestling.com/imgproxy/CqgYYymqGLnwmZneFu7msj0V1UZ85pOH27V8ua3IuNE/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTEvMjUvM2YyMTU0MTUtYjU3ZC00ZjNlLWFhNzUtZTRlYTExMWQzZWI1LmpwZw.jpg",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Kazuchika Okada",
   "sub": "AEW INTERNATIONAL CHAMPION",
   "url": "https://www.allelitewrestling.com/roster/82",
-  "img": "https://www.allelitewrestling.com/imgproxy/8sa63IkupuhMw5mwL7Qr2Ef1bKRATbwYGKnOZueUsGc/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMDkvMTQvNTU4ODg5ZTMtZjc4My00MDk4LTg1OTgtYjYwNmNlNDBjMGJjLmpwZw.jpg"
+  "img": "https://www.allelitewrestling.com/imgproxy/8sa63IkupuhMw5mwL7Qr2Ef1bKRATbwYGKnOZueUsGc/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMDkvMTQvNTU4ODg5ZTMtZjc4My00MDk4LTg1OTgtYjYwNmNlNDBjMGJjLmpwZw.jpg",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Ilja Dragunov",
   "sub": "AEW NATIONAL CHAMPION",
   "url": "https://www.allelitewrestling.com/roster/197",
-  "img": "https://www.allelitewrestling.com/imgproxy/0dfhanXoXby3netKFOijpSAk3cWCbwktl_SSq3DR8CI/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTIvMTcvZGFmMzY4ODQtODM1NS00N2VkLWJmNGMtZGM5ZDJmYTNhMTc3LmpwZw.jpg"
+  "img": "https://www.allelitewrestling.com/imgproxy/0dfhanXoXby3netKFOijpSAk3cWCbwktl_SSq3DR8CI/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTIvMTcvZGFmMzY4ODQtODM1NS00N2VkLWJmNGMtZGM5ZDJmYTNhMTc3LmpwZw.jpg",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Wrathlander",
   "sub": "AEW WOMEN'S WORLD TAG TEAM CHAMPIONS",
   "url": "https://www.allelitewrestling.com/roster/296",
-  "img": "https://www.allelitewrestling.com/imgproxy/sj5bMLaNGOQRA_SCvvuUvaLKzimEnwzoNU0wgn_WlE4/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTEvMjUvNmNmMzNlMTQtMGYyNi00M2MyLTk4ZmEtNjQ4YTljZWE0MGIzLmpwZw.jpg"
+  "img": "https://www.allelitewrestling.com/imgproxy/sj5bMLaNGOQRA_SCvvuUvaLKzimEnwzoNU0wgn_WlE4/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTEvMjUvNmNmMzNlMTQtMGYyNi00M2MyLTk4ZmEtNjQ4YTljZWE0MGIzLmpwZw.jpg",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "AR Fox",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/15",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Aaron Solo",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/2",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Ace Austin",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/3",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Action Andretti",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/4",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Adam Cole",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/5",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Adam Page",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/186",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Adam Copeland",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/192",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": []
  },
  {
   "name": "Alec Price",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/6",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Alex Reynolds",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/7",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Alex Shelley",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/8",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Alex Windsor",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/9",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Alex Marvez",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/264",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Broadcast Team"
+  ]
  },
  {
   "name": "Alicia Atout",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/275",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Broadcast Team"
+  ]
  },
  {
   "name": "Alvaro Riojas",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/276",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Broadcast Team"
+  ]
  },
  {
   "name": "Andrade El Idolo",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/10",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Angelico",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/11",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Angelo Parker",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/12",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Anna Jay",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/13",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Anthony Bowens",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/14",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Anthony Ogogo",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/187",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Ariel Levy",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/277",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Broadcast Team"
+  ]
  },
  {
   "name": "Ariya Daivari",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/17",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Arkady Aura",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/278",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Broadcast Team"
+  ]
  },
  {
   "name": "Athena",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/16",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Aubrey Edwards",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/265",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Referees"
+  ]
  },
  {
   "name": "Austin Gunn",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/18",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Austin Creed",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/195",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Bandido",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/19",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Big Boom AJ",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/297",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Billy Gunn",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/188",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Bishop Kaun",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/21",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Blake Christian",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/22",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Bobby Lashley",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/23",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Bobby Cruise",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/279",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Broadcast Team"
+  ]
  },
  {
   "name": "Brandon Cutler",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/24",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Brandon Martinez",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/269",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Referees"
+  ]
  },
  {
   "name": "Brian Cage",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/25",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Britt Baker D.M.D",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/26",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Brody King",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/27",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Bryan Keith",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/28",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Bryan Danielson",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/291",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Broadcast Team"
+  ]
  },
  {
   "name": "Bryce Remsburg",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/270",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Referees"
+  ]
  },
  {
   "name": "Buddy Matthews",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/29",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Caprice Coleman",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/293",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Broadcast Team"
+  ]
  },
  {
   "name": "Carlie Bravo",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/30",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Carlos Cabrera",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/280",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Broadcast Team"
+  ]
  },
  {
   "name": "Cash Wheeler",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/31",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Chris Jericho",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/32",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Chris Sabin",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/33",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Christian Cage",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/34",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Christopher Daniels",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/266",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Coaches"
+  ]
  },
  {
   "name": "Chuck Taylor",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/35",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Clark Connors",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/36",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Claudio Castagnoli",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/37",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Colt Cabana",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/38",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Colten Gunn",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/39",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Dani Luna",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/198",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Daniel Garcia",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/40",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Dante Martin",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/41",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Darius Martin",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/43",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "David Finlay",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/44",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Dax Harwood",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/45",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Deonna Purrazzo",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/46",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Dezmond Xavier",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/47",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Diamante",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/48",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Don Callis",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/298",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Dralistico",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/49",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Drew Kasper",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/294",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Dustin Rhodes",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/50",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Eddie Kingston",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/51",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "El Clon",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/52",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Emi Sakura",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/53",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Evil Uno",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/54",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Excalibur",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/281",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Broadcast Team"
+  ]
  },
  {
   "name": "Gabe Kidd",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/55",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Griff Garrison",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/56",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "HOOK",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/61",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Harley Cameron",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/57",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Hechicero",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/58",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Hikaru Shida",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/59",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Hologram",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/60",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Hyan",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/62",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Ian Riccaboni",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/282",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Broadcast Team"
+  ]
  },
  {
   "name": "Isiah Kassidy",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/63",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Jack Perry",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/64",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Jacob Kasper",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/295",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Jake Doyle",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/65",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "James Drake",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/66",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Jamie Hayter",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/67",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Jay Lethal",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/68",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Jay White",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/69",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Jeff Jarrett",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/70",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Jerry Lynn",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/267",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Coaches"
+  ]
  },
  {
   "name": "Jim Ross",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/283",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Broadcast Team"
+  ]
  },
  {
   "name": "John Silver",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/71",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Johnny TV",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/72",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Jordan Oliver",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/74",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Josh Alexander",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/75",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Josh Woods",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/76",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Juice Robinson",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/77",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Julia Hart",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/78",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Justin Roberts",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/284",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Broadcast Team"
+  ]
  },
  {
   "name": "Kamille",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/79",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Karen Jarrett",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/80",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Katsuyori Shibata",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/81",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Keith Lee",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/83",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Kenny Omega",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/84",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Kevin Knight",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/85",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Kip Sabian",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/86",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Kofi",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/194",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Komander",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/87",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Konosuke Takeshita",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/88",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Kota Ibushi",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/89",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Kris Statlander",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/90",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Kyle Fletcher",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/91",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Kyle O'Reilly",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/92",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Lance Archer",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/93",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Lee Johnson",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/94",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Lee Moriarty",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/95",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Leila Grey",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/96",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Lena Kross",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/97",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Lexy Nair",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/285",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Broadcast Team"
+  ]
  },
  {
   "name": "Lio Rush",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/98",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Luchasaurus",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/99",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Luther",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/100",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "MJF",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/122",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "MVP",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/126",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Madison Rayne",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/101",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Coaches"
+  ]
  },
  {
   "name": "Mansoor",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/102",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Marina Shafir",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/103",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Mark Briscoe",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/104",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Mark Davis",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/105",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Mark Sterling",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/106",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Marq Quen",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/107",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Mason Madden",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/109",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Matt Menard",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/110",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Matt Sydal",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/111",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Matt Jackson",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/112",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Maya World",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/114",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Megan Bayne",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/115",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Michael Nakazawa",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/117",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Mick Foley",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/286",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Broadcast Team"
+  ]
  },
  {
   "name": "Mike Bailey",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/118",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Mike Bennett",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/119",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Mike Posey",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/271",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Referees"
+  ]
  },
  {
   "name": "Mina Shirakawa",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/120",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Mother Wayne",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/123",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Mr. Brodie Lee",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/124",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Mr. Brodie Lee Jr",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/125",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Myron Reed",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/127",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Máscara Dorada",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/108",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Místico",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/121",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Nick Jackson",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/128",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Nick Wayne",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/130",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Nigel McGuinness",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/287",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Broadcast Team"
+  ]
  },
  {
   "name": "Nyla Rose",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/131",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Orange Cassidy",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/132",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Ortiz",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/133",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "PAC",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/134",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Pat Buck",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/268",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Coaches"
+  ]
  },
  {
   "name": "Paul Wight",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/135",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Broadcast Team"
+  ]
  },
  {
   "name": "Paul Turner",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/272",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Referees"
+  ]
  },
  {
   "name": "Penelope Ford",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/136",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Persephone",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/137",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Peter Avalon",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/138",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Preston Vance",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/139",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Prince Nana",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/140",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "QT Marshall",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/331",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "RJ City",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/292",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Broadcast Team"
+  ]
  },
  {
   "name": "Rebel",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/142",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Red Velvet",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/143",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Renee Paquette",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/288",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Broadcast Team"
+  ]
  },
  {
   "name": "Rick Knox",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/273",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Referees"
+  ]
  },
  {
   "name": "Ricochet",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/144",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Riho",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/145",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Rocky Romero",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/146",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Roderick Strong",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/147",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Ruby Soho",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/148",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Rush",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/149",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Sammy Guevara",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/150",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Samoa Joe",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/151",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Satnam Singh",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/152",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Scorpio Sky",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/153",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Serena Deeb",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/154",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Serpentico",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/155",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Shane Taylor",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/156",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Shawn Dean",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/157",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Shelton Benjamin",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/158",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Skye Blue",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/159",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Sonjay Dutt",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/160",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Stephon Smith",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/274",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Referees"
+  ]
  },
  {
   "name": "Steven Borden",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/231",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Sting",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/161",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Stokely",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/162",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Swerve Strickland",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/163",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Taz",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/289",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Broadcast Team"
+  ]
  },
  {
   "name": "The Beast Mortos",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/166",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "The Blade",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/167",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "The Butcher",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/168",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Thekla",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/169",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Thunder Rosa",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/170",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Toa Liona",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/171",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Tommaso Ciampa",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/172",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Toni Storm",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/173",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Tony Nese",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/174",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Tony Schiavone",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/290",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Broadcast Team"
+  ]
  },
  {
   "name": "Trent Beretta",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/175",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Truth Magnum",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/176",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Turbo Floyd",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/177",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Wardlow",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/178",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Wheeler Yuta",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/179",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Will Ospreay",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/180",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Willow Nightingale",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/181",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Yuka Sakazaki",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/182",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  },
  {
   "name": "Zachary Wentz",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/183",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Zack Gibson",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/184",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Men"
+  ]
  },
  {
   "name": "Zayda Steel",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/185",
-  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+  "img": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "cats": [
+   "Women"
+  ]
  }
 ]

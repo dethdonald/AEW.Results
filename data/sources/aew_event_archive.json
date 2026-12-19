@@ -1,0 +1,320 @@
+{
+ "1": null,
+ "2": null,
+ "3": null,
+ "4": null,
+ "5": null,
+ "6": null,
+ "7": null,
+ "8": {
+  "name": "AEW: WrestleDream",
+  "date": "2026-10-17",
+  "start_utc": "2026-10-17T23:00:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/8",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "Addition Financial Arena"
+ },
+ "9": {
+  "name": "AEW: Full Gear",
+  "date": "2026-11-14",
+  "start_utc": "2026-11-14T23:00:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/9",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "Mortgage Matchup Center"
+ },
+ "10": null,
+ "11": null,
+ "12": null,
+ "13": null,
+ "14": null,
+ "15": null,
+ "16": null,
+ "17": {
+  "name": "AEW Dynamite: Cleveland",
+  "date": "2026-10-14",
+  "start_utc": "2026-10-15T02:30:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/17",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "Wolstein Center"
+ },
+ "18": {
+  "name": "AEW Dynamite: Coral Gables",
+  "date": "2026-10-21",
+  "start_utc": "2026-10-21T23:30:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/18",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "Watsco Center"
+ },
+ "19": {
+  "name": "AEW Collision: Winston-Salem",
+  "date": "2026-10-24",
+  "start_utc": "2026-10-24T23:30:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/19",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "LJVM Coliseum"
+ },
+ "20": {
+  "name": "AEW Fright Night: Dynamite & Collision",
+  "date": "2026-10-28",
+  "start_utc": "2026-10-28T23:30:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/20",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "Chaifetz Arena"
+ },
+ "21": {
+  "name": "AEW Blood & Guts",
+  "date": "2026-11-04",
+  "start_utc": "2026-11-05T00:30:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/21",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "VyStar Veterans Memorial Arena"
+ },
+ "22": {
+  "name": "AEW Dynamite: Denver",
+  "date": "2026-11-18",
+  "start_utc": "2026-11-19T00:30:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/22",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "Mission Ballroom"
+ },
+ "23": {
+  "name": "AEW Collision: Green Bay",
+  "date": "2026-11-21",
+  "start_utc": "2026-11-22T00:30:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/23",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "Resch Center"
+ },
+ "24": {
+  "name": "AEW Dynasty",
+  "date": "2027-02-07",
+  "start_utc": "2027-02-07T17:00:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/24",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "M&S Bank Arena"
+ },
+ "25": {
+  "name": "AEW Dynamite/Collision: London",
+  "date": "2027-02-10",
+  "start_utc": "2027-02-10T17:00:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/25",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "The O2"
+ },
+ "26": {
+  "name": "AEW Dynamite/Collision: Holiday Bash",
+  "date": "2026-12-23",
+  "start_utc": "2026-12-24T01:30:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/26",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "Wintrust Arena"
+ },
+ "27": {
+  "name": "AEW: Worlds End",
+  "date": "2026-12-19",
+  "start_utc": "2026-12-20T00:00:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/27",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "Target Center"
+ },
+ "28": {
+  "name": "AEW Dynamite/Collision: Winter Is Coming",
+  "date": "2026-12-09",
+  "start_utc": "2026-12-10T00:30:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/28",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "Arena Monterrey"
+ },
+ "29": {
+  "name": "ROH: Final Battle",
+  "date": "2026-12-04",
+  "start_utc": "2026-12-05T00:00:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/29",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "Boeing Center at Tech Port"
+ },
+ "30": {
+  "name": "AEW Collision: San Antonio",
+  "date": "2026-12-05",
+  "start_utc": "2026-12-06T00:00:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/30",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "Boeing Center at Tech Port"
+ },
+ "31": {
+  "name": "AEW Dynamite/Collision: Laredo",
+  "date": "2026-12-02",
+  "start_utc": "2026-12-03T00:30:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/31",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "Sames Auto Arena"
+ },
+ "32": {
+  "name": "AEW Dynamite/Collision: Omaha",
+  "date": "2026-11-25",
+  "start_utc": "2026-11-26T00:30:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/32",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "LFCU Arena"
+ },
+ "33": {
+  "name": "AEW Dynamite/Collision: West Valley City",
+  "date": "2026-11-11",
+  "start_utc": "2026-11-12T00:30:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/33",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "Maverik Center"
+ },
+ "34": {
+  "name": "AEW Collision: Chris Jericho's Rock N' Wrestling Rager",
+  "date": "2026-11-07",
+  "start_utc": "2026-11-07T22:58:44.000000Z",
+  "url": "https://www.allelitewrestling.com/events/34",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "Norwegian Jewel"
+ },
+ "35": {
+  "name": "ROH HonorClub Taping",
+  "date": "2026-11-03",
+  "start_utc": "2026-11-03T21:30:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/35",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "WJCT Studios"
+ },
+ "36": {
+  "name": "AEW Dynamite: New Year's Smash",
+  "date": "2027-01-01",
+  "start_utc": "2027-01-01T20:30:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/36",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "Gateway Arena"
+ },
+ "37": {
+  "name": "AEW Collision: New Year's Smash",
+  "date": "2027-01-02",
+  "start_utc": "2027-01-03T00:30:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/37",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "Gateway Arena"
+ },
+ "38": {
+  "name": "AEW Dynamite/Collision: Oklahoma City",
+  "date": "2026-12-16",
+  "start_utc": "2026-12-17T00:30:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/38",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "OG&E Coliseum"
+ },
+ "39": {
+  "name": "AEW Dynamite: Cedar Park",
+  "date": "2027-01-06",
+  "start_utc": "2027-01-07T00:30:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/39",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "H-E-B Center"
+ },
+ "40": {
+  "name": "AEW Collision: Arlington",
+  "date": "2027-01-09",
+  "start_utc": "2027-01-10T00:30:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/40",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "Arlington Expo Center"
+ },
+ "41": {
+  "name": "AEW Dynamite: Hidalgo",
+  "date": "2027-01-13",
+  "start_utc": "2027-01-14T00:30:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/41",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "Payne Arena"
+ },
+ "42": {
+  "name": "AEW Collision: Arlington",
+  "date": "2027-01-16",
+  "start_utc": "2027-01-17T00:30:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/42",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "Arlington Expo Center"
+ },
+ "43": {
+  "name": "AEW Dynamite: Maximum Carnage",
+  "date": "2027-01-20",
+  "start_utc": "2027-01-21T00:30:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/43",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "UNO Lakefront Arena"
+ },
+ "44": {
+  "name": "AEW Collision: Arlington",
+  "date": "2027-01-23",
+  "start_utc": "2027-01-24T00:30:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/44",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "Arlington Expo Center"
+ },
+ "45": {
+  "name": "AEW Dynamite: Tucson",
+  "date": "2027-01-27",
+  "start_utc": "2027-01-28T00:30:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/45",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "Tucson Arena"
+ },
+ "46": {
+  "name": "AEW Dynamite/Collision: Sugar Land",
+  "date": "2027-02-03",
+  "start_utc": "2027-02-04T00:30:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/46",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "Smart Financial Centre"
+ },
+ "47": null,
+ "48": null,
+ "49": null,
+ "50": null,
+ "51": null,
+ "52": null,
+ "53": null,
+ "54": null,
+ "55": null,
+ "56": null,
+ "57": null,
+ "58": null,
+ "59": null,
+ "60": null,
+ "61": null,
+ "62": null,
+ "63": null,
+ "64": null,
+ "65": null,
+ "66": null,
+ "67": null,
+ "68": null,
+ "69": null,
+ "70": null,
+ "71": null,
+ "72": null,
+ "73": null,
+ "74": null,
+ "75": null,
+ "76": null,
+ "77": null,
+ "78": null,
+ "79": {
+  "name": "ROH HonorClub Taping",
+  "date": "2026-12-13",
+  "start_utc": "2026-12-13T19:30:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/79",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "WJCT Studios"
+ },
+ "80": {
+  "name": "AEW Revolution",
+  "date": "2027-04-10",
+  "start_utc": "2027-04-10T23:00:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/80",
+  "poster": "https://www.allelitewrestling.com/img/aew-logo.webp",
+  "venue": "SoFi Stadium"
+ }
+}
