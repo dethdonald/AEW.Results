@@ -450,7 +450,10 @@ def build_all():
     w_rivals, w_feuds = rivalry_tables(meet, up_pairs, today)
     t_rivals, t_feuds = rivalry_tables({k: v for k, v in tmeet.items() if k[0] in teams_out and k[1] in teams_out},
                                        up_team_pairs, today)
-    _save(DATA / "feuds.json", {"wrestlers": w_feuds[:40], "teams": t_feuds[:20]})
+    all_time = sorted(({"a": a_, "b": r["id"], "n": r["n"], "singles": r["singles"], "rec": r["rec"], "last": r["last"]}
+                       for a_, rs in w_rivals.items() for r in rs if a_ < r["id"] and r["n"] >= 3),
+                      key=lambda x: -(x["n"] + x["singles"]))[:90]
+    _save(DATA / "feuds.json", {"wrestlers": w_feuds[:40], "teams": t_feuds[:20], "rivalries": all_time})
     for k, t in teams_out.items():
         t["rivals"] = t_rivals.get(k, [])[:6]
     for wid in list(rec):
@@ -474,4 +477,8 @@ def build_all():
         st = status_src.get(p["t"]) if wiki.is_person(p) else None
         if st:
             status.setdefault(slugify(p["t"]), st)
+    for k in list(status):
+        died, last = status[k].get("died"), (wrestlers.get(k) or [None] * 6)[5]
+        if died and last and last > died:  # appeared after this "death": the Wikipedia match is someone else
+            del status[k]
     _save(DATA / "status.json", {k: v for k, v in status.items() if k in wrestlers})

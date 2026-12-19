@@ -102,10 +102,90 @@ function feudCard(f, team) {
     ${f.next ? `<div class="small" style="margin-top:4px"><span class="chip PPV">Next</span> <a href="#/upcoming">${esc(f.next.event)}</a> · ${fmtDate(f.next.date)}</div>` : `<div class="muted small">Last met ${fmtDate(f.last)}</div>`}</div>`;
 }
 
-function feudsView() {
+function loadD3() {
+  if (window.d3) return Promise.resolve(window.d3);
+  return D.d3 ||= new Promise((ok, fail) => {
+    const sc = document.createElement('script');
+    sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js';
+    sc.onload = () => ok(window.d3); sc.onerror = fail;
+    document.head.appendChild(sc);
+  });
+}
+
+function graphData(mode) {
+  const links = [], seen = new Set();
+  if (mode === 'rivalries') {
+    for (const r of D.feuds.rivalries || []) links.push({ source: r.a, target: r.b, w: r.n, hot: false, label: `${r.n} matches` });
+  } else {
+    for (const f of D.feuds.wrestlers) for (const a of f.A) for (const b of f.B) {
+      const k = [a, b].sort().join('|');
+      if (seen.has(k)) continue;
+      seen.add(k);
+      links.push({ source: a, target: b, w: f.recent + 1, hot: !!f.next, label: f.next ? `next: ${f.next.event}` : `${f.recent} recent` });
+    }
+  }
+  const deg = {};
+  for (const l of links) { deg[l.source] = (deg[l.source] || 0) + l.w; deg[l.target] = (deg[l.target] || 0) + l.w; }
+  const nodes = Object.keys(deg).map(id => ({ id, deg: deg[id] }));
+  return { nodes, links };
+}
+
+async function drawGraph(mode) {
+  const box = document.getElementById('graph');
+  if (!box) return;
+  let d3;
+  try { d3 = await loadD3(); } catch { box.innerHTML = '<div class="empty">Couldn\'t load the graph.</div>'; return; }
+  const { nodes, links } = graphData(mode);
+  if (!nodes.length) { box.innerHTML = '<div class="empty">No feuds right now.</div>'; return; }
+  box.innerHTML = '';
+  const W = box.clientWidth || 360, H = Math.max(440, Math.min(900, nodes.length * 16));
+  const rOf = n => 12 + Math.min(14, Math.sqrt(n.deg) * 3.2);
+  const svg = d3.select(box).append('svg').attr('viewBox', [0, 0, W, H]).attr('width', '100%').attr('height', H);
+  const defs = svg.append('defs');
+  const g = svg.append('g');
+  svg.call(d3.zoom().scaleExtent([0.4, 4]).on('zoom', ev => g.attr('transform', ev.transform)));
+  const link = g.append('g').selectAll('line').data(links).join('line')
+    .attr('class', d => 'edge' + (d.hot ? ' hot' : '')).attr('stroke-width', d => 1 + Math.min(6, d.w * 0.9));
+  const node = g.append('g').selectAll('g').data(nodes).join('g').attr('class', 'node')
+    .on('click', (ev, d) => { location.hash = `#/w/${d.id}`; });
+  node.each(function (d) {
+    const el = d3.select(this), r = rOf(d), p = D.portrait[d.id], cid = 'c-' + d.id.replace(/[^a-z0-9]/gi, '');
+    defs.append('clipPath').attr('id', cid).append('circle').attr('r', r);
+    el.append('circle').attr('r', r + 2).attr('class', 'ring');
+    el.append('text').attr('class', 'ini').attr('dy', '0.35em').text(initials(name(d.id)));
+    if (p?.img) el.append('image').on('error', function () { this.remove(); }).attr('href', p.img).attr('x', -r).attr('y', -r).attr('width', r * 2).attr('height', r * 2)
+      .attr('preserveAspectRatio', 'xMidYMin slice').attr('clip-path', `url(#${cid})`).attr('referrerpolicy', 'no-referrer');
+    el.append('text').attr('class', 'lbl').attr('y', r + 12).text(name(d.id));
+  });
+  node.call(d3.drag()
+    .on('start', (ev, d) => { if (!ev.active) sim.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; })
+    .on('drag', (ev, d) => { d.fx = ev.x; d.fy = ev.y; })
+    .on('end', (ev, d) => { if (!ev.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }));
+  const sim = d3.forceSimulation(nodes)
+    .force('link', d3.forceLink(links).id(d => d.id).distance(d => 70 + 40 / d.w).strength(0.6))
+    .force('charge', d3.forceManyBody().strength(-220))
+    .force('collide', d3.forceCollide().radius(d => rOf(d) + 14))
+    .force('x', d3.forceX(W / 2).strength(0.06)).force('y', d3.forceY(H / 2).strength(0.08))
+    .on('tick', () => {
+      for (const d of nodes) {  // keep everyone inside the box
+        const r = rOf(d) + 4;
+        d.x = Math.max(r + 20, Math.min(W - r - 20, d.x));
+        d.y = Math.max(r + 4, Math.min(H - r - 14, d.y));
+      }
+      link.attr('x1', d => d.source.x).attr('y1', d => d.source.y).attr('x2', d => d.target.x).attr('y2', d => d.target.y);
+      node.attr('transform', d => `translate(${d.x},${d.y})`);
+    });
+}
+
+function feudsView(_, q) {
+  const mode = q.g === 'rivalries' ? 'rivalries' : 'feuds';
   $app.innerHTML = `<h1>Feuds</h1><div class="muted small">Worked out from the results: people who keep facing each other at PPVs, or have a rematch booked.</div>
+    <div class="chips" style="margin-top:10px"><a href="#/feuds" class="${mode === 'feuds' ? 'on' : ''}">Active feuds</a><a href="#/feuds?g=rivalries" class="${mode === 'rivalries' ? 'on' : ''}">All-time rivalries</a></div>
+    <div id="graph" class="graph"><div class="loading">Drawing…</div></div>
+    <div class="muted small">${mode === 'feuds' ? 'Thicker lines = more recent meetings. Gold = rematch already booked.' : 'Pairs with 3+ PPV matches. Thicker lines = more meetings.'} Drag to move, pinch to zoom, tap a wrestler to open them.</div>
     <h2>Singles &amp; groups</h2>${D.feuds.wrestlers.slice(0, 25).map(f => feudCard(f, false)).join('') || '<div class="empty">None right now.</div>'}
     <h2>Tag teams &amp; factions</h2>${D.feuds.teams.slice(0, 12).map(f => feudCard(f, true)).join('') || '<div class="empty">None right now.</div>'}`;
+  drawGraph(mode);
 }
 
 function home() {

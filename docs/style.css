@@ -152,3 +152,10 @@ select { font: inherit; color: var(--text); background: var(--panel); border: 1p
 .feudfaces .faceset .mini + .mini { margin-left: -8px; }
 .feudnames { font-weight: 600; margin-bottom: 2px; }
 .feudnames a { border-bottom: 1px dotted var(--gold-dim); }
+.graph { background: radial-gradient(100% 100% at 50% 0%, #1b1a14 0%, var(--panel) 70%); border: 1px solid var(--line); border-radius: var(--radius); margin: 6px 0 6px; overflow: hidden; touch-action: none; }
+.graph .edge { stroke: #f0616d; stroke-opacity: .45; }
+.graph .edge.hot { stroke: var(--gold); stroke-opacity: .9; }
+.graph .ring { fill: var(--panel2); stroke: var(--gold-dim); stroke-width: 1.5; }
+.graph .node { cursor: pointer; }
+.graph .ini { fill: var(--gold); font: 600 11px Oswald, sans-serif; text-anchor: middle; }
+.graph .lbl { fill: var(--text); font: 500 10px Inter, sans-serif; text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
