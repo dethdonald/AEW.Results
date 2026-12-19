@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 
 from scraper import aewresults, wiki
-from scraper.aew import parse_aew_events, parse_aew_roster, parse_aew_roster_categories
+from scraper.aew import parse_aew_events, parse_aew_roster, parse_aew_roster_categories, parse_aew_roster_data
 
 FX = Path(__file__).parent / "fixtures"
 
@@ -140,7 +140,7 @@ def test_aew_events():
 
 def test_aew_roster():
     r = parse_aew_roster(load("aew_roster.html"))
-    assert len(r) == 1 and r[0]["name"] == "Darby Allin" and r[0]["img"].endswith("480b.jpg")
+    assert len(r) == 1 and r[0]["name"] == "Darby Allin" and r[0]["img"] is None  # lazy placeholder ignored
 
 
 def test_aew_roster_categories():
@@ -161,3 +161,9 @@ def test_renamed_wrestlers_share_one_id():
     assert slug_of("Hangman Page", "Hangman Page") == "adam-page"
     assert slug_of("Kofi", "Kofi") == "kofi"
     assert wiki.is_person(people["Hangman Page"]) and not wiki.is_person(people["Kofi"])
+
+
+def test_aew_roster_photos_from_page_data():
+    d = parse_aew_roster_data(load("aew_roster.html"))
+    darby = d["https://www.allelitewrestling.com/roster/116"]
+    assert darby["cats"] == ["Men"] and darby["img"] == "https://www.allelitewrestling.com/imgproxy/480.jpg"

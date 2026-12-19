@@ -244,7 +244,11 @@ def build_all():
     _save(DATA / "titles.json", titles)
 
     # ---- upcoming schedule (AEW dates + Wikipedia PPV cards)
+    arch_by_url = {a["url"]: a for a in _load(SRC / "aew_event_archive.json", {}).values() if a}
     aew_events = [a for a in _load(SRC / "aew_events.json", []) if a.get("date") and a["date"] >= today]
+    for a in aew_events:  # list cards lower on AEW's page only have lazy-load placeholders
+        if not a.get("poster") or "data:image" in a["poster"]:
+            a["poster"] = (arch_by_url.get(a["url"]) or {}).get("poster")
     shows = {}
     for a in aew_events:
         shows.setdefault(a["date"], {"date": a["date"], "aew": [], "cards": []})["aew"].append(a)
@@ -277,6 +281,8 @@ def build_all():
         role = next((c for c in cats if c in ("Men", "Women")), None) or (cats[0] if cats else None)
         if wid in managers and role in (None, "Men", "Women") and not sum(rec[wid]["all"]):
             role = "Managers"
+        if (r.get("img") or "").find("data:image") >= 0:
+            r = {**r, "img": None}
         active.append({**r, "wid": wid, "role": role or "Wrestlers"})
     active_ids = {a["wid"] for a in active if a["wid"]}
     for a in active:  # show people under their current AEW ring name

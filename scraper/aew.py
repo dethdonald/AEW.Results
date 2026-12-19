@@ -11,7 +11,7 @@ AEW_BASE = "https://www.allelitewrestling.com"
 
 
 def _abs(u: str | None) -> str | None:
-    if not u:
+    if not u or u.startswith("data:"):  # lazy-load placeholder, not a real image
         return None
     return u if u.startswith("http") else AEW_BASE + u
 
@@ -111,6 +111,44 @@ def _devalue(raw: list, i):
     if isinstance(v, dict):
         return {k: _devalue(raw, x) for k, x in v.items()}
     return v
+
+
+def _pick(image: dict | None, want: int = 400) -> str | None:
+    if not isinstance(image, dict):
+        return None
+    best = None
+    for part in (image.get("srcset") or "").split(","):
+        bits = part.strip().split()
+        if len(bits) == 2 and bits[1].endswith("w") and bits[1][:-1].isdigit():
+            w = int(bits[1][:-1])
+            if w >= want and (best is None or w < best[0]):
+                best = (w, bits[0])
+    return _abs(best[1] if best else image.get("src"))
+
+
+def parse_aew_roster_data(html: str) -> dict[str, dict]:
+    """Roster page URL -> {cats, img} from the page's Nuxt data (photos lower down the page are lazy-loaded,
+    so the HTML only has placeholders for them)."""
+    import json
+    soup = BeautifulSoup(html, "lxml")
+    tag = soup.find("script", id="__NUXT_DATA__")
+    if not tag:
+        return {}
+    try:
+        raw = json.loads(tag.string or "")
+    except ValueError:
+        return {}
+    out = {}
+    for v in raw:
+        if isinstance(v, dict) and {"name", "to"} <= v.keys() and ("categoryIds" in v or "headshot" in v):
+            to = _devalue(raw, v["to"])
+            if isinstance(to, str) and to.startswith("/roster/"):
+                cats = _devalue(raw, v["categoryIds"]) if "categoryIds" in v else []
+                out[AEW_BASE + to] = {
+                    "cats": [ROSTER_CATEGORIES.get(c, str(c)) for c in cats or [] if isinstance(c, int)],
+                    "img": _pick(_devalue(raw, v["headshot"])) if "headshot" in v else None,
+                }
+    return out
 
 
 def parse_aew_roster_categories(html: str) -> dict[str, list[str]]:

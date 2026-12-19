@@ -156,9 +156,11 @@ def update_aew(s):
             save(SRC / "aew_events.json", evs)
         html = s.get(aew.AEW_BASE + "/roster", timeout=60).text
         roster = aew.parse_aew_roster(html)
-        cats = aew.parse_aew_roster_categories(html)
+        data = aew.parse_aew_roster_data(html)
         for r in roster:
-            r["cats"] = cats.get(r["url"], [])
+            d = data.get(r["url"], {})
+            r["cats"] = d.get("cats", [])
+            r["img"] = d.get("img") or r["img"]
         if roster:
             save(SRC / "aew_roster.json", roster)
         log(f"aew: {len(evs)} events, {len(roster)} roster")
