@@ -94,3 +94,83 @@ def parse_aew_roster(html: str) -> list[dict]:
             "img": _small_src(a.find("img"), 400),
         })
     return out
+
+
+ROSTER_CATEGORIES = {4: "Men", 5: "Women", 16: "Broadcast Team", 17: "Referees", 18: "Coaches"}
+
+
+def _devalue(raw: list, i):
+    """Resolve one value from Nuxt's __NUXT_DATA__ (devalue) array."""
+    if not isinstance(i, int) or i < 0 or i >= len(raw):
+        return None
+    v = raw[i]
+    if isinstance(v, list):
+        if v and isinstance(v[0], str) and v[0] in ("Reactive", "ShallowReactive", "Ref", "ShallowRef"):
+            return _devalue(raw, v[1])
+        return [_devalue(raw, x) for x in v]
+    if isinstance(v, dict):
+        return {k: _devalue(raw, x) for k, x in v.items()}
+    return v
+
+
+def parse_aew_roster_categories(html: str) -> dict[str, list[str]]:
+    """Roster page URL -> category names (Men, Women, Broadcast Team, ...) from the page's Nuxt data."""
+    import json
+    soup = BeautifulSoup(html, "lxml")
+    tag = soup.find("script", id="__NUXT_DATA__")
+    if not tag:
+        return {}
+    try:
+        raw = json.loads(tag.string or "")
+    except ValueError:
+        return {}
+    out = {}
+    for v in raw:
+        if isinstance(v, dict) and {"categoryIds", "name", "to"} <= v.keys():
+            to = _devalue(raw, v["to"])
+            cats = _devalue(raw, v["categoryIds"]) or []
+            if isinstance(to, str) and to.startswith("/roster/"):
+                out[AEW_BASE + to] = [ROSTER_CATEGORIES.get(c, str(c)) for c in cats if isinstance(c, int)]
+    return out
+
+
+def parse_aew_event_page(html: str, url: str) -> dict | None:
+    """A single /events/N page: name, start time, venue, header graphic."""
+    soup = BeautifulSoup(html, "lxml")
+    h1 = soup.find("h1")
+    t = soup.find("time")
+    if not h1 or not t:
+        return None
+    og = soup.find("meta", property="og:image")
+    img = _small_src(soup.select_one("main img"), 1200) or (og.get("content") if og else None)
+    when = t.get("datetime") or ""
+    date_txt = clean(t.get_text())
+    m = re.match(r"([A-Za-z]+) (\d{1,2}), (\d{4})", date_txt)
+    months = "January February March April May June July August September October November December".split()
+    d = f"{m.group(3)}-{months.index(m.group(1)) + 1:02d}-{int(m.group(2)):02d}" if m and m.group(1) in months else when[:10]
+    venue = soup.select_one(".events-location__venue")
+    return {"name": clean(h1.get_text()), "date": d, "start_utc": when or None, "url": url,
+            "poster": img, "venue": clean(venue.get_text()) if venue else None}
+
+
+def parse_aew_show_art(html: str) -> dict[str, str]:
+    """/shows page: show title -> card artwork URL (Dynamite, Collision, ...)."""
+    import json
+    soup = BeautifulSoup(html, "lxml")
+    tag = soup.find("script", id="__NUXT_DATA__")
+    if not tag:
+        return {}
+    try:
+        raw = json.loads(tag.string or "")
+    except ValueError:
+        return {}
+    out = {}
+    for v in raw:
+        if isinstance(v, dict) and {"title", "image", "buttonLabel"} <= v.keys():
+            title, image = _devalue(raw, v["title"]), _devalue(raw, v["image"])
+            if isinstance(title, str) and isinstance(image, dict) and image.get("src"):
+                src = image["src"]
+                srcset = image.get("srcset") or ""
+                small = [p.split()[0] for p in srcset.split(",") if p.strip().endswith(("768w", "992w"))]
+                out[title] = small[0] if small else src
+    return out

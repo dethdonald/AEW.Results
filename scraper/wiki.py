@@ -10,7 +10,7 @@ from datetime import date
 
 import mwparserfromhell as mwp
 
-from .common import clean, join_names, norm_name, slugify
+from .common import clean, join_names, norm_name, slugify, strip_nick
 
 API = "https://en.wikipedia.org/w/api.php"
 LIST_PAGE = "List of All Elite Wrestling pay-per-view events"
@@ -108,29 +108,45 @@ def _list_split(s: str) -> list[str]:
     parts = []
     for chunk in _split_top(s, ", "):
         parts.extend(_split_top(re.sub(r"^and\s+", "", chunk), " and "))
-    return [re.sub(r"^and\s+", "", p) for p in parts]
+    parts = [re.sub(r"^and\s+", "", p) for p in parts]
+    merged = []  # "Davis and Doyle (...)" was split on its own " and ": glue it back
+    for p in parts:
+        if merged and re.match(r"^[^\[\]()]+\(.*\[\[", p) and "[[" not in merged[-1] and "(" not in merged[-1] \
+                and len(merged[-1].split()) <= 2:
+            merged[-1] = f"{merged[-1]} and {p}"
+        else:
+            merged.append(p)
+    return merged
 
 
-def _drop_with(s: str) -> str:
-    out, depth, i = [], 0, 0
+_CUR: dict = {"teams": []}  # teams seen while parsing the current match
+
+
+def _split_with(s: str) -> tuple[str, list[str]]:
+    """Remove top-level '(with ...)' groups; return the text and the managers' text."""
+    out, withs, i = [], [], 0
     while i < len(s):
-        if s.startswith("(with ", i) and depth == 0:
+        if s.startswith("(with ", i):
             d, j = 0, i
             while j < len(s):
                 d += {"(": 1, ")": -1}.get(s[j], 0)
                 if d == 0:
                     break
                 j += 1
+            withs.append(s[i + 6:j])
             i = j + 1
             continue
         out.append(s[i])
         i += 1
-    return clean("".join(out))
+    return clean("".join(out)), withs
 
 
 def _person(target: str, shown: str, slug_of) -> tuple[str, str]:
-    name = clean(re.sub(r"[\"“”][^\"“”]*[\"“”]", "", re.sub(r"\([^)]*\)", "", shown))) or shown
-    return name, slug_of(target, name)
+    """Name and id for a linked wrestler. The article title is the canonical name
+    ([[Chris Jericho|Jericho]] -> Chris Jericho)."""
+    t, sh = strip_nick(target), strip_nick(shown)
+    name = t if norm_name(sh) in norm_name(t) else sh
+    return name, slug_of(target, shown)
 
 
 def _unit(fragment: str, slug_of, names: dict) -> tuple[str, list[str]]:
@@ -149,6 +165,8 @@ def _unit(fragment: str, slug_of, names: dict) -> tuple[str, list[str]]:
                 lab, i = _unit(x, slug_of, names)
                 labels.append(lab)
                 ids.extend(i)
+            if ids:
+                _CUR["teams"].append([tname, ids])
             return f"{tname} ({join_names(labels)})", ids
         fragment = team.group(1).strip()  # annotation like "(Strong)" or "(3)"
     m = _LINK.fullmatch(fragment)
@@ -162,17 +180,26 @@ def _unit(fragment: str, slug_of, names: dict) -> tuple[str, list[str]]:
     return "{%s}" % sl, [sl]
 
 
-def _side(text: str, slug_of, names: dict) -> tuple[str, list[str]]:
-    text = _drop_with(text)
+def _side(text: str, slug_of, names: dict) -> tuple[str, list[str], str | None, list[str]]:
+    """-> (label, wrestler ids, managers label, manager ids)"""
+    text, withs = _split_with(text)
+    mlabels, mids = [], []
+    n_teams = len(_CUR["teams"])
+    for w in withs:
+        for part in _list_split(w):
+            lab, i = _unit(part, slug_of, names)
+            mlabels.append(lab)
+            mids.extend(i)
+    del _CUR["teams"][n_teams:]  # a manager's group isn't a team the wrestlers belong to
     champ = "(c)" in text
     text = clean(text.replace("(c)", ""))
-    labels, ids = [], []
-    for part in _list_split(text):
-        lab, i = _unit(part, slug_of, names)
-        labels.append(lab)
-        ids.extend(i)
-    label = join_names(labels)
-    return (label + " (c)" if champ else label), ids
+    if re.match(r"^[^\[\]()]+\(.*\[\[.*\)$", text):  # unlinked team name, e.g. "Davis and Doyle ([[..]] and [[..]])"
+        labels_ids = [_unit(text, slug_of, names)]
+    else:
+        labels_ids = [_unit(part, slug_of, names) for part in _list_split(text)]
+    label = join_names([l for l, _ in labels_ids])
+    ids = [x for _, i in labels_ids for x in i]
+    return (label + " (c)" if champ else label), ids, (join_names(mlabels) or None), mids
 
 
 def parse_results_table(text: str, slug_of, names: dict) -> list[dict]:
@@ -198,6 +225,7 @@ def parse_results_table(text: str, slug_of, names: dict) -> list[dict]:
 def _match(text: str, stip: str, time_: str, slug_of, names) -> dict | None:
     if not text:
         return None
+    _CUR["teams"] = []
     titles = [clean(t or g) for g, t in _LINK.findall(stip) if "Championship" in (t or g)]
     stip_plain = clean(_LINK.sub(lambda m: m.group(2) or m.group(1), stip).replace("''", ""))
     multi = bool(re.search(r"(?i)three-way|four-way|five-way|six-way|\bway\b|battle royal|gauntlet|elimination", stip_plain))
@@ -224,11 +252,13 @@ def _match(text: str, stip: str, time_: str, slug_of, names) -> dict | None:
             method = clean(_LINK.sub(lambda m: m.group(2) or m.group(1), draw.group(1))).capitalize()
             text = text[: draw.start()]
         sides_raw = _split_top(text, " vs. ")
-    sides, ids = [], []
+    sides, ids, mgr, mgr_ids = [], [], [], []
     for raw in sides_raw:
-        lab, i = _side(raw, slug_of, names)
+        lab, i, ml, mi = _side(raw, slug_of, names)
         sides.append(lab)
         ids.append(i)
+        mgr.append(ml)
+        mgr_ids.append(mi)
     tc = res == "W" and titles and "(c)" not in sides[0] and any("(c)" in s for s in sides[1:])
     m = {"type": stip_plain.replace(" for the ", " · ").split(" · ")[0] if titles else stip_plain,
          "title": " & ".join(t.replace("Championship", "Title") for t in titles) or None,
@@ -239,6 +269,11 @@ def _match(text: str, stip: str, time_: str, slug_of, names) -> dict | None:
         m["time"] = time_
     if tc:
         m["tc"] = True
+    if any(mgr_ids):
+        m["mgr"] = mgr
+        m["mgr_ids"] = mgr_ids
+    if _CUR["teams"]:
+        m["teams"] = _CUR["teams"]
     return m
 
 
@@ -285,5 +320,116 @@ def make_slug_of(known: dict[str, str], overrides: dict[str, str]):
             s = by_norm.get(norm_name(cand))
             if s:
                 return s
-        return slugify(shown or target)
+        return slugify(target or shown)
     return slug_of
+
+
+# ---------------------------------------------------------------- title histories
+
+TITLE_PAGES = [
+    "List of AEW World Champions", "List of AEW Women's World Champions", "List of AEW TNT Champions",
+    "List of AEW TBS Champions", "List of AEW International Champions", "List of AEW Continental Champions",
+    "List of AEW National Champions", "List of AEW Unified Champions", "List of AEW World Tag Team Champions",
+    "List of AEW Women's World Tag Team Champions", "List of AEW World Trios Champions",
+]
+
+
+def _date_of(s: str) -> str | None:
+    m = re.search(r"([A-Z][a-z]+)\s+(\d{1,2}),\s*(\d{4})", s)
+    if m and m.group(1) in MONTHS:
+        return date(int(m.group(3)), MONTHS[m.group(1)], int(m.group(2))).isoformat()
+    m = re.search(r"(\d{4})\|(\d{1,2})\|(\d{1,2})", s)  # {{dts|2020|5|23}}
+    return date(int(m.group(1)), int(m.group(2)), int(m.group(3))).isoformat() if m else None
+
+
+def _champion_wikitext(raw: str) -> str:
+    """Expand the name templates used in reign tables into plain links."""
+    code = mwp.parse(re.sub(r"<br\s*/?>", " ", raw))
+    for t in code.filter_templates(recursive=True):
+        name = str(t.name).strip().lower()
+        args = [str(p.value).strip() for p in t.params if not str(p.name).strip().isalpha() or str(p.name).strip().isdigit()]
+        rep = None
+        if name in ("sortname", "sort name"):
+            first, last = (args + ["", ""])[:2]
+            link = args[2] if len(args) > 2 and args[2] else f"{first} {last}".strip()
+            rep = f"[[{link}|{(first + ' ' + last).strip()}]]" if "nolink" not in str(t) else f"{first} {last}".strip()
+        elif name in ("sort", "small", "nowrap"):
+            rep = args[-1] if args else ""
+        try:
+            code.replace(t, rep if rep is not None else "")
+        except ValueError:
+            pass
+    return clean(str(code).replace("''", ""))
+
+
+def parse_title_history(text: str, slug_of, names: dict) -> list[dict]:
+    code = mwp.parse(text)
+    reigns = []
+    for tpl in code.filter_templates():
+        if str(tpl.name).strip().lower() != "pwtitlereign":
+            continue
+        get = lambda k: str(tpl.get(k).value) if tpl.has(k) else ""
+        champ = _champion_wikitext(re.sub(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>", "", get("champion"), flags=re.S))
+        d = _date_of(get("date"))
+        if not champ or not d:
+            continue
+        _CUR["teams"] = []
+        vacant = bool(re.match(r"(?i)^(vacated|deactivated|vacant)", champ))
+        if vacant:
+            label, ids = champ.split()[0].capitalize(), []
+        else:
+            label, ids, _, _ = _side(champ, slug_of, names)
+        ev = _strip(get("event"))
+        reigns.append({
+            "n": _strip(get("number")) or None, "label": label, "ids": ids, "vacant": vacant,
+            "reign": _strip(get("reign")) or None, "date": d,
+            "event": clean(_LINK.sub(lambda m: m.group(2) or m.group(1), ev).replace("''", "")) or None,
+            "notes": clean(_LINK.sub(lambda m: m.group(2) or m.group(1), _strip(get("notes"))).replace("''", ""))[:300] or None,
+        })
+    for a, b in zip(reigns, reigns[1:]):
+        a["end"] = b["date"]
+    return reigns
+
+
+def title_name(page: str) -> str:
+    return re.sub(r"^List of (.*) Champions$", r"\1 Title", page)
+
+
+# ---------------------------------------------------------------- logos (Wikidata, freely licensed only)
+
+SHOW_ARTICLES = {"Dynamite": "AEW Dynamite", "Collision": "AEW Collision", "Rampage": "AEW Rampage",
+                 "Dark": "AEW Dark", "Elevation": "AEW Dark: Elevation", "Battle of the Belts": "AEW Battle of the Belts"}
+
+
+def commons_logos(session, titles: dict[str, str]) -> dict[str, str]:
+    """key -> Wikimedia Commons logo URL, from each article's Wikidata 'logo image' (P154).
+    Commons only holds freely licensed files, so these are safe to show."""
+    out = {}
+    keys = list(titles)
+    for k in range(0, len(keys), 50):
+        chunk = keys[k:k + 50]
+        data = api(session, action="query", prop="pageprops", ppprop="wikibase_item", redirects=1,
+                   titles="|".join(titles[c] for c in chunk))
+        q = data.get("query", {})
+        norm = {n["from"]: n["to"] for n in q.get("normalized", []) + q.get("redirects", [])}
+        item = {p["title"]: p.get("pageprops", {}).get("wikibase_item") for p in q.get("pages", [])}
+        for c in chunk:
+            t = titles[c]
+            t = norm.get(norm.get(t, t), norm.get(t, t))
+            qid = item.get(t)
+            if not qid:
+                continue
+            r = session.get("https://www.wikidata.org/w/api.php", timeout=60, params={
+                "action": "wbgetclaims", "entity": qid, "property": "P154", "format": "json"})
+            claims = r.json().get("claims", {}).get("P154", [])
+            if claims:
+                f = claims[0]["mainsnak"].get("datavalue", {}).get("value")
+                if f:
+                    out[c] = "https://commons.wikimedia.org/wiki/Special:FilePath/" + f.replace(" ", "_") + "?width=320"
+    return out
+
+
+def ppv_series(page: str) -> str:
+    """'AEW Revolution (2026)' -> 'AEW Revolution'; 'All In (2025)' -> 'All In (AEW)'."""
+    base = re.sub(r"\s*\(\d{4}\)$", "", page)
+    return base if base.startswith("AEW ") else f"{base} (AEW)"

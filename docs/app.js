@@ -21,13 +21,19 @@ const label = s => esc(s).replace(/\{([^}]+)\}/g, (_, id) => wlink(id));
 const plain = s => s.replace(/\{([^}]+)\}/g, (_, id) => name(id));
 const initials = n => n.split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase();
 const portraitFor = id => D.portrait[id];
+const avatar = (id, cls = 'mini', link = true) => {
+  const p = D.portrait[id], n = name(id), tag = link ? 'a' : 'span';
+  return `<${tag} ${link ? `href="#/w/${id}"` : ''} class="${cls}" title="${esc(n)}">${p?.img ? `<img src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<span>${initials(n)}</span>'">` : `<span>${initials(n)}</span>`}</${tag}>`;
+};
+const logoImg = (url, cls = 'logo') => url ? `<img class="${cls}" src="${esc(url)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
 const pct = r => { const t = r[0] + r[1]; return t ? Math.round(100 * r[0] / t) : 0; };
 
 async function boot() {
   const [index, w, up, roster] = await Promise.all([j('data/index.json'), j('data/wrestlers.json'), tryJ('data/upcoming.json'), tryJ('data/roster.json')]);
-  D.index = index; D.w = w; D.up = up || { shows: [] }; D.roster = roster || [];
+  D.index = index; D.w = w; D.up = up || { shows: [] };
+  D.roster = Array.isArray(roster) ? { active: roster, former: [] } : (roster || { active: [], former: [] });
   D.portrait = {};
-  for (const r of D.roster) if (r.wid) D.portrait[r.wid] = r;
+  for (const r of D.roster.active) if (r.wid) D.portrait[r.wid] = r;
   D.byId = new Map(index.events.map(e => [e.id, e]));
   window.addEventListener('hashchange', route);
   route();
@@ -88,6 +94,7 @@ function home() {
   }
   html += `<h2>Latest results</h2>`;
   html += recent.map(e => `<a class="card" href="#/e/${e.id}">
+      ${e.p ? `<img class="thumb" src="${esc(e.p)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : logoImg(e.lg, 'cardlogo')}
       <div class="kicker">${fmtDate(e.d, { weekday: 1 })} ${chip(e.c)}</div>
       <h3 style="margin-top:4px">${esc(e.n)}</h3>
       ${e.me ? `<div class="muted small ellipsis">Main event: ${esc(e.me)}</div>` : ''}</a>`).join('') || '<div class="empty">No results yet — the first data run is still going.</div>';
@@ -108,31 +115,47 @@ function shows(_, q) {
     <div class="chips">${D.index.years.map(yy => `<a href="${link(yy, c)}" class="${yy === y ? 'on' : ''}">${yy}</a>`).join('')}</div>
     <div class="chips">${CATS.map(cc => `<a href="${link(y, cc)}" class="${cc === c ? 'on' : ''}">${cc}</a>`).join('')}</div>
     <div class="card">${list.map(e => `<a class="row" href="#/e/${e.id}">${dateBox(e.d)}<div class="grow">
-      <div class="ellipsis">${esc(e.n)}</div><div class="muted small ellipsis">${chip(e.c)} ${esc(e.l || '')}</div></div></a>`).join('') || '<div class="empty">No shows here.</div>'}</div>`;
+      <div class="ellipsis">${esc(e.n)}</div><div class="muted small ellipsis">${chip(e.c)} ${esc(e.l || '')}</div></div>${logoImg(e.lg, 'rowlogo')}</a>`).join('') || '<div class="empty">No shows here.</div>'}</div>`;
 }
+
+function faces(m) {
+  const sides = m.ids.filter(x => x.length);
+  if (!sides.length) return '';
+  const many = sides.flat().length > 10;
+  return `<div class="faces">${sides.map(side => `<div class="faceset">${side.slice(0, many ? 3 : 6).map(id => avatar(id)).join('')}${many && side.length > 3 ? `<span class="more">+${side.length - 3}</span>` : ''}</div>`).join('<span class="vsdot">vs</span>')}</div>`;
+}
+const withLine = (m, i) => m.mgr?.[i] ? `<div class="with">with ${label(m.mgr[i])}</div>` : '';
 
 function matchHtml(m) {
   const belt = m.title ? `<span class="belt">${esc(m.title)}</span> ` : '';
   const rest = m.title ? m.type.replace(m.title, '').trim() : m.type;
   let body;
   if (m.res === 'W') {
-    body = `<div class="winner">${label(m.sides[0])}</div><div class="def">def.</div><div class="loser">${m.sides.slice(1).map(label).join('<br>')}</div>`;
+    body = `<div class="winner">${label(m.sides[0])}</div>${withLine(m, 0)}<div class="def">def.</div><div class="loser">${m.sides.slice(1).map((x, i) => label(x) + withLine(m, i + 1)).join('<br>')}</div>`;
   } else {
-    body = m.sides.map(s => `<div class="side">${label(s)}</div>`).join('<div class="vs">vs.</div>');
+    body = m.sides.map((x, i) => `<div class="side">${label(x)}</div>${withLine(m, i)}`).join('<div class="vs">vs.</div>');
   }
   const meta = [m.res === 'D' ? esc(m.method || 'Draw') : (m.method ? 'by ' + esc(m.method) : ''), m.time ? esc(m.time) : '', m.tc ? '<span class="tc">TITLE CHANGE</span>' : ''].filter(Boolean);
-  return `<div class="match">${belt || rest ? `<div class="mtype">${belt}${esc(rest)}</div>` : ''}${body}${meta.length ? `<div class="meta">${meta.join(' · ')}</div>` : ''}</div>`;
+  return `<div class="match">${belt || rest ? `<div class="mtype">${belt}${esc(rest)}</div>` : ''}${faces(m)}${body}${meta.length ? `<div class="meta">${meta.join(' · ')}</div>` : ''}</div>`;
 }
 
 async function eventView([id]) {
   const e = await getEvent(id);
   if (!e) { $app.innerHTML = '<div class="empty">Show not found.</div>'; return; }
-  $app.innerHTML = `<div class="kicker">${fmtDate(e.date, { weekday: 1 })} ${chip(e.cat)}</div>
-    <h1>${esc(e.name)}</h1>
-    <div class="muted small">${esc([e.venue, e.loc].filter(Boolean).join(' · '))}</div>
+  $app.innerHTML = `${header(e)}
     ${e.upcoming ? `<h2>Announced card</h2>` : `<h2>Results</h2>`}
     <div class="card">${e.matches.length ? e.matches.map(matchHtml).join('') : '<div class="empty">Nothing announced yet.</div>'}</div>
     <div class="foot">${sourceLink(e)}</div>`;
+}
+
+function header(e) {
+  const meta = `<div class="kicker">${fmtDate(e.date, { weekday: 1 })} ${chip(e.cat)}</div>
+    <h1>${esc(e.name)}</h1><div class="muted small">${esc([e.venue, e.loc].filter(Boolean).join(' · '))}</div>`;
+  if (!e.poster) return `<div class="titlecard cat-${esc(e.cat)}">${logoImg(e.logo, 'tc-logo')}<div class="tc-name">${esc(e.name.replace(/^AEW /, ''))}</div>
+    <div class="tc-sub">${fmtDate(e.date, { weekday: 1 })} ${chip(e.cat)}</div><div class="tc-sub">${esc([e.venue, e.loc].filter(Boolean).join(' · '))}</div></div>`;
+  if (e.poster) return `<div class="card hero"><img src="${esc(e.poster)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><div class="body">${meta}</div></div>`;
+  return `<div class="titlecard cat-${esc(e.cat)}">${logoImg(e.logo, 'tc-logo')}<div class="tc-name">${esc(e.name.replace(/^AEW /, ''))}</div>
+    <div class="tc-sub">${fmtDate(e.date)}${e.loc ? ' · ' + esc(e.loc) : ''}</div></div>${meta}`;
 }
 
 function upcoming() {
@@ -141,7 +164,7 @@ function upcoming() {
     const a = s.aew?.[0];
     const cards = s.cards.map(c => c.done
       ? `<a class="btn" href="#/e/${c.id}">${esc(c.name)} — results</a>`
-      : `<div style="margin-top:10px"><div class="kicker">${esc(c.name)} ${chip(c.cat)}</div>${(c.matches || []).length ? c.matches.map(matchHtml).join('') : '<div class="muted small">No matches announced yet.</div>'}${c.wiki ? `<div class="meta">${sourceLink(c)}</div>` : ''}</div>`).join('');
+      : `<div style="margin-top:10px">${logoImg(c.logo, 'cardlogo')}<div class="kicker">${esc(c.name)} ${chip(c.cat)}</div>${(c.matches || []).length ? c.matches.map(matchHtml).join('') : '<div class="muted small">No matches announced yet.</div>'}${c.wiki ? `<div class="meta">${sourceLink(c)}</div>` : ''}</div>`).join('');
     return `<div class="card">
       <div class="kicker">${fmtDate(s.date, { weekday: 1 })}${a?.time ? ' · ' + esc(a.time) : ''}</div>
       <h3 style="margin:4px 0 2px">${esc(showTitle(s))}</h3>
@@ -152,19 +175,40 @@ function upcoming() {
   }).join('') || '<div class="empty">No upcoming shows found yet.</div>') + footer();
 }
 
+const ROLES = ['Wrestlers', 'Men', 'Women', 'Managers', 'Referees', 'Broadcast Team', 'Coaches'];
+const isWrestler = r => !['Broadcast Team', 'Referees', 'Coaches', 'Managers'].includes(r.role);
+
 function roster(_, q) {
-  const r = D.roster;
+  const tab = q.s === 'inactive' ? 'inactive' : 'active';
+  const role = ROLES.includes(q.f) ? q.f : 'Wrestlers';
+  const nActive = D.roster.active.filter(isWrestler).length;
   $app.innerHTML = `<h1>Roster</h1>
-    <input class="search" placeholder="Filter roster…" id="f">
-    <div class="grid" id="g"></div>`;
+    <div class="chips"><a href="#/roster" class="${tab === 'active' ? 'on' : ''}">Active (${nActive})</a>
+      <a href="#/roster?s=inactive" class="${tab === 'inactive' ? 'on' : ''}">Inactive (${D.roster.former.length})</a></div>
+    ${tab === 'active' ? `<div class="chips">${ROLES.map(r => `<a href="#/roster?f=${encodeURIComponent(r)}" class="${r === role ? 'on' : ''}">${r === 'Wrestlers' ? 'All wrestlers' : r}</a>`).join('')}</div>` :
+      `<div class="chips">${['All', 'Wrestlers', 'Managers'].map(r => `<a href="#/roster?s=inactive&f=${r}" class="${(q.f || 'All') === r ? 'on' : ''}">${r}</a>`).join('')}</div>
+      <div class="muted small">People with AEW PPV matches on record who aren't on AEW's current roster, including guests from other promotions.</div>`}
+    <input class="search" placeholder="Filter…" id="f">
+    <div id="g"></div>`;
   const draw = f => {
     const k = f.toLowerCase();
-    document.getElementById('g').innerHTML = r.filter(x => x.name.toLowerCase().includes(k)).map(x => {
-      const href = x.wid ? `#/w/${x.wid}` : x.url;
-      return `<a class="tile" href="${esc(href)}" ${x.wid ? '' : 'target="_blank" rel="noopener"'}>
-        ${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;noimg&quot;>${initials(x.name)}</div>'">` : `<div class="noimg">${initials(x.name)}</div>`}
-        <div class="cap">${esc(x.name)}${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</div></a>`;
-    }).join('') || '<div class="empty">Roster not loaded yet.</div>';
+    const g = document.getElementById('g');
+    if (tab === 'active') {
+      const list = D.roster.active.filter(x => (role === 'Wrestlers' ? isWrestler(x) : x.role === role) && x.name.toLowerCase().includes(k));
+      g.className = 'grid';
+      g.innerHTML = list.map(x => {
+        const href = x.wid ? `#/w/${x.wid}` : x.url;
+        return `<a class="tile" href="${esc(href)}" ${x.wid ? '' : 'target="_blank" rel="noopener"'}>
+          ${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;noimg&quot;>${initials(x.name)}</div>'">` : `<div class="noimg">${initials(x.name)}</div>`}
+          <div class="cap">${esc(x.name)}${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</div></a>`;
+      }).join('') || '<div class="empty">Nobody here.</div>';
+    } else {
+      const list = D.roster.former.filter(x => x[1].toLowerCase().includes(k) && (!q.f || q.f === 'All' || x[7] === q.f)).slice(0, 400);
+      g.className = 'card';
+      g.innerHTML = list.map(([id, n, w, l, d, first, last, role]) => `<a class="row" href="#/w/${id}">
+          <div class="avatar">${initials(n)}</div><div class="grow"><div class="ellipsis">${esc(n)}</div>
+          <div class="muted small">${role === 'Managers' ? 'Manager · last seen' : 'Last AEW match'} ${fmtDate(last)}${w + l + d ? ` · ${w}-${l}-${d}` : ''}</div></div></a>`).join('') || '<div class="empty">Nobody here.</div>';
+    }
   };
   document.getElementById('f').addEventListener('input', ev => draw(ev.target.value));
   draw('');
@@ -201,14 +245,22 @@ async function wrestler([id]) {
     return;
   }
   const a = w.all;
-  let html = `<div class="profile">${img}<div><h1>${esc(nm)}</h1>${p?.sub ? `<div class="kicker">${esc(p.sub)}</div>` : ''}
-      <div class="muted small">${a[0] + a[1] ? pct(a) + '% win rate' : 'No decisions yet'}</div></div></div>
-    <div class="stats"><div class="stat w"><b>${a[0]}</b><span>Wins</span></div><div class="stat l"><b>${a[1]}</b><span>Losses</span></div>
+  const last = (D.w[id] || [])[5];
+  const status = p ? `<span class="chip on-roster">Active roster</span>` : `<span class="chip">Inactive</span>${last ? ` <span class="muted small">last AEW match ${fmtDate(last)}</span>` : ''}`;
+  let html = `<div class="profile">${img}<div><h1>${esc(nm)}</h1>${p?.sub ? `<div class="kicker">${esc(p.sub)}</div>` : ''}<div style="margin:4px 0">${status}</div>
+      <div class="muted small">${a[0] + a[1] ? pct(a) + '% win rate' : (w.managed ? 'Manager' : '')}</div></div></div>
+    ${a[0] + a[1] + a[2] ? `<div class="stats"><div class="stat w"><b>${a[0]}</b><span>Wins</span></div><div class="stat l"><b>${a[1]}</b><span>Losses</span></div>
       <div class="stat"><b>${a[2]}</b><span>Draws</span></div><div class="stat"><b>${a[0] + a[1] + a[2]}</b><span>Matches</span></div></div>
     ${recBlock(a)}
     <div class="card small"><div class="row"><div class="grow">PPV record</div><b>${w.ppv.join('-')}</b></div>
-      ${Object.entries(w.year).map(([y, r]) => `<div class="row"><div class="grow">${y}</div><b>${r.join('-')}</b></div>`).join('')}</div>
-    <h2>Recent matches</h2><div class="card" id="recent"><div class="loading">Loading…</div></div>
+      ${Object.entries(w.year).map(([y, r]) => `<div class="row"><div class="grow">${y}</div><b>${r.join('-')}</b></div>`).join('')}</div>` : ''}
+    ${reignsHtml(w.reigns)}
+    ${teamsHtml(w.teams)}
+    ${w.managed ? `<h2>As a manager</h2><div class="card small"><div class="row"><div class="grow">Matches at ringside</div><b>${w.managed.n}</b></div>
+      <div class="row"><div class="grow">Clients' record</div><b>${w.managed.rec.join('-')}</b></div>
+      ${w.managed.clients.map(([c, k]) => `<a class="row" href="#/w/${c}">${avatar(c, 'mini', false)}<div class="grow">${esc(name(c))}</div><span class="muted">${k}</span></a>`).join('')}</div>` : ''}
+    ${w.managers?.length ? `<h2>Managed by</h2><div class="card small">${w.managers.map(([c, k]) => `<a class="row" href="#/w/${c}">${avatar(c, 'mini', false)}<div class="grow">${esc(name(c))}</div><span class="muted">${k} matches</span></a>`).join('')}</div>` : ''}
+    ${a[0] + a[1] + a[2] ? `<h2>Recent matches</h2><div class="card" id="recent"><div class="loading">Loading…</div></div>` : ''}
     <h2>Most faced</h2><div class="card">${w.opp.map(([o, ww, l, d]) => `<a class="row" href="#/h2h/${id}/${o}"><div class="grow">${esc(name(o))}</div><span class="small muted">${ww}-${l}-${d}</span></a>`).join('') || '<div class="empty">—</div>'}
       <div class="row"><a class="btn gold" href="#/search?vs=${id}">Head-to-head with anyone…</a></div></div>
     ${w.partners.length ? `<h2>Top partners</h2><div class="card">${w.partners.map(([o, c]) => `<a class="row" href="#/w/${o}"><div class="grow">${esc(name(o))}</div><span class="small muted">${c} matches</span></a>`).join('')}</div>` : ''}
@@ -217,6 +269,22 @@ async function wrestler([id]) {
   const rows = await matchRows(w.m.slice(0, 25), id);
   const el = document.getElementById('recent');
   if (el) el.innerHTML = rows || '<div class="empty">—</div>';
+}
+
+function reignsHtml(rs) {
+  if (!rs?.length) return '';
+  const days = r => Math.round(((r.end ? new Date(r.end) : new Date()) - new Date(r.date)) / 864e5);
+  return `<h2>Title history</h2><div class="card">${rs.map(r => `<div class="row"><span class="belt-ic">🏆</span><div class="grow">
+    <div>${esc(r.title)}${r.end ? '' : ' <span class="chip on-roster">Current</span>'}</div>
+    <div class="muted small">${fmtDate(r.date)} – ${r.end ? fmtDate(r.end) : 'now'} · ${days(r)} days${r.event ? ' · won at ' + esc(r.event) : ''}</div>
+    ${r.with ? `<div class="muted small">with ${label(r.with)}</div>` : ''}</div></div>`).join('')}</div>`;
+}
+
+function teamsHtml(ts) {
+  if (!ts?.length) return '';
+  return `<h2>Factions &amp; teams</h2><div class="card">${ts.map(([t, n, first, last, mates]) => `<div class="row"><div class="grow">
+    <div>${esc(t)}</div><div class="muted small">${first.slice(0, 4)}${last.slice(0, 4) !== first.slice(0, 4) ? '–' + last.slice(0, 4) : ''} · ${n} PPV match${n > 1 ? 'es' : ''}</div>
+    <div class="faces" style="margin-top:6px">${mates.slice(0, 8).map(id => avatar(id)).join('')}</div></div></div>`).join('')}</div>`;
 }
 
 async function matchRows(refs, me) {

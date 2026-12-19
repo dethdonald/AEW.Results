@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 
 from scraper import aewresults, wiki
-from scraper.aew import parse_aew_events, parse_aew_roster
+from scraper.aew import parse_aew_events, parse_aew_roster, parse_aew_roster_categories
 
 FX = Path(__file__).parent / "fixtures"
 
@@ -69,6 +69,9 @@ def test_wikipedia_results_table():
     slug_of = wiki.make_slug_of({"adam-page": "Adam Page", "jon-moxley": "Jon Moxley"}, {"Hangman Page": "adam-page"})
     ms = wiki.parse_results_table(load("wiki_ppv.txt"), slug_of, names)
     assert ms[0]["pre"] and ms[0]["sides"][0] == "FTR ({cash-wheeler} & {dax-harwood})"
+    assert ms[0]["mgr"] == ["{stokely-hathaway}", None] and ms[0]["mgr_ids"] == [["stokely-hathaway"], []]
+    assert ms[0]["teams"] == [["FTR", ["cash-wheeler", "dax-harwood"]], ["The Outrunners", ["truth-magnum", "turbo-floyd"]]]
+    assert ms[2]["mgr_ids"] == [[], [], ["matt-menard"], ["don-callis"]]
     assert ms[1]["sides"][1] == "{gabe-kidd} & Death Riders ({claudio-castagnoli} & {wheeler-yuta})"
     assert len(ms[2]["sides"]) == 4 and ms[2]["title"] == "AEW TNT Title"
     assert ms[3]["sides"] == ["{adam-page}", "{jon-moxley} (c)"] and ms[3]["tc"]
@@ -86,6 +89,8 @@ def test_wikipedia_odd_formats():
 |stip2 = Tag
 |match3 = [[Kazuchika Okada]] (Continental) defeated [[Kenny Omega]] (International) by pinfall
 |stip3 = Winner takes all
+|match5 = [[Chris Jericho|Jericho]] defeated [["Big Boom!" A.J.]] and Davis and Doyle ([[Mark Davis]] and [[Jake Doyle]])
+|stip5 = Three-way match
 |match4 = ''Los Ingobernables de Japon'' ([[Tetsuya Naito]] and [[Hiromu Takahashi]]) vs. ??? 
 |stip4 = Tag
 }}"""
@@ -94,6 +99,8 @@ def test_wikipedia_odd_formats():
     assert ms[1]["sides"][1] == "Team DCMJF ({mjf}, {kevin-knight} & {jake-doyle})"
     assert ms[2]["sides"] == ["{kazuchika-okada}", "{kenny-omega}"]
     assert ms[3]["sides"] == ["Los Ingobernables de Japon ({tetsuya-naito} & {hiromu-takahashi})", "???"]
+    assert ms[4]["sides"] == ["{chris-jericho}", "{big-boom-aj}", "Davis and Doyle ({mark-davis} & {jake-doyle})"]
+    assert names["chris-jericho"] == "Chris Jericho" and names["big-boom-aj"] == "Big Boom A.J."
 
 
 def test_wikipedia_list_rows():
@@ -134,3 +141,9 @@ def test_aew_events():
 def test_aew_roster():
     r = parse_aew_roster(load("aew_roster.html"))
     assert len(r) == 1 and r[0]["name"] == "Darby Allin" and r[0]["img"].endswith("480b.jpg")
+
+
+def test_aew_roster_categories():
+    cats = parse_aew_roster_categories(load("aew_roster.html"))
+    assert cats == {"https://www.allelitewrestling.com/roster/116": ["Men"],
+                    "https://www.allelitewrestling.com/roster/77": ["Broadcast Team"]}

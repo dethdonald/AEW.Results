@@ -57,6 +57,13 @@ def collect_events(today: str):
     for k, v in wnames.items():
         names.setdefault(k, v)
 
+    slug_of = wiki.make_slug_of(names, overrides)
+    titles = {}
+    for page, text in _load(SRC / "wiki_title_pages.json", {}).items():
+        reigns = wiki.parse_title_history(text, slug_of, names)
+        if reigns:
+            titles.setdefault(wiki.title_name(page), reigns)
+
     have = {(e["date"], e["cat"]) for e in events}
     past, upcoming = [], []
     for e in wevents:
@@ -66,14 +73,47 @@ def collect_events(today: str):
                 past.append(e)  # aewresults hasn't caught up yet
         else:
             upcoming.append(e)
-    return events + past, upcoming, names
+    return events + past, upcoming, names, titles
+
+
+def attach_posters(events: list[dict]):
+    """Header graphic for each show from AEW's event pages (they only exist for recent/upcoming shows)."""
+    arch = [a for a in _load(SRC / "aew_event_archive.json", {}).values() if a and a.get("poster")]
+    by_date = defaultdict(list)
+    for a in arch + _load(SRC / "aew_events.json", []):
+        if a.get("poster") and a.get("date"):
+            by_date[a["date"]].append(a)
+    for e in events:
+        cands = by_date.get(e["date"], [])
+        if not cands:
+            continue
+        words = set(re.findall(r"[a-z]+", e["name"].lower())) - {"aew", "zero", "hour", "the"}
+        best = max(cands, key=lambda a: len(words & set(re.findall(r"[a-z]+", a["name"].lower()))))
+        e["poster"] = best["poster"]
+        e["aew_url"] = best.get("url")
+
+
+def attach_logos(events: list[dict]):
+    """Show logo: AEW's own show art for Dynamite/Collision, otherwise a free logo from Wikimedia Commons."""
+    art = _load(SRC / "aew_show_art.json", {})
+    commons = _load(SRC / "logos_commons.json", {})
+    for e in events:
+        key = e["cat"] if e["cat"] in wiki.SHOW_ARTICLES else re.sub(r"^AEW\s+|\s+\d{4}(:.*)?$", "", e["name"])
+        logo = art.get(f"AEW {key}") if key in ("Dynamite", "Collision") else None
+        logo = logo or commons.get(key)
+        if logo:
+            e["logo"] = logo
 
 
 def build_all():
     now = datetime.now(timezone.utc).isoformat(timespec="minutes")
     today = datetime.now(ET).date().isoformat()
-    events, upcoming_cards, names = collect_events(today)
+    events, upcoming_cards, names, titles = collect_events(today)
     events.sort(key=lambda e: (e["date"], e["id"]))
+    attach_posters(events)
+    attach_posters(upcoming_cards)
+    attach_logos(events)
+    attach_logos(upcoming_cards)
 
     # ---- per-year event files
     by_year = defaultdict(dict)
@@ -89,19 +129,38 @@ def build_all():
     # ---- index of shows
     index = [{"id": e["id"], "n": e["name"], "d": e["date"], "c": e["cat"], "t": e.get("type"),
               "v": e.get("venue"), "l": e.get("loc"), "k": len(e["matches"]),
-              "me": match_line(e["matches"][-1], names) if e["matches"] else None}
+              "me": match_line(e["matches"][-1], names) if e["matches"] else None, "p": e.get("poster"), "lg": e.get("logo")}
              for e in reversed(events)]
 
     # ---- wrestler records
     rec = defaultdict(lambda: {"all": [0, 0, 0], "ppv": [0, 0, 0], "year": defaultdict(lambda: [0, 0, 0]),
                                "m": [], "opp": defaultdict(lambda: [0, 0, 0]), "tm": Counter(),
-                               "first": None, "last": None})
+                               "first": None, "last": None, "teams": {}, "mgr_by": Counter()})
+    mgr = defaultdict(lambda: {"n": 0, "rec": [0, 0, 0], "clients": Counter(), "m": [], "first": None, "last": None})
     for e in events:
         ppv = e["cat"] == "PPV"
         y = e["date"][:4]
         for i, m in enumerate(e["matches"]):
             if m["res"] not in ("W", "D"):
                 continue
+            for tname, members in m.get("teams", []):
+                for wid in members:
+                    t = rec[wid]["teams"].setdefault(tname, [0, e["date"], e["date"], []])
+                    t[0] += 1
+                    t[2] = e["date"]
+                    t[3] = sorted(set(t[3]) | set(members) - {wid})
+            for si, managers in enumerate(m.get("mgr_ids", [])):
+                slot, code = (2, "D") if m["res"] == "D" else ((0, "W") if si == 0 else (1, "L"))
+                for mid in managers:
+                    g = mgr[mid]
+                    g["n"] += 1
+                    g["rec"][slot] += 1
+                    g["clients"].update(m["ids"][si])
+                    g["m"].append([e["id"], i, code])
+                    g["first"] = g["first"] or e["date"]
+                    g["last"] = e["date"]
+                    for wid in m["ids"][si]:
+                        rec[wid]["mgr_by"][mid] += 1
             for si, side in enumerate(m["ids"]):
                 slot, code = (2, "D") if m["res"] == "D" else ((0, "W") if si == 0 else (1, "L"))
                 for wid in side:
@@ -120,23 +179,47 @@ def build_all():
                             for o in other:
                                 r["opp"][o][slot] += 1
 
+    reigns = defaultdict(list)
+    for title, rs in titles.items():
+        for r in rs:
+            for wid in r["ids"]:
+                reigns[wid].append({"title": title, "n": r["n"], "date": r["date"], "end": r.get("end"),
+                                    "event": r["event"], "with": r["label"] if len(r["ids"]) > 1 else None})
+
     wdir = DATA / "w"
     if wdir.exists():
         shutil.rmtree(wdir)
     wrestlers = {}
-    for wid, r in rec.items():
+    for wid in set(rec) | set(mgr):
+        r, g = rec[wid], mgr.get(wid)
         nm = names.get(wid, wid)
-        wrestlers[wid] = [nm, *r["all"], r["first"], r["last"]]
+        first = min(x for x in (r["first"], g and g["first"]) if x) if (r["first"] or g) else None
+        last = max(x for x in (r["last"], g and g["last"]) if x) if (r["last"] or g) else None
+        wrestlers[wid] = [nm, *r["all"], first, last]
         opp = sorted(r["opp"].items(), key=lambda kv: -sum(kv[1]))[:20]
-        _save(wdir / f"{wid}.json", {
+        detail = {
             "id": wid, "name": nm, "all": r["all"], "ppv": r["ppv"],
             "year": dict(sorted(r["year"].items(), reverse=True)),
             "m": list(reversed(r["m"])),
             "opp": [[o, *v] for o, v in opp],
             "partners": [[p, c] for p, c in r["tm"].most_common(10)],
-        })
+            "teams": sorted(([k, *v] for k, v in r["teams"].items()), key=lambda t: t[3 - 1], reverse=True),
+            "managers": [[p, c] for p, c in r["mgr_by"].most_common(8)],
+            "reigns": sorted(reigns.get(wid, []), key=lambda x: x["date"], reverse=True),
+        }
+        if g:
+            detail["managed"] = {"n": g["n"], "rec": g["rec"], "clients": [[c, k] for c, k in g["clients"].most_common(15)],
+                                 "m": list(reversed(g["m"]))}
+        _save(wdir / f"{wid}.json", detail)
+    for wid, rs in reigns.items():  # champions with no PPV matches still get a page
+        if wid not in wrestlers:
+            wrestlers[wid] = [names.get(wid, wid), 0, 0, 0, None, None]
+            _save(wdir / f"{wid}.json", {"id": wid, "name": names.get(wid, wid), "all": [0, 0, 0], "ppv": [0, 0, 0],
+                                        "year": {}, "m": [], "opp": [], "partners": [], "teams": [], "managers": [],
+                                        "reigns": sorted(rs, key=lambda x: x["date"], reverse=True)})
     for k, v in names.items():
         wrestlers.setdefault(k, [v, 0, 0, 0, None, None])
+    _save(DATA / "titles.json", titles)
 
     # ---- upcoming schedule (AEW dates + Wikipedia PPV cards)
     aew_events = [a for a in _load(SRC / "aew_events.json", []) if a.get("date") and a["date"] >= today]
@@ -154,15 +237,25 @@ def build_all():
             s["cards"].append({k: e.get(k) for k in ("id", "name", "cat", "type", "venue", "loc", "matches", "wiki")})
     upcoming = sorted(shows.values(), key=lambda s: s["date"])
 
-    # ---- roster portraits matched to wrestler ids
+    # ---- roster: active (AEW's current roster page) and inactive (everyone else with AEW matches)
     overrides = _load(ROOT / "data" / "name_overrides.json", {})
     by_norm = {}
     for key, w in sorted(wrestlers.items(), key=lambda kv: kv[1][5] or ""):
         by_norm[norm_name(w[0])] = key
-    roster = []
+    managers = {k for k, g in mgr.items() if g["n"] >= 2 and g["n"] >= sum(rec[k]["all"])}
+    active = []
     for r in _load(SRC / "aew_roster.json", []):
         wid = overrides.get(r["name"]) or by_norm.get(norm_name(r["name"]))
-        roster.append({**r, "wid": wid})
+        cats = r.get("cats") or []
+        role = next((c for c in cats if c in ("Men", "Women")), None) or (cats[0] if cats else None)
+        if wid in managers and role in (None, "Men", "Women") and not sum(rec[wid]["all"]):
+            role = "Managers"
+        active.append({**r, "wid": wid, "role": role or "Wrestlers"})
+    active_ids = {a["wid"] for a in active if a["wid"]}
+    former = sorted(([wid, *w, "Managers" if wid in managers else "Wrestlers"] for wid, w in wrestlers.items()
+                     if wid not in active_ids and (sum(w[1:4]) > 0 or wid in managers)),
+                    key=lambda x: x[6] or "", reverse=True)
+    roster = {"active": active, "former": former}
 
     _save(DATA / "index.json", {"updated": now, "years": sorted(by_year, reverse=True), "events": index})
     _save(DATA / "wrestlers.json", wrestlers)

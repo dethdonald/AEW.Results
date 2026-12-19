@@ -15,22 +15,26 @@ def ascii_fold(s: str) -> str:
     return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
 
 
+def strip_nick(s: str) -> str:
+    """'"Hangman" Adam Page' -> 'Adam Page'; keeps '"Big Boom!" A.J.' whole (nothing left otherwise)."""
+    s = re.sub(r"\s*\([^)]*\)", "", s)
+    t = clean(re.sub(r"[\"“”][^\"“”]*[\"“”]", "", s))
+    if len(re.sub(r"[^A-Za-z0-9]", "", t)) < 4:
+        t = clean(re.sub(r"[\"“”!]", "", s))
+    return t
+
+
 def norm_name(s: str) -> str:
     """Loose key for matching a person's name across sites.
 
     Drops quoted nicknames ("Hangman" Adam Page -> Adam Page), Wikipedia
     disambiguators (Ricochet (wrestler) -> Ricochet), accents and punctuation.
     """
-    s = re.sub(r"\([^)]*\)", "", s)
-    s = re.sub(r"[\"“”][^\"“”]*[\"“”]", "", s)
-    s = ascii_fold(s).lower()
-    return re.sub(r"[^a-z0-9]", "", s)
+    return re.sub(r"[^a-z0-9]", "", ascii_fold(strip_nick(s)).lower())
 
 
 def slugify(s: str) -> str:
-    s = re.sub(r"\([^)]*\)", "", s)
-    s = re.sub(r"[\"“”][^\"“”]*[\"“”]", "", s)
-    s = ascii_fold(s).lower().replace("'", "")
+    s = ascii_fold(strip_nick(s)).lower().replace("'", "").replace(".", "")
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
 
 

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -98,10 +99,42 @@ def update_wikipedia(s):
     today = datetime.now(timezone.utc).date()
     lo = (today - timedelta(days=WIKI_WINDOW_DAYS)).isoformat()
     near = [r for r in rows if r["date"] >= lo]
+    rows = load(SRC / "wiki_ppv_rows_all.json", []) if not rows else rows
+    save(SRC / "wiki_ppv_rows_all.json", rows)
     log(f"wikipedia: {len(rows)} PPVs listed, {len(near)} recent/upcoming")
     pages = wiki.wikitext(s, [r["page"] for r in near]) if near else {}
     save(SRC / "wiki_ppv_rows.json", near)
+    all_rows = rows
+    series = {re.sub(r"^AEW\s+", "", r["name"]): wiki.ppv_series(r["page"]) for r in all_rows}
+    try:
+        save(SRC / "logos_commons.json", wiki.commons_logos(s, {**wiki.SHOW_ARTICLES, **series}))
+    except Exception as e:
+        log("logo lookup failed:", e)
+    titles = wiki.wikitext(s, wiki.TITLE_PAGES)
+    save(SRC / "wiki_title_pages.json", titles, compact=True)
+    log(f"wikipedia: {len(titles)} title histories")
     save(SRC / "wiki_ppv_pages.json", pages, compact=True)
+
+
+def update_aew_archive(s, listed: list[dict]):
+    """Keep every AEW event page we can see (with its header graphic), so past shows keep their artwork.
+    The site only has pages for recent and upcoming shows; numbering is sequential."""
+    arch = load(SRC / "aew_event_archive.json", {})
+    ids = [int(re.search(r"/events/(\d+)", e["url"]).group(1)) for e in listed if re.search(r"/events/(\d+)", e["url"])]
+    top = max(ids + [int(k) for k in arch] + [0])
+    todo = [i for i in range(1, top + 1) if str(i) not in arch or i in ids]  # new pages once, listed ones refreshed
+    for i in todo:
+        r = s.get(f"{aew.AEW_BASE}/events/{i}", timeout=60)
+        time.sleep(1.5)
+        if r.status_code == 404:
+            arch.setdefault(str(i), None)
+            continue
+        if r.ok:
+            ev = aew.parse_aew_event_page(r.text, f"{aew.AEW_BASE}/events/{i}")
+            if ev:
+                arch[str(i)] = ev
+    save(SRC / "aew_event_archive.json", dict(sorted(arch.items(), key=lambda kv: int(kv[0]))))
+    log(f"aew archive: {sum(1 for v in arch.values() if v)} event pages")
 
 
 def update_aew(s):
@@ -109,10 +142,18 @@ def update_aew(s):
         evs = aew.parse_aew_events(s.get(aew.AEW_BASE + "/events", timeout=60).text)
         if evs:
             save(SRC / "aew_events.json", evs)
-        roster = aew.parse_aew_roster(s.get(aew.AEW_BASE + "/roster", timeout=60).text)
+        html = s.get(aew.AEW_BASE + "/roster", timeout=60).text
+        roster = aew.parse_aew_roster(html)
+        cats = aew.parse_aew_roster_categories(html)
+        for r in roster:
+            r["cats"] = cats.get(r["url"], [])
         if roster:
             save(SRC / "aew_roster.json", roster)
         log(f"aew: {len(evs)} events, {len(roster)} roster")
+        update_aew_archive(s, evs)
+        art = aew.parse_aew_show_art(s.get(aew.AEW_BASE + "/shows", timeout=60).text)
+        if art:
+            save(SRC / "aew_show_art.json", art)
     except Exception as e:
         log("AEW site fetch failed:", e)
 
