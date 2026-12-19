@@ -1,0 +1,28 @@
+{{Infobox wrestling event
+|name = All In
+|date = July 12, 2025
+|venue = [[Globe Life Field]]
+|city = [[Arlington, Texas]]
+}}
+==Results==
+{{Pro wrestling results table
+|times  = <ref name="x">{{cite web|url=https://example.com|title=t}}</ref>
+|match1 = [[FTR (professional wrestling)|FTR]] ([[Cash Wheeler]] and [[Dax Harwood]]) (with [[Stokely Hathaway|Stokely]]) defeated [[The Outrunners]] ([[Truth Magnum]] and [[Turbo Floyd]]) by [[pinfall]]
+|stip1  = [[Tag team match]]
+|time1  = 16:10
+|note1  = pre
+|match2 = [[The Opps]] ([[Samoa Joe]], [[Katsuyori Shibata]], and [[Powerhouse Hobbs]]) (c) defeated [[Gabe Kidd]] and [[Death Riders]] ([[Claudio Castagnoli]] and [[Wheeler Yuta]]) by [[pinfall]]
+|stip2  = [[Trios match]] for the [[AEW World Trios Championship]]
+|time2  = 14:10
+|match3 = [[Dustin Rhodes]] defeated [[Sammy Guevara]], [[Daniel Garcia (wrestler)|Daniel Garcia]] (with [[Matt Menard]]), and [[Kyle Fletcher]] (with [[Don Callis]]) by [[pinfall]]
+|stip3  = [[Four-way match]] for the vacant [[AEW TNT Championship]]{{efn|Originally scheduled differently.}}
+|time3  = 15:45
+|match4 = [["Hangman" Adam Page]] defeated [[Jon Moxley]] (c) by [[submission (professional wrestling)|submission]]
+|stip4  = [[Texas Deathmatch]] for the [[AEW World Championship]]
+|time4  = 26:00
+|match5 = [[Kevin Knight]] vs. [[Mike Bailey]] ended in a [[time limit draw]]
+|stip5  = [[Singles match]]
+|time5  = 20:00
+|match6 = [[Orange Cassidy]] vs. [[Hangman Page]]
+|stip6  = Continental Classic semi-final
+}}

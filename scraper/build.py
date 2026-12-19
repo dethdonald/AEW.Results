@@ -1,20 +1,22 @@
-"""Turn the raw event store into the small JSON files the website reads."""
+"""Turn the downloaded sources into the small JSON files the website reads."""
 from __future__ import annotations
 
 import json
 import re
+import shutil
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from .parse import norm_name
+from . import aewresults, wiki
+from .common import norm_name
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "docs" / "data"
 SRC = ROOT / "data" / "sources"
 ET = ZoneInfo("America/New_York")
-MARK = re.compile(r"\{(\d+)\}")
+MARK = re.compile(r"\{([^}]+)\}")
 
 
 def _load(p: Path, default):
@@ -32,7 +34,7 @@ def _save(p: Path, obj):
 
 
 def plain(label: str, names: dict) -> str:
-    return MARK.sub(lambda m: names.get(m.group(1), "?"), label)
+    return MARK.sub(lambda m: names.get(m.group(1), m.group(1)), label)
 
 
 def match_line(m: dict, names: dict) -> str:
@@ -42,33 +44,53 @@ def match_line(m: dict, names: dict) -> str:
     return " vs. ".join(sides)
 
 
+def collect_events(today: str):
+    posts = _load(SRC / "aewresults_posts.json", [])
+    terms = _load(SRC / "aewresults_terms.json", {})
+    teams = _load(SRC / "aewresults_teams.json", [])
+    events, names = aewresults.build_events(posts, terms, teams)
+
+    overrides = _load(ROOT / "data" / "name_overrides.json", {})
+    rows = _load(SRC / "wiki_ppv_rows.json", [])
+    pages = _load(SRC / "wiki_ppv_pages.json", {})
+    wevents, wnames = wiki.build_ppv_events(rows, pages, wiki.make_slug_of(names, overrides))
+    for k, v in wnames.items():
+        names.setdefault(k, v)
+
+    have = {(e["date"], e["cat"]) for e in events}
+    past, upcoming = [], []
+    for e in wevents:
+        done = e["matches"] and all(m["res"] in ("W", "D") for m in e["matches"])
+        if e["date"] < today or (e["date"] == today and done):
+            if (e["date"], e["cat"]) not in have and e["matches"]:
+                past.append(e)  # aewresults hasn't caught up yet
+        else:
+            upcoming.append(e)
+    return events + past, upcoming, names
+
+
 def build_all():
-    events = []
-    for p in sorted((DATA / "events").glob("*.json")):
-        events.extend(_load(p, {}).values())
-    events.sort(key=lambda e: (e["date"], e["id"]))
     now = datetime.now(timezone.utc).isoformat(timespec="minutes")
     today = datetime.now(ET).date().isoformat()
+    events, upcoming_cards, names = collect_events(today)
+    events.sort(key=lambda e: (e["date"], e["id"]))
 
-    # latest name for every wrestler id
-    names: dict[str, str] = {}
+    # ---- per-year event files
+    by_year = defaultdict(dict)
     for e in events:
-        names.update(e.get("names", {}))
-    upcoming_src = _load(SRC / "cm_upcoming.json", {})
-    for e in upcoming_src.values():
-        for k, v in e.get("names", {}).items():
-            names.setdefault(k, v)
+        by_year[e["date"][:4]][e["id"]] = e
+    if (DATA / "events").exists():
+        for p in (DATA / "events").glob("*.json"):
+            if p.stem not in by_year:
+                p.unlink()
+    for y, evs in by_year.items():
+        _save(DATA / "events" / f"{y}.json", evs)
 
     # ---- index of shows
-    index = []
-    for e in reversed(events):
-        main = e["matches"][-1] if e["matches"] else None
-        index.append({
-            "id": e["id"], "n": e["name"], "d": e["date"], "c": e["cat"], "t": e.get("type"),
-            "v": e.get("venue"), "l": e.get("loc"), "k": len(e["matches"]),
-            "me": match_line(main, e.get("names", names)) if main else None,
-        })
-    years = sorted({e["date"][:4] for e in events}, reverse=True)
+    index = [{"id": e["id"], "n": e["name"], "d": e["date"], "c": e["cat"], "t": e.get("type"),
+              "v": e.get("venue"), "l": e.get("loc"), "k": len(e["matches"]),
+              "me": match_line(e["matches"][-1], names) if e["matches"] else None}
+             for e in reversed(events)]
 
     # ---- wrestler records
     rec = defaultdict(lambda: {"all": [0, 0, 0], "ppv": [0, 0, 0], "year": defaultdict(lambda: [0, 0, 0]),
@@ -80,12 +102,8 @@ def build_all():
         for i, m in enumerate(e["matches"]):
             if m["res"] not in ("W", "D"):
                 continue
-            sides = m["ids"]
-            for si, side in enumerate(sides):
-                if m["res"] == "W":
-                    slot, code = (0, "W") if si == 0 else (1, "L")
-                else:
-                    slot, code = 2, "D"
+            for si, side in enumerate(m["ids"]):
+                slot, code = (2, "D") if m["res"] == "D" else ((0, "W") if si == 0 else (1, "L"))
                 for wid in side:
                     r = rec[wid]
                     r["all"][slot] += 1
@@ -95,57 +113,58 @@ def build_all():
                     r["m"].append([e["id"], i, code])
                     r["first"] = r["first"] or e["date"]
                     r["last"] = e["date"]
-                    for oi, other in enumerate(sides):
+                    for oi, other in enumerate(m["ids"]):
                         if oi == si:
                             r["tm"].update(x for x in other if x != wid)
                         else:
                             for o in other:
                                 r["opp"][o][slot] += 1
 
+    wdir = DATA / "w"
+    if wdir.exists():
+        shutil.rmtree(wdir)
     wrestlers = {}
     for wid, r in rec.items():
-        key = str(wid)
-        nm = names.get(key, "?")
-        wrestlers[key] = [nm, *r["all"], r["first"], r["last"]]
+        nm = names.get(wid, wid)
+        wrestlers[wid] = [nm, *r["all"], r["first"], r["last"]]
         opp = sorted(r["opp"].items(), key=lambda kv: -sum(kv[1]))[:20]
-        _save(DATA / "w" / f"{wid}.json", {
+        _save(wdir / f"{wid}.json", {
             "id": wid, "name": nm, "all": r["all"], "ppv": r["ppv"],
-            "year": {k: v for k, v in sorted(r["year"].items(), reverse=True)},
+            "year": dict(sorted(r["year"].items(), reverse=True)),
             "m": list(reversed(r["m"])),
             "opp": [[o, *v] for o, v in opp],
             "partners": [[p, c] for p, c in r["tm"].most_common(10)],
         })
-    # wrestlers only announced for upcoming shows still need a name for links
     for k, v in names.items():
         wrestlers.setdefault(k, [v, 0, 0, 0, None, None])
 
-    # ---- upcoming schedule (AEW dates + Cagematch cards)
-    stored = {str(e["id"]): e for e in events}
-    aew = [a for a in _load(SRC / "aew_events.json", []) if a.get("date") and a["date"] >= today]
+    # ---- upcoming schedule (AEW dates + Wikipedia PPV cards)
+    aew_events = [a for a in _load(SRC / "aew_events.json", []) if a.get("date") and a["date"] >= today]
     shows = {}
-    for a in aew:
+    for a in aew_events:
         shows.setdefault(a["date"], {"date": a["date"], "aew": [], "cards": []})["aew"].append(a)
-    for e in sorted(upcoming_src.values(), key=lambda e: e["date"] or ""):
-        if not e.get("date") or e["date"] < today:
+    done_ids = {e["id"] for e in events}
+    for e in upcoming_cards:
+        if e["date"] < today:
             continue
         s = shows.setdefault(e["date"], {"date": e["date"], "aew": [], "cards": []})
-        if e["id"] and str(e["id"]) in stored and stored[str(e["id"])]["matches"]:
-            s["cards"].append({"id": e["id"], "name": e["name"], "cat": e.get("cat"), "done": True})
+        if e["id"] in done_ids:
+            s["cards"].append({"id": e["id"], "name": e["name"], "cat": e["cat"], "done": True})
         else:
-            s["cards"].append({k: e.get(k) for k in ("id", "name", "cat", "type", "venue", "loc", "matches")})
+            s["cards"].append({k: e.get(k) for k in ("id", "name", "cat", "type", "venue", "loc", "matches", "wiki")})
     upcoming = sorted(shows.values(), key=lambda s: s["date"])
 
-    # ---- roster portraits matched to Cagematch ids
+    # ---- roster portraits matched to wrestler ids
     overrides = _load(ROOT / "data" / "name_overrides.json", {})
-    by_norm: dict[str, str] = {}
-    for key, w in sorted(wrestlers.items(), key=lambda kv: kv[1][5] or ""):  # most recent wins
+    by_norm = {}
+    for key, w in sorted(wrestlers.items(), key=lambda kv: kv[1][5] or ""):
         by_norm[norm_name(w[0])] = key
     roster = []
     for r in _load(SRC / "aew_roster.json", []):
-        cm = overrides.get(r["name"]) or by_norm.get(norm_name(r["name"]))
-        roster.append({**r, "cm": int(cm) if cm else None})
+        wid = overrides.get(r["name"]) or by_norm.get(norm_name(r["name"]))
+        roster.append({**r, "wid": wid})
 
-    _save(DATA / "index.json", {"updated": now, "years": years, "events": index})
+    _save(DATA / "index.json", {"updated": now, "years": sorted(by_year, reverse=True), "events": index})
     _save(DATA / "wrestlers.json", wrestlers)
     _save(DATA / "upcoming.json", {"updated": now, "shows": upcoming})
     _save(DATA / "roster.json", roster)

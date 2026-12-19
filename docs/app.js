@@ -17,8 +17,8 @@ const dateBox = iso => { const [y, m, d] = iso.split('-'); return `<div class="d
 const chip = c => c ? `<span class="chip ${esc(c)}">${esc(c)}</span>` : '';
 const name = id => (D.w[id] || ['Unknown'])[0];
 const wlink = id => `<a href="#/w/${id}">${esc(name(id))}</a>`;
-const label = s => esc(s).replace(/\{(\d+)\}/g, (_, id) => wlink(id));
-const plain = s => s.replace(/\{(\d+)\}/g, (_, id) => name(id));
+const label = s => esc(s).replace(/\{([^}]+)\}/g, (_, id) => wlink(id));
+const plain = s => s.replace(/\{([^}]+)\}/g, (_, id) => name(id));
 const initials = n => n.split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase();
 const portraitFor = id => D.portrait[id];
 const pct = r => { const t = r[0] + r[1]; return t ? Math.round(100 * r[0] / t) : 0; };
@@ -27,7 +27,7 @@ async function boot() {
   const [index, w, up, roster] = await Promise.all([j('data/index.json'), j('data/wrestlers.json'), tryJ('data/upcoming.json'), tryJ('data/roster.json')]);
   D.index = index; D.w = w; D.up = up || { shows: [] }; D.roster = roster || [];
   D.portrait = {};
-  for (const r of D.roster) if (r.cm) D.portrait[r.cm] = r;
+  for (const r of D.roster) if (r.wid) D.portrait[r.wid] = r;
   D.byId = new Map(index.events.map(e => [e.id, e]));
   window.addEventListener('hashchange', route);
   route();
@@ -35,7 +35,7 @@ async function boot() {
 
 async function year(y) { return D.years[y] ||= j(`data/events/${y}.json`); }
 async function getEvent(id) {
-  const s = D.byId.get(+id);
+  const s = D.byId.get(id);
   if (s) return (await year(s.d.slice(0, 4)))[id];
   for (const sh of D.up.shows) for (const c of sh.cards) if (c.id == id && !c.done) return { ...c, date: sh.date, upcoming: true };
   return null;
@@ -132,7 +132,7 @@ async function eventView([id]) {
     <div class="muted small">${esc([e.venue, e.loc].filter(Boolean).join(' · '))}</div>
     ${e.upcoming ? `<h2>Announced card</h2>` : `<h2>Results</h2>`}
     <div class="card">${e.matches.length ? e.matches.map(matchHtml).join('') : '<div class="empty">Nothing announced yet.</div>'}</div>
-    <div class="foot"><a href="https://www.cagematch.net/?id=1&nr=${e.id}" target="_blank" rel="noopener">View on Cagematch</a></div>`;
+    <div class="foot">${sourceLink(e)}</div>`;
 }
 
 function upcoming() {
@@ -141,7 +141,7 @@ function upcoming() {
     const a = s.aew?.[0];
     const cards = s.cards.map(c => c.done
       ? `<a class="btn" href="#/e/${c.id}">${esc(c.name)} — results</a>`
-      : `<div style="margin-top:10px"><div class="kicker">${esc(c.name)} ${chip(c.cat)}</div>${(c.matches || []).length ? c.matches.map(matchHtml).join('') : '<div class="muted small">No matches announced yet.</div>'}</div>`).join('');
+      : `<div style="margin-top:10px"><div class="kicker">${esc(c.name)} ${chip(c.cat)}</div>${(c.matches || []).length ? c.matches.map(matchHtml).join('') : '<div class="muted small">No matches announced yet.</div>'}${c.wiki ? `<div class="meta">${sourceLink(c)}</div>` : ''}</div>`).join('');
     return `<div class="card">
       <div class="kicker">${fmtDate(s.date, { weekday: 1 })}${a?.time ? ' · ' + esc(a.time) : ''}</div>
       <h3 style="margin:4px 0 2px">${esc(showTitle(s))}</h3>
@@ -160,9 +160,9 @@ function roster(_, q) {
   const draw = f => {
     const k = f.toLowerCase();
     document.getElementById('g').innerHTML = r.filter(x => x.name.toLowerCase().includes(k)).map(x => {
-      const href = x.cm ? `#/w/${x.cm}` : x.url;
-      return `<a class="tile" href="${esc(href)}" ${x.cm ? '' : 'target="_blank" rel="noopener"'}>
-        ${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<div class="noimg">${initials(x.name)}</div>`}
+      const href = x.wid ? `#/w/${x.wid}` : x.url;
+      return `<a class="tile" href="${esc(href)}" ${x.wid ? '' : 'target="_blank" rel="noopener"'}>
+        ${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;noimg&quot;>${initials(x.name)}</div>'">` : `<div class="noimg">${initials(x.name)}</div>`}
         <div class="cap">${esc(x.name)}${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</div></a>`;
     }).join('') || '<div class="empty">Roster not loaded yet.</div>';
   };
@@ -195,7 +195,7 @@ async function wrestler([id]) {
   const w = await wdetail(id);
   const nm = name(id);
   const p = portraitFor(id);
-  const img = p?.img ? `<img class="portrait" src="${esc(p.img)}" alt="" referrerpolicy="no-referrer">` : `<div class="portrait none">${initials(nm)}</div>`;
+  const img = p?.img ? `<img class="portrait" src="${esc(p.img)}" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;portrait none&quot;>${initials(nm)}</div>'">` : `<div class="portrait none">${initials(nm)}</div>`;
   if (!w) {
     $app.innerHTML = `<div class="profile">${img}<div><h1>${esc(nm)}</h1>${p?.sub ? `<div class="kicker">${esc(p.sub)}</div>` : ''}</div></div><div class="empty">No AEW matches on record yet.</div>`;
     return;
@@ -212,9 +212,9 @@ async function wrestler([id]) {
     <h2>Most faced</h2><div class="card">${w.opp.map(([o, ww, l, d]) => `<a class="row" href="#/h2h/${id}/${o}"><div class="grow">${esc(name(o))}</div><span class="small muted">${ww}-${l}-${d}</span></a>`).join('') || '<div class="empty">—</div>'}
       <div class="row"><a class="btn gold" href="#/search?vs=${id}">Head-to-head with anyone…</a></div></div>
     ${w.partners.length ? `<h2>Top partners</h2><div class="card">${w.partners.map(([o, c]) => `<a class="row" href="#/w/${o}"><div class="grow">${esc(name(o))}</div><span class="small muted">${c} matches</span></a>`).join('')}</div>` : ''}
-    <div class="foot"><a href="https://www.cagematch.net/?id=2&nr=${id}" target="_blank" rel="noopener">Cagematch profile</a>${p?.url ? ` · <a href="${esc(p.url)}" target="_blank" rel="noopener">AEW profile</a>` : ''}</div>`;
+    <div class="foot"><a href="https://aewresults.com/wrestler/${esc(id)}/" target="_blank" rel="noopener">aewresults.com profile</a>${p?.url ? ` · <a href="${esc(p.url)}" target="_blank" rel="noopener">AEW profile</a>` : ''}</div>`;
   $app.innerHTML = html;
-  const rows = await matchRows(w.m.slice(0, 25), +id);
+  const rows = await matchRows(w.m.slice(0, 25), id);
   const el = document.getElementById('recent');
   if (el) el.innerHTML = rows || '<div class="empty">—</div>';
 }
@@ -234,7 +234,7 @@ async function matchRows(refs, me) {
 
 async function h2h([a, b]) {
   const [wa, wb] = await Promise.all([wdetail(a), wdetail(b)]);
-  const ia = +a, ib = +b;
+  const ia = a, ib = b;
   const pa = portraitFor(a), pb = portraitFor(b);
   const pic = (p, id) => p?.img ? `<img class="portrait" style="width:100%;height:auto;aspect-ratio:4/5" src="${esc(p.img)}" alt="" referrerpolicy="no-referrer">` : `<div class="portrait none" style="width:100%;height:auto;aspect-ratio:4/5">${initials(name(id))}</div>`;
   const setB = new Set((wb?.m || []).map(([e, i]) => e + ':' + i));
@@ -257,9 +257,15 @@ async function h2h([a, b]) {
     ${team.length ? `<h2>As partners (${team.length})</h2><div class="card">${await matchRows(team, ia)}</div>` : ''}`;
 }
 
+function sourceLink(e) {
+  if (e.wiki) return `<a href="https://en.wikipedia.org/wiki/${encodeURIComponent(e.wiki.replace(/ /g, '_'))}" target="_blank" rel="noopener">View on Wikipedia</a>`;
+  if (e.date) return `<a href="https://aewresults.com/${e.date.replace(/-/g, '/')}/" target="_blank" rel="noopener">View on aewresults.com</a>`;
+  return '';
+}
+
 function footer() {
   const u = D.index.updated ? new Date(D.index.updated).toLocaleString() : '';
-  return `<div class="foot">Results data from <a href="https://www.cagematch.net" target="_blank" rel="noopener">Cagematch</a> · schedule &amp; photos from <a href="https://www.allelitewrestling.com" target="_blank" rel="noopener">AEW</a><br>Updated ${esc(u)}</div>`;
+  return `<div class="foot">Results from <a href="https://aewresults.com" target="_blank" rel="noopener">aewresults.com</a> &amp; <a href="https://en.wikipedia.org/wiki/List_of_All_Elite_Wrestling_pay-per-view_events" target="_blank" rel="noopener">Wikipedia</a> · schedule &amp; photos from <a href="https://www.allelitewrestling.com" target="_blank" rel="noopener">AEW</a><br>Updated ${esc(u)}</div>`;
 }
 
 boot().catch(err => { $app.innerHTML = `<div class="empty">No data yet — the first update is still running.<br><span class="small">${esc(err.message)}</span></div>`; });

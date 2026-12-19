@@ -1,7 +1,8 @@
+import json
 from pathlib import Path
 
-from scraper.parse import (parse_aew_events, parse_aew_roster, parse_event_page,
-                           parse_results_page)
+from scraper import aewresults, wiki
+from scraper.aew import parse_aew_events, parse_aew_roster
 
 FX = Path(__file__).parent / "fixtures"
 
@@ -10,61 +11,87 @@ def load(name):
     return (FX / name).read_text(encoding="utf-8")
 
 
-def test_results_page_events():
-    events, total = parse_results_page(load("results_page.html"))
-    assert total == 1230
-    assert [e["id"] for e in events] == [440700, 466312]
-    rev, col = events
-    assert rev["date"] == "2026-03-15" and rev["type"] == "Pay Per View" and rev["cat"] == "PPV"
-    assert rev["venue"] == "Crypto.com Arena" and rev["loc"] == "Los Angeles, California, USA"
-    assert col["cat"] == "Collision" and col["venue"] == "OG&E Coliseum"
+def sample():
+    d = json.loads(load("aewresults_sample.json"))
+    events, names = aewresults.build_events(d["posts"], d["terms"], d["teams"])
+    return {e["id"]: e for e in events}, names
 
 
-def test_title_change_multi_way():
-    m = parse_results_page(load("results_page.html"))[0][0]["matches"][0]
-    assert m["res"] == "W" and m["tc"] is True and m["time"] == "22:55"
-    assert m["title"] == "AEW National Title"
-    assert m["ids"][0] == [18237] and len(m["sides"]) == 4
-    assert m["sides"][1] == "{3827} (c)"
+def test_events_grouped_and_named():
+    ev, _ = sample()
+    assert set(ev) == {"2025-07-12-aew-all-in-2025-zero-hour", "2025-07-12-aew-all-in-2025",
+                       "2026-12-09-aew-dynamite-375", "2025-08-20-aew-dynamite-307"}
+    assert ev["2025-07-12-aew-all-in-2025"]["cat"] == "PPV"
+    assert ev["2025-07-12-aew-all-in-2025-zero-hour"]["cat"] == "Pre-show"
+    assert ev["2026-12-09-aew-dynamite-375"]["cat"] == "Dynamite"
 
 
-def test_tag_dq_and_teams():
-    ev = parse_results_page(load("results_page.html"))[0][0]
-    m = ev["matches"][1]
-    assert m["method"] == "DQ"
-    assert m["sides"][0] == "Babes Of Wrath ({26957} & {17272}) (c)"
-    assert m["ids"] == [[26957, 17272], [10084, 17027]]
-    assert ev["names"]["26957"] == "Harley Cameron"
+def test_team_labels_and_ids():
+    ev, names = sample()
+    m = ev["2025-07-12-aew-all-in-2025-zero-hour"]["matches"][0]
+    assert m["res"] == "W"
+    assert m["sides"] == ["FTR ({dax-harwood} & {cash-wheeler})", "The Outrunners ({turbo-floyd} & {truth-magnum})"]
+    assert m["ids"][0] == ["dax-harwood", "cash-wheeler"]
+    assert "ftr" not in names
 
 
-def test_draw_and_points():
-    ev = parse_results_page(load("results_page.html"))[0]
-    draw = ev[0]["matches"][2]
-    assert draw["res"] == "D" and draw["method"] == "Time Limit Draw"
-    two_of_three = ev[0]["matches"][3]
-    assert two_of_three["sides"] == ["{22328} (c)", "{20328}"]
-    cc = ev[1]["matches"][3]
-    assert cc["sides"] == ["{23592}", "{12214}"]
+def test_winner_moved_first_and_order():
+    ev, _ = sample()
+    dyn = ev["2026-12-09-aew-dynamite-375"]["matches"]
+    assert dyn[0]["sides"][0].startswith("{austin-gunn}")  # opening match, winners listed second in title
+    assert dyn[-1]["sides"][0] == "{konosuke-takeshita}"
+    assert "Continental Classic" in dyn[-1]["type"]
 
 
-def test_managers_and_unlinked_names():
-    col = parse_results_page(load("results_page.html"))[0][1]
-    six = col["matches"][0]
-    assert six["sides"][0] == "Ned Fulmer & Spanish Announce Project ({8047} & {10297})"
-    assert 20399 not in six["ids"][1]  # manager is not a participant
-    dco = col["matches"][1]
-    assert dco["res"] == "D" and dco["ids"] == [[3940], [4006]]
-    ref = col["matches"][2]
-    assert ref["method"] == "referee's decision" and ref["ids"][1] == [20610, 27789]
+def test_multiway_titles_and_title_changes():
+    ev, _ = sample()
+    ppv = ev["2025-07-12-aew-all-in-2025"]["matches"]
+    four = next(m for m in ppv if "Fatal 4 Way" in m["type"])
+    assert len(four["sides"]) == 4 and four["title"] == "AEW TNT Title" and four["tc"]
+    okada = next(m for m in ppv if m["sides"][0] == "{kazuchika-okada}")
+    assert "AEW Unified Title" in okada["title"] and okada["tc"]
+    page = next(m for m in ppv if m["sides"][0] == "{adam-page}")
+    assert page["method"] == "Submission" and page["title"] == "AEW World Title"
+    three_tag = next(m for m in ppv if "3 Way Tag" in m["type"])
+    assert len(three_tag["sides"]) == 2 and not three_tag.get("tc")
 
 
-def test_event_page_card():
-    ev = parse_event_page(load("event_page.html"), 464104)
-    assert ev["name"] == "AEW Worlds End 2026" and ev["cat"] == "PPV" and ev["date"] == "2026-12-19"
-    assert ev["venue"] == "Target Center"
-    assert [m["res"] for m in ev["matches"]] == ["U", "U", "U"]
-    assert ev["matches"][1]["sides"] == ["???", "???"]
-    assert len(ev["matches"][2]["sides"]) == 3
+def test_draw_and_excluded_show():
+    ev, _ = sample()
+    d = ev["2025-08-20-aew-dynamite-307"]["matches"][0]
+    assert d["res"] == "D" and d["method"] == "Time Limit"
+    assert d["sides"][0] == "Brodido ({brody-king} & {bandido})"
+    assert not any("cmll" in k for k in ev)
+
+
+def test_wikipedia_results_table():
+    names = {}
+    slug_of = wiki.make_slug_of({"adam-page": "Adam Page", "jon-moxley": "Jon Moxley"}, {"Hangman Page": "adam-page"})
+    ms = wiki.parse_results_table(load("wiki_ppv.txt"), slug_of, names)
+    assert ms[0]["pre"] and ms[0]["sides"][0] == "FTR ({cash-wheeler} & {dax-harwood})"
+    assert ms[1]["sides"][1] == "{gabe-kidd} & Death Riders ({claudio-castagnoli} & {wheeler-yuta})"
+    assert len(ms[2]["sides"]) == 4 and ms[2]["title"] == "AEW TNT Title"
+    assert ms[3]["sides"] == ["{adam-page}", "{jon-moxley} (c)"] and ms[3]["tc"]
+    assert ms[4]["res"] == "D"
+    assert ms[5]["res"] == "U" and ms[5]["ids"] == [["orange-cassidy"], ["adam-page"]]
+
+
+def test_wikipedia_list_rows():
+    text = """===2026===
+{| class="wikitable"
+|-
+! scope="row"|[[AEW Revolution (2026)|Revolution]]<ref>x</ref>
+|March 15
+|[[Los Angeles, California]]
+|-
+! scope="row" |[[AEW Worlds End (2026)|Worlds End]]
+|December 19
+|}"""
+    rows = wiki.parse_ppv_list(text)
+    assert rows == [
+        {"page": "AEW Revolution (2026)", "name": "Revolution", "year": 2026, "date": "2026-03-15"},
+        {"page": "AEW Worlds End (2026)", "name": "Worlds End", "year": 2026, "date": "2026-12-19"},
+    ]
 
 
 def test_aew_events():
@@ -72,10 +99,8 @@ def test_aew_events():
     assert [e["date"] for e in evs] == ["2027-04-10", "2026-12-23"]
     assert evs[0]["venue"] == "SoFi Stadium" and evs[0]["city"] == "Los Angeles, CA"
     assert evs[0]["poster"].endswith("/b/rs:fit:768/a.jpg")
-    assert evs[1]["url"] == "https://www.allelitewrestling.com/events/26"
 
 
 def test_aew_roster():
     r = parse_aew_roster(load("aew_roster.html"))
-    assert len(r) == 1 and r[0]["name"] == "Darby Allin"
-    assert r[0]["img"].endswith("1200b.jpg") or r[0]["img"].endswith("480b.jpg")
+    assert len(r) == 1 and r[0]["name"] == "Darby Allin" and r[0]["img"].endswith("480b.jpg")

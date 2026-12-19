@@ -5,24 +5,21 @@ head-to-head stats, announced cards for upcoming shows, and the AEW show schedul
 
 **Site:** https://dethdonald.github.io/AEW.Results/ (once GitHub Pages is on — see below)
 
-> **Status:** Cagematch's firewall (Sucuri) blocks automated requests from GitHub's servers, so the
-> Cagematch part is switched off (`CAGEMATCH: "0"` in the workflow) until another results source is chosen.
-> The AEW schedule and roster still update.
-
 ## How it works
 
 - `scraper/` (Python) collects the data:
-  - **Cagematch** (`cagematch.net`): all AEW results and announced cards. Cagematch's robots.txt asks for
-    527 seconds between requests, and the scraper sticks to that, even across runs.
-  - **AEW** (`allelitewrestling.com`): upcoming show dates/times/venues and roster portraits.
+  - **[aewresults.com](https://aewresults.com)**: every AEW match since 2019 (winners, losers, finish,
+    title changes) through the site's public WordPress API. The first run downloads the full history;
+    after that only new or edited matches are fetched. It usually runs about a week behind.
+  - **Wikipedia**: results and announced cards for PPVs near today, so PPV results show up the same night
+    and upcoming PPV match-ups are listed. Once aewresults.com covers a PPV, its version is used.
+  - **AEW** (`allelitewrestling.com`): upcoming show dates, times and venues, plus roster portraits.
     The portraits load straight from AEW's site, so no images are stored here.
-- `.github/workflows/update.yml` runs every 6 hours (and on demand from the **Actions** tab). Each run:
-  1. grabs AEW's schedule and roster,
-  2. pulls the 100 most recent shows from Cagematch,
-  3. pulls the announced cards for the next 4 shows,
-  4. continues the full-history backfill until it's done (about 13 pages, ~2 hours, one time only).
-  Results are committed to `docs/data/`.
+- `.github/workflows/update.yml` runs every 6 hours (and on demand from the **Actions** tab), rebuilds
+  the data and commits it to `docs/data/`.
 - `docs/` is the website (plain HTML/CSS/JS, no build step), served by GitHub Pages.
+
+Weekly TV cards aren't published anywhere structured, so **upcoming match-ups only show for PPVs**.
 
 ## Setup
 
@@ -32,19 +29,19 @@ head-to-head stats, announced cards for upcoming shows, and the AEW show schedul
 
 ## Tweaks
 
-- A roster photo not showing on a wrestler's page usually means AEW and Cagematch spell the name
-  differently. Add it to `data/name_overrides.json`, mapping the AEW name to the Cagematch wrestler ID
-  (the number in their Cagematch URL, `?id=2&nr=NUMBER`), e.g. `{"Kofi Kingston": 3687}`.
-- `UPCOMING_CARDS` (default 4) in the workflow env controls how many upcoming cards are fetched per run.
+- A missing roster photo, or a Wikipedia name that doesn't link up with someone's record, usually means
+  the sites spell the name differently. Add it to `data/name_overrides.json`, mapping that name to the
+  wrestler's aewresults.com slug (the end of their URL, `aewresults.com/wrestler/SLUG/`),
+  e.g. `{"Hangman Page": "adam-page", "Kofi Kingston": "kofi"}`.
 
 ## Local use
 
 ```sh
 pip install -r requirements.txt pytest
 python -m pytest            # parser tests
-python -m scraper.run build # rebuild site data from what's already downloaded
+python -m scraper.run update # fetch new data and rebuild docs/data
 cd docs && python -m http.server
 ```
 
-Data: [Cagematch](https://www.cagematch.net), [AEW](https://www.allelitewrestling.com). Personal fan project,
+Data: [aewresults.com](https://aewresults.com), [Wikipedia](https://en.wikipedia.org), [AEW](https://www.allelitewrestling.com). Personal fan project,
 not affiliated with AEW.
