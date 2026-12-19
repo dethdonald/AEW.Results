@@ -471,6 +471,7 @@ def resolve_people(session, titles: list[str]) -> dict[str, dict]:
         q = data.get("query", {})
         hop = {n["from"]: n["to"] for n in q.get("normalized", [])}
         redir = {n["from"]: n["to"] for n in q.get("redirects", [])}
+        frag = {n["from"] for n in q.get("redirects", []) if n.get("tofragment")}
         pages = {p["title"]: p for p in q.get("pages", [])}
         for t in chunk:
             final = hop.get(t, t)
@@ -480,6 +481,7 @@ def resolve_people(session, titles: list[str]) -> dict[str, dict]:
                 continue
             props = p.get("pageprops", {})
             out[t] = {"t": final, "d": props.get("wikibase-shortdesc"), "dis": "disambiguation" in props,
+                      "frag": hop.get(t, t) in frag,
                       "img": p.get("thumbnail", {}).get("source"), "file": p.get("pageimage")}
     return out
 
@@ -489,7 +491,9 @@ TEAM_DESC = re.compile(r"(?i)tag team|stable|faction|\bteam\b|\bduo\b|\btrio\b|\
 
 def is_person(entry: dict | None) -> bool:
     d = (entry or {}).get("d") or ""
-    return bool(entry) and not entry.get("dis") and bool(PERSON_DESC.search(d)) and not TEAM_DESC.search(d)
+    # a redirect to a section ("Mother Wayne" -> "Buddy Wayne#Personal life") is about someone else
+    return bool(entry) and not entry.get("dis") and not entry.get("frag") \
+        and bool(PERSON_DESC.search(d)) and not TEAM_DESC.search(d)
 
 
 # ---------------------------------------------------------------- retired / deceased (infobox fields)

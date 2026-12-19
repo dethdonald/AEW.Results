@@ -147,3 +147,8 @@ select { font: inherit; color: var(--text); background: var(--panel); border: 1p
 .chip.retired { color: #c9b27a; border-color: rgba(212,175,55,.35); }
 .portrait.memorial { filter: grayscale(1); }
 .cap .chip { font-size: 9px; padding: 1px 5px; vertical-align: middle; }
+.feud { padding: 12px 14px; }
+.feudfaces { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.feudfaces .faceset .mini + .mini { margin-left: -8px; }
+.feudnames { font-weight: 600; margin-bottom: 2px; }
+.feudnames a { border-bottom: 1px dotted var(--gold-dim); }

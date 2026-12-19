@@ -36,9 +36,10 @@ const badge = id => {
 const pct = r => { const t = r[0] + r[1]; return t ? Math.round(100 * r[0] / t) : 0; };
 
 async function boot() {
-  const [index, w, up, roster, portraits, teams, status] = await Promise.all([j('data/index.json'), j('data/wrestlers.json'), tryJ('data/upcoming.json'), tryJ('data/roster.json'), tryJ('data/portraits.json'), tryJ('data/teams.json'), tryJ('data/status.json')]);
+  const [index, w, up, roster, portraits, teams, status, feuds] = await Promise.all([j('data/index.json'), j('data/wrestlers.json'), tryJ('data/upcoming.json'), tryJ('data/roster.json'), tryJ('data/portraits.json'), tryJ('data/teams.json'), tryJ('data/status.json'), tryJ('data/feuds.json')]);
   D.teams = teams || {};
   D.status = status || {};
+  D.feuds = feuds || { wrestlers: [], teams: [] };
   window.D_teams = D.teams;
   D.index = index; D.w = w; D.up = up || { shows: [] };
   D.roster = Array.isArray(roster) ? { active: roster, former: [] } : (roster || { active: [], former: [] });
@@ -65,9 +66,9 @@ function route() {
   const [path, qs] = h.split('?');
   const parts = path.split('/');
   const q = Object.fromEntries(new URLSearchParams(qs || ''));
-  const tab = { '': 'home', shows: 'shows', e: 'shows', upcoming: 'upcoming', roster: 'roster', w: 'roster', t: 'roster', h2h: 'roster', search: 'roster' }[parts[0]] || 'home';
+  const tab = { '': 'home', feuds: 'home', shows: 'shows', e: 'shows', upcoming: 'upcoming', roster: 'roster', w: 'roster', t: 'roster', h2h: 'roster', search: 'roster' }[parts[0]] || 'home';
   document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
-  const view = { '': home, shows, e: eventView, upcoming, roster, w: wrestler, t: teamView, h2h, search }[parts[0]] || home;
+  const view = { '': home, feuds: feudsView, shows, e: eventView, upcoming, roster, w: wrestler, t: teamView, h2h, search }[parts[0]] || home;
   clearInterval(D.timer);
   Promise.resolve(view(parts.slice(1), q)).catch(err => { $app.innerHTML = `<div class="empty">Couldn't load that.<br><span class="small">${esc(err.message)}</span></div>`; });
   window.scrollTo(0, 0);
@@ -89,6 +90,24 @@ function countdown(startUtc) {
   return d ? `${d}d ${h}h ${m}m` : `${h}h ${m}m`;
 }
 
+function feudCard(f, team) {
+  const nm = id => team ? (D.teams[id]?.name || id) : name(id);
+  const href = id => team ? `#/t/${id}` : `#/w/${id}`;
+  const facesOf = ids => team ? ids.map(id => (D.teams[id]?.core || []).slice(0, 2).map(x => avatar(x, 'mini', false)).join('')).join('') : ids.slice(0, 4).map(id => avatar(id, 'mini', false)).join('');
+  const side = ids => ids.map(id => `<a href="${href(id)}">${esc(nm(id))}</a>`).join(' & ');
+  const lead = f.rec[0] === f.rec[1] ? `Series tied ${f.rec[0]}-${f.rec[1]}` : `${f.rec[0] > f.rec[1] ? side(f.A) : side(f.B)} lead ${Math.max(f.rec[0], f.rec[1])}-${Math.min(f.rec[0], f.rec[1])}`;
+  return `<div class="card feud"><div class="feudfaces"><div class="faceset">${facesOf(f.A)}</div><span class="vsdot">vs</span><div class="faceset">${facesOf(f.B)}</div></div>
+    <div class="feudnames">${side(f.A)} <span class="muted">vs</span> ${side(f.B)}</div>
+    <div class="muted small">${f.recent} meeting${f.recent === 1 ? '' : 's'} in the last 5 months · ${f.n} all-time · ${lead}</div>
+    ${f.next ? `<div class="small" style="margin-top:4px"><span class="chip PPV">Next</span> <a href="#/upcoming">${esc(f.next.event)}</a> · ${fmtDate(f.next.date)}</div>` : `<div class="muted small">Last met ${fmtDate(f.last)}</div>`}</div>`;
+}
+
+function feudsView() {
+  $app.innerHTML = `<h1>Feuds</h1><div class="muted small">Worked out from the results: people who keep facing each other at PPVs, or have a rematch booked.</div>
+    <h2>Singles &amp; groups</h2>${D.feuds.wrestlers.slice(0, 25).map(f => feudCard(f, false)).join('') || '<div class="empty">None right now.</div>'}
+    <h2>Tag teams &amp; factions</h2>${D.feuds.teams.slice(0, 12).map(f => feudCard(f, true)).join('') || '<div class="empty">None right now.</div>'}`;
+}
+
 function home() {
   const up = nextShows();
   const next = up[0];
@@ -103,6 +122,10 @@ function home() {
       <div class="muted small">${esc([a?.venue, a?.city].filter(Boolean).join(' · ') || next.cards[0]?.loc || '')}</div>
       ${a?.start_utc ? `<div class="countdown" id="cd">${countdown(a.start_utc)}</div>` : ''}</div></a>`;
     if (a?.start_utc) D.timer = setInterval(() => { const el = document.getElementById('cd'); if (el) el.textContent = countdown(a.start_utc); }, 30e3);
+  }
+  if (D.feuds.wrestlers.length) {
+    html += `<h2>Hot feuds</h2>` + D.feuds.wrestlers.slice(0, 3).map(f => feudCard(f, false)).join('')
+      + (D.feuds.teams[0] ? feudCard(D.feuds.teams[0], true) : '') + `<a class="btn" href="#/feuds">All feuds</a>`;
   }
   html += `<h2>Latest results</h2>`;
   html += recent.map(e => `<a class="card" href="#/e/${e.id}">
@@ -255,6 +278,8 @@ async function teamView([key]) {
       <div class="stat"><b>${t.rec[2]}</b><span>Draws</span></div><div class="stat"><b>${t.m.length}</b><span>PPV matches</span></div></div>
     <h2>Members</h2><div class="card">${t.core.map(id => `<a class="row" href="#/w/${id}">${avatar(id, 'mini', false)}<div class="grow">${esc(name(id))}</div>${D.member[id] ? '<span class="chip on-roster">Active</span>' : ''}</a>`).join('')}
       ${others.length ? `<div class="muted small" style="padding-top:10px">Also teamed: ${others.map(id => wlink(id)).join(', ')}</div>` : ''}</div>
+    ${(t.rivals || []).length ? `<h2>Rivals</h2><div class="card">${t.rivals.map(r => `<a class="row" href="#/t/${r.id}"><div class="grow"><div>${esc(D.teams[r.id]?.name || r.id)}</div>
+      <div class="muted small">${r.n} matches · last ${fmtDate(r.last)}</div></div><b class="small">${r.rec.join('-')}</b></a>`).join('')}</div>` : ''}
     <h2>Matches</h2><div class="card" id="recent"><div class="loading">Loading…</div></div>
     ${t.url ? `<div class="foot"><a href="${esc(t.url)}" target="_blank" rel="noopener">AEW profile</a></div>` : ''}`;
   const rows = await matchRows(t.m.slice(0, 30), t.core[0]);
@@ -314,6 +339,9 @@ async function wrestler([id]) {
       ${w.managed.clients.map(([c, k]) => `<a class="row" href="#/w/${c}">${avatar(c, 'mini', false)}<div class="grow">${esc(name(c))}</div><span class="muted">${k}</span></a>`).join('')}</div>` : ''}
     ${w.managers?.length ? `<h2>Managed by</h2><div class="card small">${w.managers.map(([c, k]) => `<a class="row" href="#/w/${c}">${avatar(c, 'mini', false)}<div class="grow">${esc(name(c))}</div><span class="muted">${k} matches</span></a>`).join('')}</div>` : ''}
     ${a[0] + a[1] + a[2] ? `<h2>Recent matches</h2><div class="card" id="recent"><div class="loading">Loading…</div></div>` : ''}
+    ${(w.feuds || []).length ? `<h2>Active feuds</h2>${w.feuds.map(f => feudCard(f, false)).join('')}` : ''}
+    ${(w.rivals || []).length ? `<h2>Greatest rivals</h2><div class="card">${w.rivals.map(r => `<a class="row" href="#/h2h/${id}/${r.id}">${avatar(r.id, 'mini', false)}<div class="grow"><div>${esc(name(r.id))}${badge(r.id)}</div>
+      <div class="muted small">${r.n} matches${r.singles ? ` (${r.singles} one-on-one)` : ''} · last ${fmtDate(r.last)}</div></div><b class="small">${r.rec.join('-')}</b></a>`).join('')}</div>` : ''}
     <h2>Most faced</h2><div class="card">${w.opp.map(([o, ww, l, d]) => `<a class="row" href="#/h2h/${id}/${o}"><div class="grow">${esc(name(o))}</div><span class="small muted">${ww}-${l}-${d}</span></a>`).join('') || '<div class="empty">—</div>'}
       <div class="row"><a class="btn gold" href="#/search?vs=${id}">Head-to-head with anyone…</a></div></div>
     ${w.partners.length ? `<h2>Top partners</h2><div class="card">${w.partners.map(([o, c]) => `<a class="row" href="#/w/${o}"><div class="grow">${esc(name(o))}</div><span class="small muted">${c} matches</span></a>`).join('')}</div>` : ''}

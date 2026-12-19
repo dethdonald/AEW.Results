@@ -80,6 +80,59 @@ def collect_events(today: str):
     return events + past, upcoming, names, titles
 
 
+def rivalry_tables(meet: dict, upcoming_pairs: dict, today: str):
+    """From head-to-head meetings: greatest rivals (by volume; singles count double) and active feuds
+    (repeat meetings recently, or a rematch already booked). Pairs that come from the same matches
+    (e.g. a 3-on-3 series) are merged into one group feud."""
+    from datetime import date as _d, timedelta
+    t = _d.fromisoformat(today)
+    recent = (t - timedelta(days=150)).isoformat()
+    year = (t - timedelta(days=365)).isoformat()
+    rivals, groups = defaultdict(list), {}
+    for (a, b), ms in meet.items():
+        ms = sorted(ms, reverse=True)
+        n = len(ms)
+        singles = sum(1 for x in ms if x[2])
+        rec_ = [sum(1 for x in ms if x[1] == c) for c in "WLD"]
+        last = ms[0][0]
+        rivals[a].append({"id": b, "n": n, "singles": singles, "rec": rec_, "last": last, "score": n + singles})
+        rec_ms = [x for x in ms if x[0] >= recent]
+        n_year = sum(1 for x in ms if x[0] >= year)
+        nxt = upcoming_pairs.get((a, b))
+        if not ((len(rec_ms) >= 2) or (rec_ms and n_year >= 2) or (nxt and n >= 1)):
+            continue
+        si, sj = ms[0][5], ms[0][6]
+        if si > sj:
+            continue  # handled from the other side
+        sig = (tuple((x[3], x[4]) for x in (rec_ms or ms[:1])), si, sj, (nxt or {}).get("id"))
+        g = groups.setdefault(sig, {"A": [], "B": [], "n": n, "recent": len(rec_ms), "rec": rec_, "last": last,
+                                    "next": nxt, "singles": singles,
+                                    "m": [[x[3], x[4], x[1]] for x in ms[:6]]})
+        if a not in g["A"]:
+            g["A"].append(a)
+        if b not in g["B"]:
+            g["B"].append(b)
+    feuds = []
+    for g in groups.values():
+        size = max(len(g["A"]), len(g["B"]))
+        g["heat"] = round(g["recent"] * 3 + g["singles"] / size + (4 if g["next"] else 0) + min(g["n"], 6) * 0.5, 1)
+        feuds.append(g)
+    # drop a pair feud when the same people are already a bigger group feud over the same matches
+    feuds.sort(key=lambda f: (-len(f["A"]) - len(f["B"]), -f["heat"]))
+    kept, seen = [], set()
+    for f in feuds:
+        pairs = {(x, y) for x in f["A"] for y in f["B"]}
+        sig = tuple(tuple(m[:2]) for m in f["m"][: f["recent"] or 1])
+        if all((p_, sig) in seen for p_ in pairs):
+            continue
+        seen.update((p_, sig) for p_ in pairs)
+        kept.append(f)
+    kept.sort(key=lambda f: (-f["heat"], f["last"]))
+    for a in rivals:
+        rivals[a].sort(key=lambda r: (-r["score"], r["last"]))
+    return rivals, kept
+
+
 def team_key(name: str) -> str:
     return slugify(re.sub(r"(?i)^the\s+", "", name))
 
@@ -144,6 +197,8 @@ def build_all():
     rec = defaultdict(lambda: {"all": [0, 0, 0], "ppv": [0, 0, 0], "year": defaultdict(lambda: [0, 0, 0]),
                                "m": [], "opp": defaultdict(lambda: [0, 0, 0]), "tm": Counter(),
                                "first": None, "last": None, "teams": {}, "mgr_by": Counter()})
+    meet = defaultdict(list)       # (a, b) wrestler pair -> [(date, code for a, singles, event id, idx)]
+    tmeet = defaultdict(list)      # (team a, team b) -> same
     tms = defaultdict(lambda: {"names": Counter(), "members": Counter(), "sizes": Counter(), "rec": [0, 0, 0],
                                "m": [], "first": None, "last": None})
     mgr = defaultdict(lambda: {"n": 0, "rec": [0, 0, 0], "clients": Counter(), "m": [], "first": None, "last": None})
@@ -183,6 +238,25 @@ def build_all():
                     g["last"] = e["date"]
                     for wid in m["ids"][si]:
                         rec[wid]["mgr_by"][mid] += 1
+            singles = len(m["ids"]) == 2 and all(len(x) == 1 for x in m["ids"])
+            for si, side in enumerate(m["ids"]):
+                for sj, other in enumerate(m["ids"]):
+                    if si == sj:
+                        continue
+                    code = "D" if m["res"] == "D" else ("W" if si == 0 else "L" if sj == 0 else "-")
+                    for a_ in side:
+                        for b_ in other:
+                            meet[(a_, b_)].append((e["date"], code, singles, e["id"], i, si, sj))
+            side_teams = {}
+            for tname, members in m.get("teams", []):
+                k_ = next((k for k, side in enumerate(m["ids"]) if set(members) & set(side)), None)
+                if k_ is not None:
+                    side_teams.setdefault(k_, team_key(tname))
+            for si, ta in side_teams.items():
+                for sj, tb in side_teams.items():
+                    if si != sj and ta != tb:
+                        code = "D" if m["res"] == "D" else ("W" if si == 0 else "L" if sj == 0 else "-")
+                        tmeet[(ta, tb)].append((e["date"], code, True, e["id"], i, si, sj))
             for si, side in enumerate(m["ids"]):
                 slot, code = (2, "D") if m["res"] == "D" else ((0, "W") if si == 0 else (1, "L"))
                 for wid in side:
@@ -354,6 +428,38 @@ def build_all():
                          "members": [w for w, _ in t["members"].most_common()], "core": core,
                          "rec": t["rec"], "first": t["first"], "last": t["last"], "m": list(reversed(t["m"])),
                          "img": card.get("img") if card else None, "url": card.get("url") if card else None}
+    # ---- rivalries & feuds, from who keeps facing whom (and rematches already on upcoming cards)
+    up_pairs, up_team_pairs = {}, {}
+    for e in sorted(upcoming_cards, key=lambda e: e["date"]):
+        for m in e.get("matches", []):
+            for si, side in enumerate(m["ids"]):
+                for sj, other in enumerate(m["ids"]):
+                    if si != sj:
+                        for a_ in side:
+                            for b_ in other:
+                                up_pairs.setdefault((a_, b_), {"event": e["name"], "date": e["date"], "id": e["id"]})
+            st = {}
+            for tname, members in m.get("teams", []):
+                k_ = next((k for k, side in enumerate(m["ids"]) if set(members) & set(side)), None)
+                if k_ is not None:
+                    st.setdefault(k_, team_key(tname))
+            for si, ta in st.items():
+                for sj, tb in st.items():
+                    if si != sj:
+                        up_team_pairs.setdefault((ta, tb), {"event": e["name"], "date": e["date"], "id": e["id"]})
+    w_rivals, w_feuds = rivalry_tables(meet, up_pairs, today)
+    t_rivals, t_feuds = rivalry_tables({k: v for k, v in tmeet.items() if k[0] in teams_out and k[1] in teams_out},
+                                       up_team_pairs, today)
+    _save(DATA / "feuds.json", {"wrestlers": w_feuds[:40], "teams": t_feuds[:20]})
+    for k, t in teams_out.items():
+        t["rivals"] = t_rivals.get(k, [])[:6]
+    for wid in list(rec):
+        pth = wdir / f"{wid}.json"
+        if pth.exists():
+            d = json.loads(pth.read_text(encoding="utf-8"))
+            d["rivals"] = w_rivals.get(wid, [])[:6]
+            d["feuds"] = [f for f in w_feuds if wid in f["A"] or wid in f["B"]][:4]
+            _save(pth, d)
     _save(DATA / "teams.json", teams_out)
     for a in active:  # roster cards that are teams (e.g. Young Bucks) link to the team page
         if not a["wid"] and team_key(a["name"]) in teams_out:
