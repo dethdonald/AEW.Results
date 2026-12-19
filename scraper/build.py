@@ -360,3 +360,12 @@ def build_all():
             a["team"] = team_key(a["name"])
     _save(DATA / "roster.json", roster)
     _save(DATA / "portraits.json", portraits)
+
+    # ---- R.I.P. / retired, from Wikipedia infoboxes
+    status_src = _load(SRC / "wiki_status.json", {})
+    status = {}
+    for p in people.values():
+        st = status_src.get(p["t"]) if wiki.is_person(p) else None
+        if st:
+            status.setdefault(slugify(p["t"]), st)
+    _save(DATA / "status.json", {k: v for k, v in status.items() if k in wrestlers})

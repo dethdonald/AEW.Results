@@ -143,3 +143,7 @@ select { font: inherit; color: var(--text); background: var(--panel); border: 1p
 .teamhead { display: flex; gap: 14px; align-items: flex-end; }
 .teamfaces.big { width: 130px; display: flex; flex-wrap: wrap; gap: 4px; flex: none; }
 .teamfaces.big .face { width: 62px; }
+.chip.rip { background: #f2f2f4; color: #111; border-color: #f2f2f4; }
+.chip.retired { color: #c9b27a; border-color: rgba(212,175,55,.35); }
+.portrait.memorial { filter: grayscale(1); }
+.cap .chip { font-size: 9px; padding: 1px 5px; vertical-align: middle; }

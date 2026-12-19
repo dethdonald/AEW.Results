@@ -26,11 +26,19 @@ const avatar = (id, cls = 'mini', link = true) => {
   return `<${tag} ${link ? `href="#/w/${id}"` : ''} class="${cls}" title="${esc(n)}">${p?.img ? `<img src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<span>${initials(n)}</span>'">` : `<span>${initials(n)}</span>`}</${tag}>`;
 };
 const logoImg = (url, cls = 'logo') => url ? `<img class="${cls}" src="${esc(url)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
+const yr = d => d ? d.slice(0, 4) : '';
+const badge = id => {
+  const st = D.status[id];
+  if (!st) return '';
+  if (st.died) return ` <span class="chip rip" title="Passed away ${esc(fmtDate(st.died.length > 4 ? st.died : st.died + '-01-01'))}">R.I.P.</span>`;
+  return ` <span class="chip retired">Retired</span>`;
+};
 const pct = r => { const t = r[0] + r[1]; return t ? Math.round(100 * r[0] / t) : 0; };
 
 async function boot() {
-  const [index, w, up, roster, portraits, teams] = await Promise.all([j('data/index.json'), j('data/wrestlers.json'), tryJ('data/upcoming.json'), tryJ('data/roster.json'), tryJ('data/portraits.json'), tryJ('data/teams.json')]);
+  const [index, w, up, roster, portraits, teams, status] = await Promise.all([j('data/index.json'), j('data/wrestlers.json'), tryJ('data/upcoming.json'), tryJ('data/roster.json'), tryJ('data/portraits.json'), tryJ('data/teams.json'), tryJ('data/status.json')]);
   D.teams = teams || {};
+  D.status = status || {};
   window.D_teams = D.teams;
   D.index = index; D.w = w; D.up = up || { shows: [] };
   D.roster = Array.isArray(roster) ? { active: roster, former: [] } : (roster || { active: [], former: [] });
@@ -191,7 +199,7 @@ function teamTile(k, t) {
 
 function roster(_, q) {
   const tab = q.s === 'inactive' ? 'inactive' : 'active';
-  const roles = tab === 'active' ? ROLES : ['Wrestlers', 'Men', 'Women', 'Tag team', 'Trio', 'Faction', 'Managers'];
+  const roles = tab === 'active' ? ROLES : ['Wrestlers', 'Men', 'Women', 'Tag team', 'Trio', 'Faction', 'Managers', 'Retired', 'R.I.P.'];
   const role = roles.includes(q.f) ? q.f : 'Wrestlers';
   const nActive = D.roster.active.filter(isWrestler).length;
   const link = (s2, f) => `#/roster?${s2 === 'inactive' ? 's=inactive&' : ''}f=${encodeURIComponent(f)}`;
@@ -219,15 +227,16 @@ function roster(_, q) {
         const ext = !x.wid && !x.team;
         return `<a class="tile" href="${esc(href)}" ${ext ? 'target="_blank" rel="noopener"' : ''}>
           ${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;noimg&quot;>${initials(x.name)}</div>'">` : `<div class="noimg">${initials(x.name)}</div>`}
-          <div class="cap">${esc(x.name)}${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</div></a>`;
+          <div class="cap">${esc(x.name)}${x.wid ? badge(x.wid) : ''}${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</div></a>`;
       }).join('') || '<div class="empty">Nobody here.</div>';
     } else {
-      const want = r => role === 'Wrestlers' ? r !== 'Managers' : role === 'Managers' ? r === 'Managers' : false;
+      const want = (r, id) => role === 'Retired' ? D.status[id]?.retired && !D.status[id]?.died : role === 'R.I.P.' ? !!D.status[id]?.died
+        : role === 'Wrestlers' ? r !== 'Managers' : role === 'Managers' ? r === 'Managers' : false;
       // gender for inactive people comes from their tag partners' / opponents' divisions isn't known, so Men/Women use AEW's list only
-      const list = D.roster.former.filter(x => x[1].toLowerCase().includes(k) && (want(x[7]) || (['Men', 'Women'].includes(role) && x[8] === role))).slice(0, 400);
+      const list = D.roster.former.filter(x => x[1].toLowerCase().includes(k) && (want(x[7], x[0]) || (['Men', 'Women'].includes(role) && x[8] === role))).slice(0, 400);
       g.className = 'card';
       g.innerHTML = list.map(([id, n, w, l, d, first, last, r]) => `<a class="row" href="#/w/${id}">
-          ${D.portrait[id] ? avatar(id, 'avatar', false) : `<div class="avatar">${initials(n)}</div>`}<div class="grow"><div class="ellipsis">${esc(n)}</div>
+          ${D.portrait[id] ? avatar(id, 'avatar', false) : `<div class="avatar">${initials(n)}</div>`}<div class="grow"><div class="ellipsis">${esc(n)}${badge(id)}</div>
           <div class="muted small">${r === 'Managers' ? 'Manager · last seen' : 'Last AEW match'} ${fmtDate(last)}${w + l + d ? ` · ${w}-${l}-${d}` : ''}</div></div></a>`).join('') || '<div class="empty">Nobody here.</div>';
     }
   };
@@ -279,14 +288,18 @@ async function wrestler([id]) {
   const nm = name(id);
   const p = portraitFor(id);
   const mem = D.member[id];
-  const img = p?.img ? `<img class="portrait" src="${esc(p.img)}" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;portrait none&quot;>${initials(nm)}</div>'">` : `<div class="portrait none">${initials(nm)}</div>`;
+  const memorial = D.status[id]?.died ? ' memorial' : '';
+  const img = p?.img ? `<img class="portrait${memorial}" src="${esc(p.img)}" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;portrait none&quot;>${initials(nm)}</div>'">` : `<div class="portrait none">${initials(nm)}</div>`;
   if (!w) {
     $app.innerHTML = `<div class="profile">${img}<div><h1>${esc(nm)}</h1>${mem?.sub ? `<div class="kicker">${esc(mem.sub)}</div>` : ''}</div></div><div class="empty">No AEW matches on record yet.</div>`;
     return;
   }
   const a = w.all;
   const last = (D.w[id] || [])[5];
-  const status = mem ? `<span class="chip on-roster">Active roster${mem.role && !['Men', 'Women', 'Wrestlers'].includes(mem.role) ? ' · ' + esc(mem.role.replace(/s$/, '')) : ''}</span>` : `<span class="chip">Inactive</span>${last ? ` <span class="muted small">last AEW match ${fmtDate(last)}</span>` : ''}`;
+  const st = D.status[id] || {};
+  const legacy = st.died ? `<span class="chip rip">R.I.P.</span> <span class="muted small">Passed away ${st.died.length > 4 ? fmtDate(st.died) : st.died}</span><br>`
+    : st.retired ? `<span class="chip retired">Retired</span> <span class="muted small">${st.retired.length > 4 ? fmtDate(st.retired) : st.retired}</span><br>` : '';
+  const status = legacy + (st.died ? '' : mem ? `<span class="chip on-roster">Active roster${mem.role && !['Men', 'Women', 'Wrestlers'].includes(mem.role) ? ' · ' + esc(mem.role.replace(/s$/, '')) : ''}</span>` : `<span class="chip">Inactive</span>${last ? ` <span class="muted small">last AEW match ${fmtDate(last)}</span>` : ''}`);
   let html = `<div class="profile">${img}<div><h1>${esc(nm)}</h1>${mem?.sub ? `<div class="kicker">${esc(mem.sub)}</div>` : ''}<div style="margin:4px 0">${status}</div>
       <div class="muted small">${a[0] + a[1] ? pct(a) + '% win rate' : (w.managed ? 'Manager' : '')}</div></div></div>
     ${a[0] + a[1] + a[2] ? `<div class="stats"><div class="stat w"><b>${a[0]}</b><span>Wins</span></div><div class="stat l"><b>${a[1]}</b><span>Losses</span></div>

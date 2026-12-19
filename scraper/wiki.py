@@ -490,3 +490,40 @@ TEAM_DESC = re.compile(r"(?i)tag team|stable|faction|\bteam\b|\bduo\b|\btrio\b|\
 def is_person(entry: dict | None) -> bool:
     d = (entry or {}).get("d") or ""
     return bool(entry) and not entry.get("dis") and bool(PERSON_DESC.search(d)) and not TEAM_DESC.search(d)
+
+
+# ---------------------------------------------------------------- retired / deceased (infobox fields)
+
+def _infobox_date(value: str) -> str | None:
+    """'{{death date and age|2020|12|26|...}}', 'May 16, 2000', '[[Revolution (2024)|March 3, 2024]]', '2019' -> ISO date or year."""
+    value = re.sub(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>", "", value, flags=re.S)
+    m = re.search(r"\{\{\s*death date[^|]*\|\s*(?:df=\w+\|\s*|mf=\w+\|\s*)?(\d{4})\|(\d{1,2})\|(\d{1,2})", value, re.I)
+    if m:
+        return date(int(m.group(1)), int(m.group(2)), int(m.group(3))).isoformat()
+    plain = clean(_LINK.sub(lambda x: x.group(2) or x.group(1), value))
+    d = _date_of(plain)
+    if d:
+        return d
+    y = re.search(r"\b(19|20)\d{2}\b", plain)
+    return y.group(0) if y else None
+
+
+def people_status(session, titles: list[str]) -> dict[str, dict]:
+    """Article title -> {'died': date} and/or {'retired': date or year}, from the infobox in each lead section."""
+    out = {}
+    titles = sorted(set(titles))
+    for k in range(0, len(titles), 50):
+        data = api(session, action="query", prop="revisions", rvprop="content", rvslots="main", rvsection=0,
+                   titles="|".join(titles[k:k + 50]))
+        for p in data.get("query", {}).get("pages", []):
+            text = (p.get("revisions") or [{}])[0].get("slots", {}).get("main", {}).get("content", "")
+            st = {}
+            for field, key in (("death_date", "died"), ("retired", "retired")):
+                m = re.search(r"^\s*\|\s*" + field + r"\s*=(.*)$", text, re.M)
+                if m and clean(m.group(1)):
+                    d = _infobox_date(m.group(1))
+                    if d:
+                        st[key] = d
+            if st:
+                out[p["title"]] = st
+    return out

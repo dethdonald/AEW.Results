@@ -167,3 +167,11 @@ def test_aew_roster_photos_from_page_data():
     d = parse_aew_roster_data(load("aew_roster.html"))
     darby = d["https://www.allelitewrestling.com/roster/116"]
     assert darby["cats"] == ["Men"] and darby["img"] == "https://www.allelitewrestling.com/imgproxy/480.jpg"
+
+
+def test_infobox_dates():
+    assert wiki._infobox_date("{{death date and age|2020|12|26|1979|12|16}}") == "2020-12-26"
+    assert wiki._infobox_date("[[Revolution (2024)|March 3, 2024]]") == "2024-03-03"
+    assert wiki._infobox_date("May 16, 2000<ref>{{Cite web|url=x}}</ref>") == "2000-05-16"
+    assert wiki._infobox_date("2019") == "2019"
+    assert wiki._infobox_date("") is None

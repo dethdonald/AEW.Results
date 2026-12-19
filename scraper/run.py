@@ -125,6 +125,10 @@ def update_wikipedia(s):
     people = wiki.resolve_people(s, sorted(targets))
     save(SRC / "wiki_people.json", people, compact=True)
     log(f"wikipedia: resolved {len(people)} of {len(targets)} names")
+    persons = sorted({p["t"] for p in people.values() if wiki.is_person(p)})
+    status = wiki.people_status(s, persons)
+    save(SRC / "wiki_status.json", status)
+    log(f"wikipedia: {sum('died' in v for v in status.values())} deceased, {sum('retired' in v for v in status.values())} retired")
     save(SRC / "wiki_ppv_pages.json", pages, compact=True)
 
 
