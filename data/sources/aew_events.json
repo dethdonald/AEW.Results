@@ -51,7 +51,7 @@
   "venue": "Gateway Arena",
   "city": "Atlanta, GA",
   "url": "https://www.allelitewrestling.com/events/37",
-  "poster": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "poster": null,
   "tickets": "https://www.ticketmaster.com/artist/2661174?venueId=115858"
  },
  {
@@ -62,7 +62,7 @@
   "venue": "H-E-B Center",
   "city": "Cedar Park, TX",
   "url": "https://www.allelitewrestling.com/events/39",
-  "poster": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "poster": null,
   "tickets": "https://www.ticketmaster.com/event/3A006563991C5413"
  },
  {
@@ -73,7 +73,7 @@
   "venue": "Arlington Expo Center",
   "city": "Arlington, TX",
   "url": "https://www.allelitewrestling.com/events/40",
-  "poster": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "poster": null,
   "tickets": "https://www.etix.com/ticket/v/34362/arlington-esports-stadiumperformance_id=72871278&country=US&language=en"
  },
  {
@@ -84,7 +84,7 @@
   "venue": "Payne Arena",
   "city": "Hidalgo, TX",
   "url": "https://www.allelitewrestling.com/events/41",
-  "poster": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "poster": null,
   "tickets": "https://www.ticketmaster.com/event/3A006564F291D4B5"
  },
  {
@@ -95,7 +95,7 @@
   "venue": "Arlington Expo Center",
   "city": "Arlington, TX",
   "url": "https://www.allelitewrestling.com/events/42",
-  "poster": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "poster": null,
   "tickets": "https://www.etix.com/ticket/v/34362/arlington-esports-stadiumperformance_id=72871278&country=US&language=en"
  },
  {
@@ -106,7 +106,7 @@
   "venue": "UNO Lakefront Arena",
   "city": "New Orleans, LA",
   "url": "https://www.allelitewrestling.com/events/43",
-  "poster": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "poster": null,
   "tickets": "https://www.ticketmaster.com/event/1B00656B3989EF8C"
  },
  {
@@ -117,7 +117,7 @@
   "venue": "Arlington Expo Center",
   "city": "Arlington, TX",
   "url": "https://www.allelitewrestling.com/events/44",
-  "poster": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "poster": null,
   "tickets": "https://www.etix.com/ticket/v/34362/arlington-esports-stadiumperformance_id=72871278&country=US&language=en"
  },
  {
@@ -128,7 +128,7 @@
   "venue": "Tucson Arena",
   "city": "Tucson, AZ",
   "url": "https://www.allelitewrestling.com/events/45",
-  "poster": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "poster": null,
   "tickets": "https://www.ticketmaster.com/event/1900655E9A1839E6"
  },
  {
@@ -139,7 +139,7 @@
   "venue": "Smart Financial Centre",
   "city": "Sugar Land, TX",
   "url": "https://www.allelitewrestling.com/events/46",
-  "poster": "https://www.allelitewrestling.comdata:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "poster": null,
   "tickets": "https://us.atgtickets.com/events/aew/smart-financial-centre/calendar"
  }
 ]
