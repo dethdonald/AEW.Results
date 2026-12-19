@@ -152,6 +152,8 @@ def _unit(fragment: str, slug_of, names: dict) -> tuple[str, list[str]]:
             return f"{tname} ({join_names(labels)})", ids
         fragment = team.group(1).strip()  # annotation like "(Strong)" or "(3)"
     m = _LINK.fullmatch(fragment)
+    if not m and "[[" in fragment:  # e.g. "All [[TBA]]": text, not a person
+        return clean(_LINK.sub(lambda x: x.group(2) or x.group(1), fragment)), []
     target, shown = (m.group(1), m.group(2) or m.group(1)) if m else (fragment, fragment)
     if not shown or not re.search(r"[A-Za-z]", shown) or shown in ("???", "TBA", "TBD"):
         return clean(shown) or "TBA", []
@@ -197,7 +199,7 @@ def _match(text: str, stip: str, time_: str, slug_of, names) -> dict | None:
     if not text:
         return None
     titles = [clean(t or g) for g, t in _LINK.findall(stip) if "Championship" in (t or g)]
-    stip_plain = clean(_LINK.sub(lambda m: m.group(2) or m.group(1), stip))
+    stip_plain = clean(_LINK.sub(lambda m: m.group(2) or m.group(1), stip).replace("''", ""))
     multi = bool(re.search(r"(?i)three-way|four-way|five-way|six-way|\bway\b|battle royal|gauntlet|elimination", stip_plain))
     method = None
     mm = re.search(r"\s+by\s+(.+)$", text)
