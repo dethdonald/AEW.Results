@@ -310,17 +310,22 @@ def build_ppv_events(rows: list[dict], pages: dict[str, str], slug_of) -> tuple[
     return events, names
 
 
-def make_slug_of(known: dict[str, str], overrides: dict[str, str]):
-    """Map a Wikipedia link to an aewresults.com wrestler slug when the names agree."""
+def make_slug_of(known: dict[str, str], overrides: dict[str, str], people: dict | None = None):
+    """Map a Wikipedia link to one id per person.
+
+    Links are first followed through Wikipedia's redirects, so old and alternate ring names
+    ([[Matt Jackson]], [[Nicholas Jackson (wrestler)]]) land on the same article and the same id."""
+    people = people or {}
     by_norm = {norm_name(n): s for s, n in known.items()}
     by_norm.update({norm_name(k): v for k, v in overrides.items()})
 
     def slug_of(target: str, shown: str) -> str:
-        for cand in (shown, target):
-            s = by_norm.get(norm_name(cand))
-            if s:
-                return s
-        return slugify(target or shown)
+        p = people.get(target) or people.get(target[:1].upper() + target[1:])
+        canon = p["t"] if p and not p.get("dis") else None
+        for cand in (canon, target, shown):
+            if cand and by_norm.get(norm_name(cand)):
+                return by_norm[norm_name(cand)]
+        return slugify(canon or target or shown)
     return slug_of
 
 
@@ -433,3 +438,51 @@ def ppv_series(page: str) -> str:
     """'AEW Revolution (2026)' -> 'AEW Revolution'; 'All In (2025)' -> 'All In (AEW)'."""
     base = re.sub(r"\s*\(\d{4}\)$", "", page)
     return base if base.startswith("AEW ") else f"{base} (AEW)"
+
+
+# ---------------------------------------------------------------- people: canonical names + free photos
+
+PERSON_DESC = re.compile(r"(?i)wrestl|manager|valet|referee|commentator|announcer|presenter|personality|interviewer|executive|promoter|trainer")
+
+
+def link_targets(text: str) -> set[str]:
+    """Link targets inside results tables and title-reign champion fields (the people we care about)."""
+    out = set()
+    for tpl in mwp.parse(text).filter_templates():
+        n = str(tpl.name).strip().lower()
+        if n.startswith("pro wrestling results table"):
+            out.update(g.strip() for g, _ in _LINK.findall(str(tpl)))
+        elif n == "pwtitlereign" and tpl.has("champion"):
+            champ = _champion_wikitext(str(tpl.get("champion").value))
+            out.update(g.strip() for g, _ in _LINK.findall(champ))
+    return {t for t in out if t and not t.lower().startswith(("file:", "image:", "category:"))}
+
+
+def resolve_people(session, titles: list[str]) -> dict[str, dict]:
+    """title -> {t: article title after redirects, d: short description, img: free lead photo, file}.
+    pilicense=free means Wikipedia only returns freely licensed (Commons) images."""
+    out = {}
+    titles = sorted(set(titles))
+    for k in range(0, len(titles), 50):
+        chunk = titles[k:k + 50]
+        data = api(session, action="query", redirects=1, titles="|".join(chunk),
+                   prop="pageprops|pageimages", ppprop="wikibase-shortdesc|disambiguation",
+                   piprop="thumbnail|name", pithumbsize=400, pilicense="free")
+        q = data.get("query", {})
+        hop = {n["from"]: n["to"] for n in q.get("normalized", [])}
+        redir = {n["from"]: n["to"] for n in q.get("redirects", [])}
+        pages = {p["title"]: p for p in q.get("pages", [])}
+        for t in chunk:
+            final = hop.get(t, t)
+            final = redir.get(final, final)
+            p = pages.get(final)
+            if not p or p.get("missing"):
+                continue
+            props = p.get("pageprops", {})
+            out[t] = {"t": final, "d": props.get("wikibase-shortdesc"), "dis": "disambiguation" in props,
+                      "img": p.get("thumbnail", {}).get("source"), "file": p.get("pageimage")}
+    return out
+
+
+def is_person(entry: dict | None) -> bool:
+    return bool(entry) and not entry.get("dis") and bool(PERSON_DESC.search(entry.get("d") or ""))

@@ -29,11 +29,13 @@ const logoImg = (url, cls = 'logo') => url ? `<img class="${cls}" src="${esc(url
 const pct = r => { const t = r[0] + r[1]; return t ? Math.round(100 * r[0] / t) : 0; };
 
 async function boot() {
-  const [index, w, up, roster] = await Promise.all([j('data/index.json'), j('data/wrestlers.json'), tryJ('data/upcoming.json'), tryJ('data/roster.json')]);
+  const [index, w, up, roster, portraits] = await Promise.all([j('data/index.json'), j('data/wrestlers.json'), tryJ('data/upcoming.json'), tryJ('data/roster.json'), tryJ('data/portraits.json')]);
   D.index = index; D.w = w; D.up = up || { shows: [] };
   D.roster = Array.isArray(roster) ? { active: roster, former: [] } : (roster || { active: [], former: [] });
+  D.member = {};
+  for (const r of D.roster.active) if (r.wid) D.member[r.wid] = r;
   D.portrait = {};
-  for (const r of D.roster.active) if (r.wid) D.portrait[r.wid] = r;
+  for (const [id, [img, src, file]] of Object.entries(portraits || {})) D.portrait[id] = { img, src, file };
   D.byId = new Map(index.events.map(e => [e.id, e]));
   window.addEventListener('hashchange', route);
   route();
@@ -206,7 +208,7 @@ function roster(_, q) {
       const list = D.roster.former.filter(x => x[1].toLowerCase().includes(k) && (!q.f || q.f === 'All' || x[7] === q.f)).slice(0, 400);
       g.className = 'card';
       g.innerHTML = list.map(([id, n, w, l, d, first, last, role]) => `<a class="row" href="#/w/${id}">
-          <div class="avatar">${initials(n)}</div><div class="grow"><div class="ellipsis">${esc(n)}</div>
+          ${D.portrait[id] ? avatar(id, 'avatar', false) : `<div class="avatar">${initials(n)}</div>`}<div class="grow"><div class="ellipsis">${esc(n)}</div>
           <div class="muted small">${role === 'Managers' ? 'Manager · last seen' : 'Last AEW match'} ${fmtDate(last)}${w + l + d ? ` · ${w}-${l}-${d}` : ''}</div></div></a>`).join('') || '<div class="empty">Nobody here.</div>';
     }
   };
@@ -239,15 +241,16 @@ async function wrestler([id]) {
   const w = await wdetail(id);
   const nm = name(id);
   const p = portraitFor(id);
+  const mem = D.member[id];
   const img = p?.img ? `<img class="portrait" src="${esc(p.img)}" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;portrait none&quot;>${initials(nm)}</div>'">` : `<div class="portrait none">${initials(nm)}</div>`;
   if (!w) {
-    $app.innerHTML = `<div class="profile">${img}<div><h1>${esc(nm)}</h1>${p?.sub ? `<div class="kicker">${esc(p.sub)}</div>` : ''}</div></div><div class="empty">No AEW matches on record yet.</div>`;
+    $app.innerHTML = `<div class="profile">${img}<div><h1>${esc(nm)}</h1>${mem?.sub ? `<div class="kicker">${esc(mem.sub)}</div>` : ''}</div></div><div class="empty">No AEW matches on record yet.</div>`;
     return;
   }
   const a = w.all;
   const last = (D.w[id] || [])[5];
-  const status = p ? `<span class="chip on-roster">Active roster</span>` : `<span class="chip">Inactive</span>${last ? ` <span class="muted small">last AEW match ${fmtDate(last)}</span>` : ''}`;
-  let html = `<div class="profile">${img}<div><h1>${esc(nm)}</h1>${p?.sub ? `<div class="kicker">${esc(p.sub)}</div>` : ''}<div style="margin:4px 0">${status}</div>
+  const status = mem ? `<span class="chip on-roster">Active roster${mem.role && !['Men', 'Women', 'Wrestlers'].includes(mem.role) ? ' · ' + esc(mem.role.replace(/s$/, '')) : ''}</span>` : `<span class="chip">Inactive</span>${last ? ` <span class="muted small">last AEW match ${fmtDate(last)}</span>` : ''}`;
+  let html = `<div class="profile">${img}<div><h1>${esc(nm)}</h1>${mem?.sub ? `<div class="kicker">${esc(mem.sub)}</div>` : ''}<div style="margin:4px 0">${status}</div>
       <div class="muted small">${a[0] + a[1] ? pct(a) + '% win rate' : (w.managed ? 'Manager' : '')}</div></div></div>
     ${a[0] + a[1] + a[2] ? `<div class="stats"><div class="stat w"><b>${a[0]}</b><span>Wins</span></div><div class="stat l"><b>${a[1]}</b><span>Losses</span></div>
       <div class="stat"><b>${a[2]}</b><span>Draws</span></div><div class="stat"><b>${a[0] + a[1] + a[2]}</b><span>Matches</span></div></div>
@@ -264,11 +267,15 @@ async function wrestler([id]) {
     <h2>Most faced</h2><div class="card">${w.opp.map(([o, ww, l, d]) => `<a class="row" href="#/h2h/${id}/${o}"><div class="grow">${esc(name(o))}</div><span class="small muted">${ww}-${l}-${d}</span></a>`).join('') || '<div class="empty">—</div>'}
       <div class="row"><a class="btn gold" href="#/search?vs=${id}">Head-to-head with anyone…</a></div></div>
     ${w.partners.length ? `<h2>Top partners</h2><div class="card">${w.partners.map(([o, c]) => `<a class="row" href="#/w/${o}"><div class="grow">${esc(name(o))}</div><span class="small muted">${c} matches</span></a>`).join('')}</div>` : ''}
-    <div class="foot"><a href="https://aewresults.com/wrestler/${esc(id)}/" target="_blank" rel="noopener">aewresults.com profile</a>${p?.url ? ` · <a href="${esc(p.url)}" target="_blank" rel="noopener">AEW profile</a>` : ''}</div>`;
+    <div class="foot"><a href="https://aewresults.com/wrestler/${esc(id)}/" target="_blank" rel="noopener">aewresults.com profile</a>${mem?.url ? ` · <a href="${esc(mem.url)}" target="_blank" rel="noopener">AEW profile</a>` : ''}${credit(p)}</div>`;
   $app.innerHTML = html;
   const rows = await matchRows(w.m.slice(0, 25), id);
   const el = document.getElementById('recent');
   if (el) el.innerHTML = rows || '<div class="empty">—</div>';
+}
+
+function credit(p) {
+  return p?.src === 'c' && p.file ? `<br>Photo: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.file)}" target="_blank" rel="noopener">Wikimedia Commons</a> (see file page for author &amp; license)` : '';
 }
 
 function reignsHtml(rs) {

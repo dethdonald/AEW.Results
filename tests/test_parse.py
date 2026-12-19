@@ -147,3 +147,17 @@ def test_aew_roster_categories():
     cats = parse_aew_roster_categories(load("aew_roster.html"))
     assert cats == {"https://www.allelitewrestling.com/roster/116": ["Men"],
                     "https://www.allelitewrestling.com/roster/77": ["Broadcast Team"]}
+
+
+def test_renamed_wrestlers_share_one_id():
+    people = {
+        "Matt Jackson (wrestler)": {"t": "Matthew Jackson (wrestler)", "d": "American professional wrestler"},
+        "Matthew Jackson (wrestler)": {"t": "Matthew Jackson (wrestler)", "d": "American professional wrestler"},
+        "Hangman Page": {"t": "Adam Page", "d": "American professional wrestler"},
+        "Kofi": {"t": "Kofi", "d": "Disambiguation page", "dis": True},
+    }
+    slug_of = wiki.make_slug_of({}, {}, people)
+    assert slug_of("Matt Jackson (wrestler)", "Matt Jackson") == slug_of("Matthew Jackson (wrestler)", "Matthew Jackson") == "matthew-jackson"
+    assert slug_of("Hangman Page", "Hangman Page") == "adam-page"
+    assert slug_of("Kofi", "Kofi") == "kofi"
+    assert wiki.is_person(people["Hangman Page"]) and not wiki.is_person(people["Kofi"])

@@ -10,7 +10,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from . import aewresults, wiki
-from .common import norm_name
+from .common import norm_name, slugify
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "docs" / "data"
@@ -53,11 +53,12 @@ def collect_events(today: str):
     overrides = _load(ROOT / "data" / "name_overrides.json", {})
     rows = _load(SRC / "wiki_ppv_rows.json", [])
     pages = _load(SRC / "wiki_ppv_pages.json", {})
-    wevents, wnames = wiki.build_ppv_events(rows, pages, wiki.make_slug_of(names, overrides))
+    people = _load(SRC / "wiki_people.json", {})
+    wevents, wnames = wiki.build_ppv_events(rows, pages, wiki.make_slug_of(names, overrides, people))
     for k, v in wnames.items():
         names.setdefault(k, v)
 
-    slug_of = wiki.make_slug_of(names, overrides)
+    slug_of = wiki.make_slug_of(names, overrides, people)
     titles = {}
     pages = _load(SRC / "wiki_title_pages.json", {})
     for page in wiki.TITLE_PAGES:  # pages also holds redirect targets; use each title once
@@ -246,15 +247,39 @@ def build_all():
     for key, w in sorted(wrestlers.items(), key=lambda kv: kv[1][5] or ""):
         by_norm[norm_name(w[0])] = key
     managers = {k for k, g in mgr.items() if g["n"] >= 2 and g["n"] >= sum(rec[k]["all"])}
+    people = _load(SRC / "wiki_people.json", {})
+    slug_of = wiki.make_slug_of({}, overrides, people)
     active = []
     for r in _load(SRC / "aew_roster.json", []):
-        wid = overrides.get(r["name"]) or by_norm.get(norm_name(r["name"]))
+        n = r["name"]
+        hit = next((c for c in (f"{n} (wrestler)", f"{n} (professional wrestler)", n) if wiki.is_person(people.get(c))), None)
+        wid = overrides.get(n) or (slug_of(hit, n) if hit and slug_of(hit, n) in wrestlers else None) \
+            or by_norm.get(norm_name(n)) or (slug_of(hit, n) if hit else None)
         cats = r.get("cats") or []
         role = next((c for c in cats if c in ("Men", "Women")), None) or (cats[0] if cats else None)
         if wid in managers and role in (None, "Men", "Women") and not sum(rec[wid]["all"]):
             role = "Managers"
         active.append({**r, "wid": wid, "role": role or "Wrestlers"})
     active_ids = {a["wid"] for a in active if a["wid"]}
+    for a in active:  # show people under their current AEW ring name
+        if a["wid"]:
+            if a["wid"] in wrestlers:
+                wrestlers[a["wid"]][0] = a["name"]
+            else:
+                wrestlers[a["wid"]] = [a["name"], 0, 0, 0, None, None]
+
+    # ---- portraits: AEW's official headshot if on the roster, else a free photo from Wikipedia/Commons
+    portraits = {}
+    commons = {}
+    for p in people.values():
+        if p.get("img") and wiki.is_person(p):
+            commons.setdefault(slugify(p["t"]), [p["img"], "c", p.get("file")])
+    for a in active:
+        if a["wid"] and a.get("img"):
+            portraits[a["wid"]] = [a["img"], "a", None]
+    for wid in wrestlers:
+        if wid not in portraits and wid in commons:
+            portraits[wid] = commons[wid]
     former = sorted(([wid, *w, "Managers" if wid in managers else "Wrestlers"] for wid, w in wrestlers.items()
                      if wid not in active_ids and (sum(w[1:4]) > 0 or wid in managers)),
                     key=lambda x: x[6] or "", reverse=True)
@@ -264,3 +289,4 @@ def build_all():
     _save(DATA / "wrestlers.json", wrestlers)
     _save(DATA / "upcoming.json", {"updated": now, "shows": upcoming})
     _save(DATA / "roster.json", roster)
+    _save(DATA / "portraits.json", portraits)

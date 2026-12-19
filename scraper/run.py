@@ -113,6 +113,18 @@ def update_wikipedia(s):
     titles = wiki.wikitext(s, wiki.TITLE_PAGES)
     save(SRC / "wiki_title_pages.json", titles, compact=True)
     log(f"wikipedia: {len(titles)} title histories")
+
+    # Resolve every linked person (and every AEW roster name) through Wikipedia redirects,
+    # so renamed wrestlers end up as one person, and pick up free lead photos for portraits.
+    targets = set()
+    for text in list(pages.values()) + list(titles.values()):
+        targets |= wiki.link_targets(text)
+    for r in load(SRC / "aew_roster.json", []):
+        n = r["name"]
+        targets |= {n, f"{n} (wrestler)", f"{n} (professional wrestler)"}
+    people = wiki.resolve_people(s, sorted(targets))
+    save(SRC / "wiki_people.json", people, compact=True)
+    log(f"wikipedia: resolved {len(people)} of {len(targets)} names")
     save(SRC / "wiki_ppv_pages.json", pages, compact=True)
 
 
