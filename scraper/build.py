@@ -59,10 +59,13 @@ def collect_events(today: str):
 
     slug_of = wiki.make_slug_of(names, overrides)
     titles = {}
-    for page, text in _load(SRC / "wiki_title_pages.json", {}).items():
-        reigns = wiki.parse_title_history(text, slug_of, names)
-        if reigns:
-            titles.setdefault(wiki.title_name(page), reigns)
+    pages = _load(SRC / "wiki_title_pages.json", {})
+    for page in wiki.TITLE_PAGES:  # pages also holds redirect targets; use each title once
+        text = pages.get(page)
+        reigns = wiki.parse_title_history(text, slug_of, names) if text else []
+        name = wiki.title_name(page)
+        if reigns and not any(r == reigns for r in titles.values()):
+            titles[name] = reigns
 
     have = {(e["date"], e["cat"]) for e in events}
     past, upcoming = [], []
