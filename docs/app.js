@@ -29,7 +29,9 @@ const logoImg = (url, cls = 'logo') => url ? `<img class="${cls}" src="${esc(url
 const pct = r => { const t = r[0] + r[1]; return t ? Math.round(100 * r[0] / t) : 0; };
 
 async function boot() {
-  const [index, w, up, roster, portraits] = await Promise.all([j('data/index.json'), j('data/wrestlers.json'), tryJ('data/upcoming.json'), tryJ('data/roster.json'), tryJ('data/portraits.json')]);
+  const [index, w, up, roster, portraits, teams] = await Promise.all([j('data/index.json'), j('data/wrestlers.json'), tryJ('data/upcoming.json'), tryJ('data/roster.json'), tryJ('data/portraits.json'), tryJ('data/teams.json')]);
+  D.teams = teams || {};
+  window.D_teams = D.teams;
   D.index = index; D.w = w; D.up = up || { shows: [] };
   D.roster = Array.isArray(roster) ? { active: roster, former: [] } : (roster || { active: [], former: [] });
   D.member = {};
@@ -55,9 +57,9 @@ function route() {
   const [path, qs] = h.split('?');
   const parts = path.split('/');
   const q = Object.fromEntries(new URLSearchParams(qs || ''));
-  const tab = { '': 'home', shows: 'shows', e: 'shows', upcoming: 'upcoming', roster: 'roster', w: 'roster', h2h: 'roster', search: 'roster' }[parts[0]] || 'home';
+  const tab = { '': 'home', shows: 'shows', e: 'shows', upcoming: 'upcoming', roster: 'roster', w: 'roster', t: 'roster', h2h: 'roster', search: 'roster' }[parts[0]] || 'home';
   document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
-  const view = { '': home, shows, e: eventView, upcoming, roster, w: wrestler, h2h, search }[parts[0]] || home;
+  const view = { '': home, shows, e: eventView, upcoming, roster, w: wrestler, t: teamView, h2h, search }[parts[0]] || home;
   clearInterval(D.timer);
   Promise.resolve(view(parts.slice(1), q)).catch(err => { $app.innerHTML = `<div class="empty">Couldn't load that.<br><span class="small">${esc(err.message)}</span></div>`; });
   window.scrollTo(0, 0);
@@ -177,43 +179,78 @@ function upcoming() {
   }).join('') || '<div class="empty">No upcoming shows found yet.</div>') + footer();
 }
 
-const ROLES = ['Wrestlers', 'Men', 'Women', 'Managers', 'Referees', 'Broadcast Team', 'Coaches'];
-const isWrestler = r => !['Broadcast Team', 'Referees', 'Coaches', 'Managers'].includes(r.role);
+const ROLES = ['Wrestlers', 'Men', 'Women', 'Tag team', 'Trio', 'Faction', 'Managers', 'Referees', 'Broadcast Team', 'Coaches'];
+const ROLE_LABEL = { Wrestlers: 'All wrestlers', 'Tag team': 'Tag teams', Trio: 'Trios', Faction: 'Factions' };
+const TEAM_TYPES = ['Tag team', 'Trio', 'Faction'];
+const isWrestler = r => !['Broadcast Team', 'Referees', 'Coaches', 'Managers'].includes(r.role) && !r.team;
+
+function teamTile(k, t) {
+  return `<a class="tile team" href="#/t/${k}"><div class="teamfaces">${t.core.slice(0, 4).map(id => avatar(id, 'face', false)).join('')}</div>
+    <div class="cap">${esc(t.name)}<small>${esc(t.type)} · ${t.rec[0]}-${t.rec[1]}${t.rec[2] ? '-' + t.rec[2] : ''}</small></div></a>`;
+}
 
 function roster(_, q) {
   const tab = q.s === 'inactive' ? 'inactive' : 'active';
-  const role = ROLES.includes(q.f) ? q.f : 'Wrestlers';
+  const roles = tab === 'active' ? ROLES : ['Wrestlers', 'Men', 'Women', 'Tag team', 'Trio', 'Faction', 'Managers'];
+  const role = roles.includes(q.f) ? q.f : 'Wrestlers';
   const nActive = D.roster.active.filter(isWrestler).length;
+  const link = (s2, f) => `#/roster?${s2 === 'inactive' ? 's=inactive&' : ''}f=${encodeURIComponent(f)}`;
   $app.innerHTML = `<h1>Roster</h1>
     <div class="chips"><a href="#/roster" class="${tab === 'active' ? 'on' : ''}">Active (${nActive})</a>
       <a href="#/roster?s=inactive" class="${tab === 'inactive' ? 'on' : ''}">Inactive (${D.roster.former.length})</a></div>
-    ${tab === 'active' ? `<div class="chips">${ROLES.map(r => `<a href="#/roster?f=${encodeURIComponent(r)}" class="${r === role ? 'on' : ''}">${r === 'Wrestlers' ? 'All wrestlers' : r}</a>`).join('')}</div>` :
-      `<div class="chips">${['All', 'Wrestlers', 'Managers'].map(r => `<a href="#/roster?s=inactive&f=${r}" class="${(q.f || 'All') === r ? 'on' : ''}">${r}</a>`).join('')}</div>
-      <div class="muted small">People with AEW PPV matches on record who aren't on AEW's current roster, including guests from other promotions.</div>`}
+    <div class="chips">${roles.map(r => `<a href="${link(tab, r)}" class="${r === role ? 'on' : ''}">${ROLE_LABEL[r] || r}</a>`).join('')}</div>
+    ${tab === 'inactive' ? `<div class="muted small">People with AEW PPV matches on record who aren't on AEW's current roster, including guests from other promotions.</div>` : ''}
     <input class="search" placeholder="Filter…" id="f">
     <div id="g"></div>`;
+  const gender = id => D.member[id]?.role;
   const draw = f => {
     const k = f.toLowerCase();
     const g = document.getElementById('g');
-    if (tab === 'active') {
+    if (TEAM_TYPES.includes(role)) {
+      const list = Object.entries(D.teams).filter(([, t]) => t.type === role && t.active === (tab === 'active') && t.name.toLowerCase().includes(k))
+        .sort((a, b) => (b[1].last || '').localeCompare(a[1].last || ''));
+      g.className = 'grid';
+      g.innerHTML = list.map(([key, t]) => teamTile(key, t)).join('') || '<div class="empty">Nobody here.</div>';
+    } else if (tab === 'active') {
       const list = D.roster.active.filter(x => (role === 'Wrestlers' ? isWrestler(x) : x.role === role) && x.name.toLowerCase().includes(k));
       g.className = 'grid';
       g.innerHTML = list.map(x => {
-        const href = x.wid ? `#/w/${x.wid}` : x.url;
-        return `<a class="tile" href="${esc(href)}" ${x.wid ? '' : 'target="_blank" rel="noopener"'}>
+        const href = x.wid ? `#/w/${x.wid}` : x.team ? `#/t/${x.team}` : x.url;
+        const ext = !x.wid && !x.team;
+        return `<a class="tile" href="${esc(href)}" ${ext ? 'target="_blank" rel="noopener"' : ''}>
           ${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;noimg&quot;>${initials(x.name)}</div>'">` : `<div class="noimg">${initials(x.name)}</div>`}
           <div class="cap">${esc(x.name)}${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</div></a>`;
       }).join('') || '<div class="empty">Nobody here.</div>';
     } else {
-      const list = D.roster.former.filter(x => x[1].toLowerCase().includes(k) && (!q.f || q.f === 'All' || x[7] === q.f)).slice(0, 400);
+      const want = r => role === 'Wrestlers' ? r !== 'Managers' : role === 'Managers' ? r === 'Managers' : false;
+      // gender for inactive people comes from their tag partners' / opponents' divisions isn't known, so Men/Women use AEW's list only
+      const list = D.roster.former.filter(x => x[1].toLowerCase().includes(k) && (want(x[7]) || (['Men', 'Women'].includes(role) && x[8] === role))).slice(0, 400);
       g.className = 'card';
-      g.innerHTML = list.map(([id, n, w, l, d, first, last, role]) => `<a class="row" href="#/w/${id}">
+      g.innerHTML = list.map(([id, n, w, l, d, first, last, r]) => `<a class="row" href="#/w/${id}">
           ${D.portrait[id] ? avatar(id, 'avatar', false) : `<div class="avatar">${initials(n)}</div>`}<div class="grow"><div class="ellipsis">${esc(n)}</div>
-          <div class="muted small">${role === 'Managers' ? 'Manager · last seen' : 'Last AEW match'} ${fmtDate(last)}${w + l + d ? ` · ${w}-${l}-${d}` : ''}</div></div></a>`).join('') || '<div class="empty">Nobody here.</div>';
+          <div class="muted small">${r === 'Managers' ? 'Manager · last seen' : 'Last AEW match'} ${fmtDate(last)}${w + l + d ? ` · ${w}-${l}-${d}` : ''}</div></div></a>`).join('') || '<div class="empty">Nobody here.</div>';
     }
   };
   document.getElementById('f').addEventListener('input', ev => draw(ev.target.value));
   draw('');
+}
+
+async function teamView([key]) {
+  const t = D.teams[key];
+  if (!t) { $app.innerHTML = '<div class="empty">Team not found.</div>'; return; }
+  const others = t.members.filter(x => !t.core.includes(x));
+  $app.innerHTML = `<div class="teamhead">${t.img ? `<img class="portrait" src="${esc(t.img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : `<div class="teamfaces big">${t.core.slice(0, 4).map(id => avatar(id, 'face', false)).join('')}</div>`}
+    <div><h1>${esc(t.name)}</h1><span class="chip ${t.active ? 'on-roster' : ''}">${t.active ? 'Active' : 'Inactive'} ${esc(t.type.toLowerCase())}</span>
+    <div class="muted small" style="margin-top:4px">${t.first.slice(0, 4)}${t.last.slice(0, 4) !== t.first.slice(0, 4) ? '–' + t.last.slice(0, 4) : ''}</div></div></div>
+    <div class="stats"><div class="stat w"><b>${t.rec[0]}</b><span>Wins</span></div><div class="stat l"><b>${t.rec[1]}</b><span>Losses</span></div>
+      <div class="stat"><b>${t.rec[2]}</b><span>Draws</span></div><div class="stat"><b>${t.m.length}</b><span>PPV matches</span></div></div>
+    <h2>Members</h2><div class="card">${t.core.map(id => `<a class="row" href="#/w/${id}">${avatar(id, 'mini', false)}<div class="grow">${esc(name(id))}</div>${D.member[id] ? '<span class="chip on-roster">Active</span>' : ''}</a>`).join('')}
+      ${others.length ? `<div class="muted small" style="padding-top:10px">Also teamed: ${others.map(id => wlink(id)).join(', ')}</div>` : ''}</div>
+    <h2>Matches</h2><div class="card" id="recent"><div class="loading">Loading…</div></div>
+    ${t.url ? `<div class="foot"><a href="${esc(t.url)}" target="_blank" rel="noopener">AEW profile</a></div>` : ''}`;
+  const rows = await matchRows(t.m.slice(0, 30), t.core[0]);
+  const el = document.getElementById('recent');
+  if (el) el.innerHTML = rows || '<div class="empty">—</div>';
 }
 
 function search(_, q) {
@@ -289,7 +326,7 @@ function reignsHtml(rs) {
 
 function teamsHtml(ts) {
   if (!ts?.length) return '';
-  return `<h2>Factions &amp; teams</h2><div class="card">${ts.map(([t, n, first, last, mates]) => `<div class="row"><div class="grow">
+  return `<h2>Factions &amp; teams</h2><div class="card">${ts.map(([t, n, first, last, mates, key]) => `<div class="row" onclick="if(D_teams['${key}'])location.hash='#/t/${key}'" style="cursor:pointer"><div class="grow">
     <div>${esc(t)}</div><div class="muted small">${first.slice(0, 4)}${last.slice(0, 4) !== first.slice(0, 4) ? '–' + last.slice(0, 4) : ''} · ${n} PPV match${n > 1 ? 'es' : ''}</div>
     <div class="faces" style="margin-top:6px">${mates.slice(0, 8).map(id => avatar(id)).join('')}</div></div></div>`).join('')}</div>`;
 }

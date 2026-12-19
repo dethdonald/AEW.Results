@@ -80,6 +80,10 @@ def collect_events(today: str):
     return events + past, upcoming, names, titles
 
 
+def team_key(name: str) -> str:
+    return slugify(re.sub(r"(?i)^the\s+", "", name))
+
+
 def attach_posters(events: list[dict]):
     """Header graphic for each show from AEW's event pages (they only exist for recent/upcoming shows)."""
     arch = [a for a in _load(SRC / "aew_event_archive.json", {}).values() if a and a.get("poster")]
@@ -140,6 +144,8 @@ def build_all():
     rec = defaultdict(lambda: {"all": [0, 0, 0], "ppv": [0, 0, 0], "year": defaultdict(lambda: [0, 0, 0]),
                                "m": [], "opp": defaultdict(lambda: [0, 0, 0]), "tm": Counter(),
                                "first": None, "last": None, "teams": {}, "mgr_by": Counter()})
+    tms = defaultdict(lambda: {"names": Counter(), "members": Counter(), "sizes": Counter(), "rec": [0, 0, 0],
+                               "m": [], "first": None, "last": None})
     mgr = defaultdict(lambda: {"n": 0, "rec": [0, 0, 0], "clients": Counter(), "m": [], "first": None, "last": None})
     for e in events:
         ppv = e["cat"] == "PPV"
@@ -148,6 +154,18 @@ def build_all():
             if m["res"] not in ("W", "D"):
                 continue
             for tname, members in m.get("teams", []):
+                si = next((k for k, side in enumerate(m["ids"]) if set(members) & set(side)), None)
+                if si is not None:
+                    tk = team_key(tname)
+                    t = tms[tk]
+                    slot, code = (2, "D") if m["res"] == "D" else ((0, "W") if si == 0 else (1, "L"))
+                    t["names"][tname] += 1
+                    t["members"].update(members)
+                    t["sizes"][len(members)] += 1
+                    t["rec"][slot] += 1
+                    t["m"].append([e["id"], i, code])
+                    t["first"] = t["first"] or e["date"]
+                    t["last"] = e["date"]
                 for wid in members:
                     t = rec[wid]["teams"].setdefault(tname, [0, e["date"], e["date"], []])
                     t[0] += 1
@@ -207,7 +225,7 @@ def build_all():
             "m": list(reversed(r["m"])),
             "opp": [[o, *v] for o, v in opp],
             "partners": [[p, c] for p, c in r["tm"].most_common(10)],
-            "teams": sorted(([k, *v] for k, v in r["teams"].items()), key=lambda t: t[3 - 1], reverse=True),
+            "teams": sorted(([k, *v, team_key(k)] for k, v in r["teams"].items()), key=lambda t: t[2], reverse=True),
             "managers": [[p, c] for p, c in r["mgr_by"].most_common(8)],
             "reigns": sorted(reigns.get(wid, []), key=lambda x: x["date"], reverse=True),
         }
@@ -280,7 +298,22 @@ def build_all():
     for wid in wrestlers:
         if wid not in portraits and wid in commons:
             portraits[wid] = commons[wid]
-    former = sorted(([wid, *w, "Managers" if wid in managers else "Wrestlers"] for wid, w in wrestlers.items()
+    # gender for people not on AEW's roster: spread Men/Women from the roster through who they wrestled
+    gender = {a["wid"]: a["role"] for a in active if a["wid"] and a["role"] in ("Men", "Women")}
+    for _ in range(4):
+        for wid, r in rec.items():
+            if wid in gender:
+                continue
+            votes = Counter()
+            for o, v in r["opp"].items():
+                if o in gender:
+                    votes[gender[o]] += sum(v)
+            for o, c in r["tm"].items():
+                if o in gender:
+                    votes[gender[o]] += c
+            if votes:
+                gender[wid] = votes.most_common(1)[0][0]
+    former = sorted(([wid, *w, "Managers" if wid in managers else "Wrestlers", gender.get(wid)] for wid, w in wrestlers.items()
                      if wid not in active_ids and (sum(w[1:4]) > 0 or wid in managers)),
                     key=lambda x: x[6] or "", reverse=True)
     roster = {"active": active, "former": former}
@@ -288,5 +321,36 @@ def build_all():
     _save(DATA / "index.json", {"updated": now, "years": sorted(by_year, reverse=True), "events": index})
     _save(DATA / "wrestlers.json", wrestlers)
     _save(DATA / "upcoming.json", {"updated": now, "shows": upcoming})
+    # ---- tag teams, trios and factions (from "Team (members)" in results)
+    roster_cards = {team_key(a["name"]): a for a in active if not a["wid"]}
+    cutoff = f"{int(today[:4]) - 1}{today[4:]}"
+    teams_out = {}
+    for tk, t in tms.items():
+        if re.match(r"(?i)^team\s", t["names"].most_common(1)[0][0]):  # one-off "Team X" sides
+            continue
+        size = t["sizes"].most_common(1)[0][0]
+        kind = "Tag team" if size == 2 else "Trio" if size == 3 else "Faction"
+        if len(t["members"]) >= size + 2:  # rotating line-ups = a stable
+            kind = "Faction"
+        nm = t["names"].most_common(1)[0][0]
+        wp = next((people[c] for c in (nm, f"The {nm}", f"{nm} (professional wrestling)") if c in people), None)
+        desc = (wp or {}).get("d") or ""
+        if re.search(r"(?i)stable|faction", desc):
+            kind = "Faction"
+        elif re.search(r"(?i)tag team", desc) and size == 2:
+            kind = "Tag team"
+        core = [w for w, _ in t["members"].most_common(max(size, 2))]
+        if kind == "Faction":
+            core = [w for w, c in t["members"].most_common(8) if c >= 2] or core
+        card = roster_cards.get(tk)
+        is_active = bool(card) or (t["last"] >= cutoff and sum(w in active_ids for w in core) * 2 >= len(core))
+        teams_out[tk] = {"name": t["names"].most_common(1)[0][0], "type": kind, "active": is_active,
+                         "members": [w for w, _ in t["members"].most_common()], "core": core,
+                         "rec": t["rec"], "first": t["first"], "last": t["last"], "m": list(reversed(t["m"])),
+                         "img": card.get("img") if card else None, "url": card.get("url") if card else None}
+    _save(DATA / "teams.json", teams_out)
+    for a in active:  # roster cards that are teams (e.g. Young Bucks) link to the team page
+        if not a["wid"] and team_key(a["name"]) in teams_out:
+            a["team"] = team_key(a["name"])
     _save(DATA / "roster.json", roster)
     _save(DATA / "portraits.json", portraits)

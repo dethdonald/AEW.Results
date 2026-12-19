@@ -321,7 +321,7 @@ def make_slug_of(known: dict[str, str], overrides: dict[str, str], people: dict 
 
     def slug_of(target: str, shown: str) -> str:
         p = people.get(target) or people.get(target[:1].upper() + target[1:])
-        canon = p["t"] if p and not p.get("dis") else None
+        canon = p["t"] if is_person(p) else None  # a redirect to a team page (e.g. The Young Bucks) isn't the person
         for cand in (canon, target, shown):
             if cand and by_norm.get(norm_name(cand)):
                 return by_norm[norm_name(cand)]
@@ -484,5 +484,9 @@ def resolve_people(session, titles: list[str]) -> dict[str, dict]:
     return out
 
 
+TEAM_DESC = re.compile(r"(?i)tag team|stable|faction|\bteam\b|\bduo\b|\btrio\b|\bgroup\b")
+
+
 def is_person(entry: dict | None) -> bool:
-    return bool(entry) and not entry.get("dis") and bool(PERSON_DESC.search(entry.get("d") or ""))
+    d = (entry or {}).get("d") or ""
+    return bool(entry) and not entry.get("dis") and bool(PERSON_DESC.search(d)) and not TEAM_DESC.search(d)
