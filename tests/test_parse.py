@@ -76,6 +76,26 @@ def test_wikipedia_results_table():
     assert ms[5]["res"] == "U" and ms[5]["ids"] == [["orange-cassidy"], ["adam-page"]]
 
 
+def test_wikipedia_odd_formats():
+    names = {}
+    slug_of = wiki.make_slug_of({"mjf": "MJF"}, {})
+    text = """{{Pro wrestling results table
+|match1 = [[Thekla]] (c) defeated Kris Statlander 2–1
+|stip1 = Two out of three falls match for the [[AEW Women's World Championship]]
+|match2 = Team Briscoe ([[Mark Briscoe]] and [[Orange Cassidy]]) defeated Team DCMJF (MJF, Kevin Knight, and Jake Doyle) by pinfall
+|stip2 = Tag
+|match3 = [[Kazuchika Okada]] (Continental) defeated [[Kenny Omega]] (International) by pinfall
+|stip3 = Winner takes all
+|match4 = ''Los Ingobernables de Japon'' ([[Tetsuya Naito]] and [[Hiromu Takahashi]]) vs. ??? 
+|stip4 = Tag
+}}"""
+    ms = wiki.parse_results_table(text, slug_of, names)
+    assert ms[0]["sides"] == ["{thekla} (c)", "{kris-statlander}"]
+    assert ms[1]["sides"][1] == "Team DCMJF ({mjf}, {kevin-knight} & {jake-doyle})"
+    assert ms[2]["sides"] == ["{kazuchika-okada}", "{kenny-omega}"]
+    assert ms[3]["sides"] == ["Los Ingobernables de Japon ({tetsuya-naito} & {hiromu-takahashi})", "???"]
+
+
 def test_wikipedia_list_rows():
     text = """===2026===
 {| class="wikitable"

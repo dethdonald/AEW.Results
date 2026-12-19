@@ -135,22 +135,27 @@ def _person(target: str, shown: str, slug_of) -> tuple[str, str]:
 
 def _unit(fragment: str, slug_of, names: dict) -> tuple[str, list[str]]:
     """One person ('[[A]]') or one team ('Team ([[A]] and [[B]])')."""
-    fragment = fragment.strip()
+    fragment = clean(fragment.replace("\'\'\'", "").replace("\'\'", ""))
+    fragment = re.sub(r"\s+\d+\s*[–-]\s*\d+\b.*$", "", fragment)  # "2–1", "4–3 in sudden death"
     team = re.match(r"^(\[\[[^\]]+\]\]|[^\[(]+?)\s*\((.*)\)$", fragment)
-    if team and "[[" in team.group(2):
-        tm = _LINK.fullmatch(team.group(1).strip())
-        tname = clean(tm.group(2) or tm.group(1)) if tm else clean(team.group(1))
-        tname = re.sub(r"\s*\([^)]*\)$", "", tname)
-        labels, ids = [], []
-        for x in _list_split(team.group(2)):
-            lab, i = _unit(x, slug_of, names)
-            labels.append(lab)
-            ids.extend(i)
-        return f"{tname} ({join_names(labels)})", ids
+    if team:
+        inner = team.group(2)
+        if "[[" in inner or "," in inner or " and " in inner:
+            tm = _LINK.fullmatch(team.group(1).strip())
+            tname = clean(tm.group(2) or tm.group(1)) if tm else clean(team.group(1))
+            tname = re.sub(r"\s*\([^)]*\)$", "", tname)
+            labels, ids = [], []
+            for x in _list_split(inner):
+                lab, i = _unit(x, slug_of, names)
+                labels.append(lab)
+                ids.extend(i)
+            return f"{tname} ({join_names(labels)})", ids
+        fragment = team.group(1).strip()  # annotation like "(Strong)" or "(3)"
     m = _LINK.fullmatch(fragment)
-    if not m:
-        return clean(_LINK.sub(lambda x: x.group(2) or x.group(1), fragment)), []
-    nm, sl = _person(m.group(1), m.group(2) or m.group(1), slug_of)
+    target, shown = (m.group(1), m.group(2) or m.group(1)) if m else (fragment, fragment)
+    if not shown or not re.search(r"[A-Za-z]", shown) or shown in ("???", "TBA", "TBD"):
+        return clean(shown) or "TBA", []
+    nm, sl = _person(target, shown, slug_of)
     names.setdefault(sl, nm)
     return "{%s}" % sl, [sl]
 
