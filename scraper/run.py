@@ -89,6 +89,12 @@ class Fetcher:
             raise Blocked(f"Cagematch answered {r.status_code}")
         r.raise_for_status()
         r.encoding = r.encoding or "utf-8"
+        dbg = ROOT / "data" / "debug"
+        dbg.mkdir(parents=True, exist_ok=True)
+        (dbg / "last_cagematch.html").write_text(
+            f"<!-- {url} status={r.status_code} headers={dict(r.headers)} -->\n" + r.text, encoding="utf-8")
+        if "QuickResults" not in r.text and "TBase" not in r.text and "Matches" not in r.text:
+            log("unexpected Cagematch page:", r.status_code, r.text[:300].replace("\n", " "))
         return r.text
 
     def aew(self, path: str) -> str:
