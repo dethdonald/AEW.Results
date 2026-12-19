@@ -29,6 +29,7 @@ SRC = ROOT / "data" / "sources"
 STATE = ROOT / "data" / "state.json"
 UA = "AEW.Results/1.0 (personal fan project; https://github.com/dethdonald/AEW.Results)"
 WIKI_WINDOW_DAYS = int(os.environ.get("WIKI_WINDOW_DAYS", "21"))
+AEWRESULTS = os.environ.get("AEWRESULTS", "1") == "1"
 
 
 def log(*a):
@@ -123,7 +124,12 @@ def main():
         s = session()
         update_aew(s)
         failures = []
-        for name, fn in (("aewresults", lambda: update_aewresults(s, state)), ("wikipedia", lambda: update_wikipedia(s))):
+        jobs = [("wikipedia", lambda: update_wikipedia(s))]
+        if AEWRESULTS:
+            jobs.insert(0, ("aewresults", lambda: update_aewresults(s, state)))
+        else:
+            log("aewresults.com disabled (AEWRESULTS=0)")
+        for name, fn in jobs:
             try:
                 fn()
             except Exception as e:

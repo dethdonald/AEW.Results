@@ -35,4 +35,8 @@ jobs:
       - name: Update
         env:
           COMMIT: "1"
+          # aewresults.com refuses requests from GitHub's servers (HTTP 403), so it's off for now
+          # and Wikipedia supplies every PPV instead of just recent ones.
+          AEWRESULTS: "0"
+          WIKI_WINDOW_DAYS: "5000"
         run: python -m scraper.run update

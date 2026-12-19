@@ -84,13 +84,23 @@ def test_wikipedia_list_rows():
 |March 15
 |[[Los Angeles, California]]
 |-
-! scope="row" |[[AEW Worlds End (2026)|Worlds End]]
+! scope="row" |[[AEW Dynasty (2026)|Dynasty]]
+|April 12
+|}
+==Upcoming events==
+===2026===
+{| class="wikitable"
+! scope="col" | Event
+|-
+|[[Worlds End (2026)|Worlds End]]<ref>x</ref>
 |December 19
+|[[Minneapolis, Minnesota]]
 |}"""
     rows = wiki.parse_ppv_list(text)
     assert rows == [
         {"page": "AEW Revolution (2026)", "name": "Revolution", "year": 2026, "date": "2026-03-15"},
-        {"page": "AEW Worlds End (2026)", "name": "Worlds End", "year": 2026, "date": "2026-12-19"},
+        {"page": "AEW Dynasty (2026)", "name": "Dynasty", "year": 2026, "date": "2026-04-12"},
+        {"page": "Worlds End (2026)", "name": "Worlds End", "year": 2026, "date": "2026-12-19"},
     ]
 
 

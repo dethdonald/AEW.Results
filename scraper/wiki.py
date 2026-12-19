@@ -40,17 +40,22 @@ def wikitext(session, titles: list[str]) -> dict[str, str]:
 
 
 def parse_ppv_list(text: str) -> list[dict]:
-    """Rows of the PPV list page: page title, display name, date."""
-    out, year = [], None
+    """Rows of the PPV list page (past and upcoming tables): page title, display name, date."""
+    out, year, row_start = [], None, False
     for line in text.splitlines():
         y = re.match(r"^===\s*(\d{4})\s*===", line)
         if y:
             year = int(y.group(1))
             continue
-        m = re.match(r'^!\s*scope="row"\s*\|\s*\[\[([^\]|]+)(?:\|([^\]]+))?\]\]', line)
-        if m and year:
-            out.append({"page": m.group(1).strip(), "name": clean(m.group(2) or m.group(1)), "year": year})
+        if line.startswith("|-"):
+            row_start = True
             continue
+        m = re.match(r'^[!|]\s*(?:scope="row"\s*\|)?\s*\[\[([^\]|]+)(?:\|([^\]]+))?\]\]', line)
+        if row_start and m and year:
+            out.append({"page": m.group(1).strip(), "name": clean(m.group(2) or m.group(1)), "year": year})
+            row_start = False
+            continue
+        row_start = False
         if out and "date" not in out[-1] and line.startswith("|"):
             d = re.match(r"^\|\s*([A-Z][a-z]+)\s+(\d{1,2})", line)
             if d and d.group(1) in MONTHS:
