@@ -5,6 +5,10 @@ head-to-head stats, announced cards for upcoming shows, and the AEW show schedul
 
 **Site:** https://dethdonald.github.io/AEW.Results/ (once GitHub Pages is on — see below)
 
+> **Status:** Cagematch's firewall (Sucuri) blocks automated requests from GitHub's servers, so the
+> Cagematch part is switched off (`CAGEMATCH: "0"` in the workflow) until another results source is chosen.
+> The AEW schedule and roster still update.
+
 ## How it works
 
 - `scraper/` (Python) collects the data:

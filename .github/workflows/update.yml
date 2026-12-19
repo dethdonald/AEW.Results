@@ -52,5 +52,7 @@ jobs:
       - name: Scrape
         env:
           COMMIT_PROGRESS: "1"
+          # Cagematch's firewall blocks GitHub's servers, so it's off until another route is set up.
+          CAGEMATCH: "0"
           TIME_BUDGET_MIN: "330"
         run: python -m scraper.run auto

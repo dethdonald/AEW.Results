@@ -32,6 +32,7 @@ EVENTS = ROOT / "docs" / "data" / "events"
 
 CM = "https://www.cagematch.net/"
 AEW_PROMO = 2287
+CM_ENABLED = os.environ.get("CAGEMATCH", "1") == "1"
 CM_DELAY = float(os.environ.get("CM_DELAY", "527"))
 UPCOMING_CARDS = int(os.environ.get("UPCOMING_CARDS", "4"))
 TIME_BUDGET = float(os.environ.get("TIME_BUDGET_MIN", "320")) * 60
@@ -82,19 +83,17 @@ class Fetcher:
             time.sleep(wait)
         url = CM + query
         log("GET", url)
-        r = self.s.get(url, timeout=90)
+        r = self.s.get(url, timeout=90, allow_redirects=False)
         self.state["cm_last_request"] = time.time()
         save_json(STATE, self.state)
         if r.status_code in (403, 429, 503):
             raise Blocked(f"Cagematch answered {r.status_code}")
         r.raise_for_status()
         r.encoding = r.encoding or "utf-8"
-        dbg = ROOT / "data" / "debug"
-        dbg.mkdir(parents=True, exist_ok=True)
-        (dbg / "last_cagematch.html").write_text(
-            f"<!-- {url} status={r.status_code} headers={dict(r.headers)} -->\n" + r.text, encoding="utf-8")
-        if "QuickResults" not in r.text and "TBase" not in r.text and "Matches" not in r.text:
-            log("unexpected Cagematch page:", r.status_code, r.text[:300].replace("\n", " "))
+        if r.status_code in (301, 302, 307) or "Sucuri" in r.headers.get("Server", "") and "QuickResults" not in r.text \
+                and "TBase" not in r.text and "Matches" not in r.text:
+            # Cagematch's firewall wants a browser check. We don't try to get around it.
+            raise Blocked(f"Cagematch firewall challenge (HTTP {r.status_code}); skipping Cagematch this run")
         return r.text
 
     def aew(self, path: str) -> str:
@@ -164,6 +163,12 @@ def cmd_daily(state: dict):
     except Exception as e:  # keep going with Cagematch even if AEW's site hiccups
         log("AEW fetch failed:", e)
 
+    if not CM_ENABLED:
+        log("Cagematch disabled (CAGEMATCH=0); AEW schedule and roster only")
+        build_all()
+        commit("Update AEW schedule and roster")
+        return
+
     # 2. latest results (100 most recent shows)
     events, total = parse.parse_results_page(f.cagematch(f"?id=8&nr={AEW_PROMO}&page=8"))
     log(f"results: {len(events)} events, {store_events(events)} changed (total {total})")
@@ -204,6 +209,8 @@ def cmd_daily(state: dict):
 
 
 def cmd_backfill(state: dict):
+    if not CM_ENABLED:
+        return
     if state.get("backfill_done"):
         log("backfill already complete")
         return
