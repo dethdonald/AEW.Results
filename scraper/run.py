@@ -22,7 +22,7 @@ from pathlib import Path
 
 import requests
 
-from . import aew, aewresults, wiki
+from . import aew, aew_archive, aewresults, wiki
 from .build import build_all
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -176,6 +176,14 @@ def update_aew(s):
         log("AEW site fetch failed:", e)
 
 
+def update_aew_articles(s):
+    """AEW's official results articles: the article list, then any results article we don't have yet."""
+    index = aew_archive.list_articles(s, load(aew_archive.INDEX, {}), log=log)
+    save(aew_archive.INDEX, index, compact=True)
+    n = aew_archive.fetch_missing(s, index, log=log)
+    log(f"aew articles: {sum(aew_archive.is_results(a) for a in index.values())} results articles, {n} newly fetched")
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "update"
     state = load(STATE, {})
@@ -183,7 +191,7 @@ def main():
         s = session()
         update_aew(s)
         failures = []
-        jobs = [("wikipedia", lambda: update_wikipedia(s))]
+        jobs = [("wikipedia", lambda: update_wikipedia(s)), ("aew articles", lambda: update_aew_articles(s))]
         if AEWRESULTS:
             jobs.insert(0, ("aewresults", lambda: update_aewresults(s, state)))
         else:
