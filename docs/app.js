@@ -1,6 +1,7 @@
 // AEW Results — static single-page app. Data comes from ./data (built by the scraper).
 const $app = document.getElementById('app');
 const D = { years: {}, wd: {} };
+window.D = D;  // used by a few inline handlers
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const CATS = ['All', 'PPV', 'Dynamite', 'Collision', 'Rampage', 'Special', 'Other'];
 
@@ -138,12 +139,22 @@ async function drawGraph(mode) {
   const { nodes, links } = graphData(mode);
   if (!nodes.length) { box.innerHTML = '<div class="empty">No feuds right now.</div>'; return; }
   box.innerHTML = '';
-  const W = box.clientWidth || 360, H = Math.max(440, Math.min(900, nodes.length * 16));
+  const W = box.clientWidth || 360, H = box.clientHeight || 480;
   const rOf = n => 12 + Math.min(14, Math.sqrt(n.deg) * 3.2);
-  const svg = d3.select(box).append('svg').attr('viewBox', [0, 0, W, H]).attr('width', '100%').attr('height', H);
+  const svg = d3.select(box).append('svg').attr('width', '100%').attr('height', '100%');
   const defs = svg.append('defs');
   const g = svg.append('g');
-  svg.call(d3.zoom().scaleExtent([0.4, 4]).on('zoom', ev => g.attr('transform', ev.transform)));
+  const zoom = d3.zoom().scaleExtent([0.08, 8]).on('zoom', ev => g.attr('transform', ev.transform));
+  svg.call(zoom).on('dblclick.zoom', null);
+  const fit = (ms = 600) => {  // zoom so the whole web is in view
+    const b = g.node().getBBox();
+    const w = box.clientWidth, h = box.clientHeight;
+    if (!b.width || !b.height) return;
+    const k = Math.min(2, 0.92 / Math.max(b.width / w, b.height / h));
+    svg.transition().duration(ms).call(zoom.transform,
+      d3.zoomIdentity.translate(w / 2, h / 2).scale(k).translate(-(b.x + b.width / 2), -(b.y + b.height / 2)));
+  };
+  D.graphFit = fit;
   const link = g.append('g').selectAll('line').data(links).join('line')
     .attr('class', d => 'edge' + (d.hot ? ' hot' : '')).attr('stroke-width', d => 1 + Math.min(6, d.w * 0.9));
   const node = g.append('g').selectAll('g').data(nodes).join('g').attr('class', 'node')
@@ -165,13 +176,9 @@ async function drawGraph(mode) {
     .force('link', d3.forceLink(links).id(d => d.id).distance(d => 70 + 40 / d.w).strength(0.6))
     .force('charge', d3.forceManyBody().strength(-220))
     .force('collide', d3.forceCollide().radius(d => rOf(d) + 14))
-    .force('x', d3.forceX(W / 2).strength(0.06)).force('y', d3.forceY(H / 2).strength(0.08))
+    .force('x', d3.forceX(W / 2).strength(0.03)).force('y', d3.forceY(H / 2).strength(0.03))
+    .on('end', () => fit())
     .on('tick', () => {
-      for (const d of nodes) {  // keep everyone inside the box
-        const r = rOf(d) + 4;
-        d.x = Math.max(r + 20, Math.min(W - r - 20, d.x));
-        d.y = Math.max(r + 4, Math.min(H - r - 14, d.y));
-      }
       link.attr('x1', d => d.source.x).attr('y1', d => d.source.y).attr('x2', d => d.target.x).attr('y2', d => d.target.y);
       node.attr('transform', d => `translate(${d.x},${d.y})`);
     });
@@ -181,8 +188,10 @@ function feudsView(_, q) {
   const mode = q.g === 'rivalries' ? 'rivalries' : 'feuds';
   $app.innerHTML = `<h1>Feuds</h1><div class="muted small">Worked out from the results: people who keep facing each other at PPVs, or have a rematch booked.</div>
     <div class="chips" style="margin-top:10px"><a href="#/feuds" class="${mode === 'feuds' ? 'on' : ''}">Active feuds</a><a href="#/feuds?g=rivalries" class="${mode === 'rivalries' ? 'on' : ''}">All-time rivalries</a></div>
-    <div id="graph" class="graph"><div class="loading">Drawing…</div></div>
-    <div class="muted small">${mode === 'feuds' ? 'Thicker lines = more recent meetings. Gold = rematch already booked.' : 'Pairs with 3+ PPV matches. Thicker lines = more meetings.'} Drag to move, pinch to zoom, tap a wrestler to open them.</div>
+    <div class="graphwrap" id="gwrap"><div id="graph" class="graph"><div class="loading">Drawing…</div></div>
+      <div class="graphbtns"><button class="btn" onclick="D.graphFit && D.graphFit()">Fit</button>
+      <button class="btn" onclick="const w=document.getElementById('gwrap');w.classList.toggle('full');document.body.classList.toggle('noscroll');setTimeout(()=>D.graphFit&&D.graphFit(300),50);this.textContent=w.classList.contains('full')?'Close':'Full screen'">Full screen</button></div></div>
+    <div class="muted small">${mode === 'feuds' ? 'Thicker lines = more recent meetings. Gold = rematch already booked.' : 'Pairs with 3+ PPV matches. Thicker lines = more meetings.'} Drag the background to pan, pinch or scroll to zoom, drag people to rearrange, tap someone to open them.</div>
     <h2>Singles &amp; groups</h2>${D.feuds.wrestlers.slice(0, 25).map(f => feudCard(f, false)).join('') || '<div class="empty">None right now.</div>'}
     <h2>Tag teams &amp; factions</h2>${D.feuds.teams.slice(0, 12).map(f => feudCard(f, true)).join('') || '<div class="empty">None right now.</div>'}`;
   drawGraph(mode);
