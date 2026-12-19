@@ -175,3 +175,33 @@ def test_infobox_dates():
     assert wiki._infobox_date("May 16, 2000<ref>{{Cite web|url=x}}</ref>") == "2000-05-16"
     assert wiki._infobox_date("2019") == "2019"
     assert wiki._infobox_date("") is None
+
+
+def test_aew_article_headings_and_prose():
+    from scraper import aew_parse as ap
+    names = ap.Names({"Jon Moxley": "jon-moxley", "Mike Bailey": "mike-bailey", "Mercedes Moné": "mercedes-mone",
+                      "AZM": "azm", "Toni Storm": "toni-storm", "Deonna Purrazzo": "deonna-purrazzo",
+                      "CM Punk": "cm-punk", "Adam Page": "adam-page", "Jake Doyle": "jake-doyle",
+                      "Mark Davis": "mark-davis", "Don Callis": "don-callis"})
+    art = {"title": "AEW Collision Results: December 5, 2026", "date": "2026-12-06", "url": "u", "blocks": [
+        ["li", "Tag Match: Mark Davis & Jake Doyle of the Don Callis Family def. Jon Moxley & Mike Bailey"],
+        ["h3", "Continental Classic Gold League Match: Death Riders’ AEW Continental Champion Jon Moxley (6) def. United Empire’s “Speedball” Mike Bailey (6)"],
+        ["p", "Moxley won with a bulldog choke."],
+        ["h3", "Tag Match: Mark Davis & Jake Doyle of the Don Callis Family def. Jon Moxley & Mike Bailey"],
+        ["b", "“Timeless” Toni Storm (c.) vs. “The Virtuosa” Deonna Purrazzo!"],
+        ["p", "Toni smashed Deonna with the running hip attack for a near fall!"],
+        ["p", "When Deonna turned around, Toni drilled Deonna with a piledriver and pinned her."],
+        ["b", "AEW World Championship Match!"],
+        ["b", "“Hangman” Adam Page (c.) vs. CM Punk!"],
+        ["p", "Page tried for the Buckshot lariat but CM Punk countered with the GTS and pinned Adam Page!"],
+        ["h3", "Just announced for next week:"],
+        ["b", "-Mercedes Moné vs. AZM!"],
+    ]}
+    ev = ap.parse_article(art, names, {})
+    assert ev["date"] == "2026-12-05" and ev["cat"] == "Collision"
+    ms = ev["matches"]
+    assert len(ms) == 4  # summary-list duplicate removed, preview ignored
+    assert ms[0]["ids"] == [["mark-davis", "jake-doyle"], ["jon-moxley", "mike-bailey"]]
+    assert ms[1]["ids"] == [["jon-moxley"], ["mike-bailey"]] and "Continental Classic" in ms[1]["type"]
+    assert ms[2]["ids"][0] == ["toni-storm"] and ms[2]["inferred"]
+    assert ms[3]["ids"][0] == ["cm-punk"] and ms[3]["title"] == "AEW World Title" and ms[3].get("tc")

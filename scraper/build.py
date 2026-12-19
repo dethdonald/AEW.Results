@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import aewresults, wiki
+from . import aew_parse, aewresults, wiki
 from .common import norm_name, slugify
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -67,6 +67,35 @@ def collect_events(today: str):
         name = wiki.title_name(page)
         if reigns and not any(r == reigns for r in titles.values()):
             titles[name] = reigns
+
+    # ---- AEW's own results articles (every TV show since Oct 2019)
+    known = {n: k for k, n in names.items()}
+    for r in _load(SRC / "aew_roster.json", []):
+        n = r["name"]
+        hit = next((c for c in (f"{n} (wrestler)", f"{n} (professional wrestler)", n) if wiki.is_person(people.get(c))), None)
+        known.setdefault(n, overrides.get(n) or (slug_of(hit, n) if hit else None) or known.get(n) or slugify(n))
+    for k, v in overrides.items():
+        known.setdefault(k, v)
+    team_names = [m_t[0] for e in wevents for m in e["matches"] for m_t in m.get("teams", [])]
+    finder = aew_parse.Names(known, team_names)
+    aew_people: dict[str, str] = {}
+    wiki_dates = {(e["date"], e["cat"]) for e in wevents if e["matches"]}
+    aew_events = []
+    for path in sorted((SRC / "aew_articles").glob("*.json")):
+        art = json.loads(path.read_text(encoding="utf-8"))
+        ev = aew_parse.parse_article(art, finder, aew_people)
+        if not ev or ev["date"] > today:
+            continue
+        if ev["cat"] == "PPV" and any(d == ev["date"] for d, _ in wiki_dates):
+            continue  # Wikipedia's PPV tables are more detailed
+        aew_events.append(ev)
+    for k, v in aew_people.items():
+        names.setdefault(k, v)
+    seen_ids = {e["id"] for e in events}
+    for ev in aew_events:
+        if ev["id"] not in seen_ids:
+            seen_ids.add(ev["id"])
+            events.append(ev)
 
     have = {(e["date"], e["cat"]) for e in events}
     past, upcoming = [], []
@@ -206,8 +235,8 @@ def build_all():
         ppv = e["cat"] == "PPV"
         y = e["date"][:4]
         for i, m in enumerate(e["matches"]):
-            if m["res"] not in ("W", "D"):
-                continue
+            if m["res"] not in ("W", "D") or m.get("inferred"):
+                continue  # results read from AEW's older play-by-play aren't counted until verified
             for tname, members in m.get("teams", []):
                 si = next((k for k, side in enumerate(m["ids"]) if set(members) & set(side)), None)
                 if si is not None:

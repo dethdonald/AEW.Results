@@ -259,7 +259,9 @@ function matchHtml(m) {
   } else {
     body = m.sides.map((x, i) => `<div class="side">${label(x)}</div>${withLine(m, i)}`).join('<div class="vs">vs.</div>');
   }
-  const meta = [m.res === 'D' ? esc(m.method || 'Draw') : (m.method ? 'by ' + esc(m.method) : ''), m.time ? esc(m.time) : '', m.tc ? '<span class="tc">TITLE CHANGE</span>' : ''].filter(Boolean);
+  const meta = [m.res === 'D' ? esc(m.method || 'Draw') : (m.method ? 'by ' + esc(m.method) : ''), m.time ? esc(m.time) : '', m.tc ? '<span class="tc">TITLE CHANGE</span>' : '',
+    m.inferred && m.res === 'W' ? '<span class="chip auto" title="Winner read automatically from AEW\'s play-by-play recap; not counted in records yet">auto-read</span>' : '',
+    m.res === 'O' ? '<span class="muted">Result not recorded</span>' : ''].filter(Boolean);
   return `<div class="match">${belt || rest ? `<div class="mtype">${belt}${esc(rest)}</div>` : ''}${faces(m)}${body}${meta.length ? `<div class="meta">${meta.join(' · ')}</div>` : ''}</div>`;
 }
 
@@ -268,6 +270,7 @@ async function eventView([id]) {
   if (!e) { $app.innerHTML = '<div class="empty">Show not found.</div>'; return; }
   $app.innerHTML = `${header(e)}
     ${e.upcoming ? `<h2>Announced card</h2>` : `<h2>Results</h2>`}
+    ${e.matches.some(m => m.inferred) ? `<div class="muted small">Results marked <span class="chip auto">auto-read</span> were read automatically from AEW's play-by-play recap. They're right about 4 times in 5, so they aren't counted in records.</div>` : ''}
     <div class="card">${e.matches.length ? e.matches.map(matchHtml).join('') : '<div class="empty">Nothing announced yet.</div>'}</div>
     <div class="foot">${sourceLink(e)}</div>`;
 }
@@ -501,13 +504,14 @@ async function h2h([a, b]) {
 
 function sourceLink(e) {
   if (e.wiki) return `<a href="https://en.wikipedia.org/wiki/${encodeURIComponent(e.wiki.replace(/ /g, '_'))}" target="_blank" rel="noopener">View on Wikipedia</a>`;
-  if (e.date) return `<a href="https://aewresults.com/${e.date.replace(/-/g, '/')}/" target="_blank" rel="noopener">View on aewresults.com</a>`;
+  if (e.aew_url) return `<a href="${esc(e.aew_url)}" target="_blank" rel="noopener">Full recap on AEW.com</a>`;
+  if (e.date && e.src === 'aewresults') return `<a href="https://aewresults.com/${e.date.replace(/-/g, '/')}/" target="_blank" rel="noopener">View on aewresults.com</a>`;
   return '';
 }
 
 function footer() {
   const u = D.index.updated ? new Date(D.index.updated).toLocaleString() : '';
-  return `<div class="foot">Results from <a href="https://aewresults.com" target="_blank" rel="noopener">aewresults.com</a> &amp; <a href="https://en.wikipedia.org/wiki/List_of_All_Elite_Wrestling_pay-per-view_events" target="_blank" rel="noopener">Wikipedia</a> · schedule &amp; photos from <a href="https://www.allelitewrestling.com" target="_blank" rel="noopener">AEW</a><br>Updated ${esc(u)}</div>`;
+  return `<div class="foot">Results from <a href="https://www.allelitewrestling.com/news" target="_blank" rel="noopener">AEW.com</a> &amp; <a href="https://en.wikipedia.org/wiki/List_of_All_Elite_Wrestling_pay-per-view_events" target="_blank" rel="noopener">Wikipedia</a> · schedule &amp; photos from <a href="https://www.allelitewrestling.com" target="_blank" rel="noopener">AEW</a><br>Updated ${esc(u)}</div>`;
 }
 
 boot().catch(err => { $app.innerHTML = `<div class="empty">No data yet — the first update is still running.<br><span class="small">${esc(err.message)}</span></div>`; });
