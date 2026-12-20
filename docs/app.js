@@ -146,6 +146,9 @@ const WRESTLER_STYLE = {
   'edge': { c: '#6e0f14' }, 'cody-rhodes': { c: '#c8102e', pat: 'cody' },
   'adam-cole': { c: '#d4af37', pat: 'cole' }, 'bryan-danielson': { c: '#b3121f', pat: 'dragon' }, 'pac': { c: '#8a8d91', pat: 'pac' },
   'mariah-may': { c: '#ff7ac8', pat: 'mariah' }, 'jack-perry': { c: '#3fae4a', pat: 'perry' }, 'rusev': { c: '#e3b53c', pat: 'miro' },
+  'andrade-el-idolo': { c: '#c0c4cc', pat: 'andrade' }, 'daniel-garcia': { c: '#b51a24', pat: 'garcia' }, 'dustin-rhodes': { c: '#d9a821', pat: 'dustin' },
+  'brodie-lee': { c: '#2f5fb3', pat: 'brodie' }, 'ricochet': { c: '#3d8bff', pat: 'ricochet' }, 'tommaso-ciampa': { c: '#c9a227', pat: 'ciampa' },
+  'nyla-rose': { c: '#d6336c', pat: 'nyla' }, 'riho': { c: '#ffb8d9', pat: 'riho' },
 };
 const wxClass = st => st?.pat ? `wx wx-${st.pat}` : '';
 const DRIPS = '<i class="drip d1"></i><i class="drip d2"></i><i class="drip d3"></i><i class="drip d4"></i>';
