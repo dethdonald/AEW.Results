@@ -1091,6 +1091,14 @@ function saveOv(eid, title) {
   return D.saveQ;
 }
 
+function keyHelp(err) {
+  if (err.status === 403 && /personal access token/i.test(err.message))
+    return 'Your key can read the site but isn\'t allowed to change it. On GitHub: Settings → Developer settings → Personal access tokens → Fine-grained tokens → your key → Edit → Repository permissions → Contents → “Read and write” → Update. No need to paste it again.';
+  if (err.status === 401) return 'Your key has expired or was deleted. Make a new one and paste it under Moderator.';
+  if (err.status === 404) return 'Your key can\'t see the AEW.Results repo. Edit the key on GitHub and add AEW.Results under Repository access.';
+  return err.message;
+}
+
 async function modView() {
   const t = modToken();
   if (!t) {
@@ -1154,13 +1162,18 @@ async function modEdit(id) {
   }
   if (!base && D.ov.events[id]?.show) base = { id, ...D.ov.events[id].show, matches: [] };
   if (!base) { $app.innerHTML = '<div class="empty">Show not found.</div>'; return; }
+  let lastSaved = structuredClone(D.ov.events[id] ?? null);
   const entry = () => (D.ov.events[id] ||= { show: { name: base.name, date: base.date, cat: base.cat, type: base.type || null, venue: base.venue || null, loc: base.loc || null }, m: {}, add: [] });
   let status = '';
   const save = async () => {
     entry().at = new Date().toISOString();
     status = 'Saving…'; paint();
-    try { await saveOv(id, base.name); status = '✓ Saved — on the site in about a minute.'; }
-    catch (err) { status = `✗ Not saved: ${err.message}${err.status === 401 ? ' — your key may have expired; reset it under Moderator.' : ''}`; }
+    try { await saveOv(id, base.name); status = '✓ Saved — on the site in about a minute.'; lastSaved = structuredClone(D.ov.events[id] ?? null); }
+    catch (err) {
+      // put the screen back to what is really saved, so nothing looks confirmed that isn't
+      if (lastSaved) D.ov.events[id] = structuredClone(lastSaved); else delete D.ov.events[id];
+      status = `✗ Not saved. ${keyHelp(err)}`;
+    }
     paint();
   };
   const paint = () => {
