@@ -133,17 +133,19 @@ const CHAMP_COLORS = ['#e8b931', '#4fa3ff', '#ff6b6b', '#3ecf8e', '#c084fc', '#f
 // wrestlers' own colours, matched to their gear and entrances (c = colour, pat = a CSS pattern class)
 const WRESTLER_STYLE = {
   'kyle-fletcher': { c: '#ff4fa3' }, 'will-ospreay': { c: '#2ecc71' }, 'orange-cassidy': { c: '#ff8c1a' }, 'willow-nightingale': { c: '#ffd43b' },
-  'maxwell-jacob-friedman': { c: '#c8a16e', pat: 'mjf' }, 'jon-moxley': { c: '#c0141c', pat: 'moxley', drip: true },
-  'darby-allin': { c: '#e6e6e6', pat: 'darby' }, 'kazuchika-okada': { c: '#e6b93a', pat: 'okada' }, 'mercedes-mone': { c: '#d4af37', pat: 'mercedes' },
-  'swerve-strickland': { c: '#8f4fd1', pat: 'swerve' }, 'queen-aminata': { c: '#e2b93b', pat: 'aminata' }, 'ilja-dragunov': { c: '#a31515', pat: 'dragunov' },
-  'kenny-omega': { c: '#2b7bff', pat: 'omega' }, 'adam-page': { c: '#d01c35', pat: 'hangman' }, 'toni-storm': { c: '#bdbdbd', pat: 'toni' },
-  'samoa-joe': { c: '#c0141c', pat: 'samoajoe' }, 'kris-statlander': { c: '#b57cff', pat: 'statlander' }, 'thunder-rosa': { c: '#f5a623', pat: 'rosa' },
-  'thekla': { c: '#39ff6a', pat: 'thekla' }, 'rey-fenix': { c: '#ff6a1a', pat: 'fenix' }, 'chris-jericho': { c: '#e8c96a', pat: 'jericho' },
-  'cm-punk': { c: '#dddddd', pat: 'punk' }, 'britt-baker': { c: '#9fe3cf', pat: 'britt' }, 'jade-cargill': { c: '#d4af37', pat: 'jade' },
-  'julia-hart': { c: '#9b59ff', pat: 'julia' }, 'jamie-hayter': { c: '#e0a526', pat: 'hayter' }, 'kevin-knight': { c: '#5ec8ff', pat: 'knight' },
-  'wardlow': { c: '#9aa0a6', pat: 'wardlow' }, 'hikaru-shida': { c: '#c0141c', pat: 'shida' }, 'sammy-guevara': { c: '#e0242a', pat: 'sammy' },
-  'konosuke-takeshita': { c: '#d42a33', pat: 'takeshita' }, 'eddie-kingston': { c: '#a8402e', pat: 'kingston' }, 'christian-cage': { c: '#c9cbd1', pat: 'christian' },
-  'edge': { c: '#c0141c', pat: 'copeland' }, 'cody-rhodes': { c: '#c8102e', pat: 'cody' },
+  'maxwell-jacob-friedman': { c: '#c8a16e', pat: 'mjf' }, 'jon-moxley': { c: '#c0141c' },
+  'darby-allin': { c: '#e6e6e6' }, 'kazuchika-okada': { c: '#e6b93a' }, 'mercedes-mone': { c: '#d4af37' },
+  'swerve-strickland': { c: '#8f4fd1', pat: 'swerve' }, 'queen-aminata': { c: '#e2b93b' }, 'ilja-dragunov': { c: '#8a1212' },
+  'kenny-omega': { c: '#2b7bff' }, 'adam-page': { c: '#d01c35' }, 'toni-storm': { c: '#bdbdbd', pat: 'toni' },
+  'samoa-joe': { c: '#5a5a5a' }, 'kris-statlander': { c: '#b57cff', pat: 'statlander' }, 'thunder-rosa': { c: '#f5a623' },
+  'thekla': { c: '#39ff6a' }, 'rey-fenix': { c: '#ff6a1a' }, 'chris-jericho': { c: '#e8c96a', pat: 'jericho' },
+  'cm-punk': { c: '#dddddd' }, 'britt-baker': { c: '#9fe3cf' }, 'jade-cargill': { c: '#c9a227' },
+  'julia-hart': { c: '#9b59ff', pat: 'julia' }, 'jamie-hayter': { c: '#e0a526', pat: 'hayter' }, 'kevin-knight': { c: '#5ec8ff' },
+  'wardlow': { c: '#9aa0a6' }, 'hikaru-shida': { c: '#a8102a' }, 'sammy-guevara': { c: '#e0242a' },
+  'konosuke-takeshita': { c: '#d4475a' }, 'eddie-kingston': { c: '#a8402e' }, 'christian-cage': { c: '#c9cbd1' },
+  'edge': { c: '#6e0f14' }, 'cody-rhodes': { c: '#c8102e', pat: 'cody' },
+  'adam-cole': { c: '#d4af37', pat: 'cole' }, 'bryan-danielson': { c: '#b3121f', pat: 'dragon' }, 'pac': { c: '#8a8d91', pat: 'pac' },
+  'mariah-may': { c: '#ff7ac8', pat: 'mariah' }, 'jack-perry': { c: '#3fae4a', pat: 'perry' }, 'rusev': { c: '#e3b53c', pat: 'miro' },
 };
 const wxClass = st => st?.pat ? `wx wx-${st.pat}` : '';
 const DRIPS = '<i class="drip d1"></i><i class="drip d2"></i><i class="drip d3"></i><i class="drip d4"></i>';

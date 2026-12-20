@@ -443,3 +443,10 @@ details.card summary { cursor: pointer; color: var(--muted); font-size: 14px; pa
 .ccb-how { font-size: 11px; color: var(--muted); margin-top: 3px; text-align: center; }
 .cap small.champline-txt.roh, .kicker.roh { color: #ff5a5f; }
 .reign.wx .rn, .reign.wx .rf { position: relative; z-index: 1; }
+/* New looks (Dec 2026) */
+.wx.wx-cole { background: repeating-linear-gradient(90deg, transparent 0 14px, rgba(212,175,55,.55) 14px 15px), linear-gradient(180deg, #1a1a1a, #0a0a0a); border-color: #d4af37; }
+.wx.wx-dragon { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='14'%3E%3Cpath d='M0 14a10 10 0 0 1 20 0M-10 7a10 10 0 0 1 20 0M10 7a10 10 0 0 1 20 0' fill='none' stroke='%23000' stroke-opacity='.35' stroke-width='1.4'/%3E%3C/svg%3E") 0 0 / 20px 14px, linear-gradient(180deg, #c3182a, #6a0a12); border-color: #b3121f; }
+.wx.wx-pac { background: linear-gradient(120deg, #0d0d0d 0 48%, #6d7075 48% 52%, #3a3c40 52% 100%); border-color: #8a8d91; }
+.wx.wx-mariah { background: radial-gradient(circle at 15% 30%, #fff 0 1px, transparent 1.6px) 0 0 / 23px 17px, radial-gradient(circle at 60% 70%, rgba(255,255,255,.8) 0 .8px, transparent 1.4px) 0 0 / 31px 21px, linear-gradient(180deg, #ff8fd0, #d63f97); border-color: #ff7ac8; }
+.wx.wx-perry { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='40'%3E%3Cg fill='%23113d1a' opacity='.55'%3E%3Cpath d='M4 30C10 14 22 8 30 6 24 14 18 22 4 30z'/%3E%3Cpath d='M24 38c4-12 12-18 18-20-4 6-8 12-18 20z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 44px 40px, linear-gradient(180deg, #4fbf59, #2a7d33); border-color: #3fae4a; }
+.wx.wx-miro { background: radial-gradient(60% 140% at 50% 50%, rgba(255,248,214,.6), transparent 70%), linear-gradient(180deg, #f0c95a, #a98117); border-color: #e3b53c; }
