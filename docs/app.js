@@ -130,13 +130,22 @@ async function titlesView() {
 
 // one colour per champion, the same for every reign they have
 const CHAMP_COLORS = ['#e8b931', '#4fa3ff', '#ff6b6b', '#3ecf8e', '#c084fc', '#ff9f43', '#2dd4bf', '#f472b6', '#a3e635', '#60a5fa', '#fb7185', '#facc15', '#34d399', '#818cf8'];
+// wrestlers' own colours, matched to their gear and entrances (c = colour, pat = a CSS pattern class)
+const WRESTLER_STYLE = {
+  'kyle-fletcher': { c: '#ff4fa3' },
+  'will-ospreay': { c: '#2ecc71' },
+  'maxwell-jacob-friedman': { c: '#c8a16e', pat: 'tanplaid' },
+};
+const styleOf = r => r && !r.vacant ? (r.ids || []).map(id => WRESTLER_STYLE[id]).find(Boolean) : null;
 function champColors(reigns) {
   const map = {}; let k = 0, prev = null;
   for (const r of reigns) {
     if (r.vacant) continue;
     const key = (r.ids || []).slice().sort().join('+') || r.label;
+    if (!(key in map) && styleOf(r)) map[key] = styleOf(r).c;
     if (!(key in map)) {
       let c = CHAMP_COLORS[k++ % CHAMP_COLORS.length];
+      while (Object.values(WRESTLER_STYLE).some(st => st.c === c)) c = CHAMP_COLORS[k++ % CHAMP_COLORS.length];
       if (c === prev) c = CHAMP_COLORS[k++ % CHAMP_COLORS.length];
       map[key] = c;
     }
@@ -151,6 +160,7 @@ function defenseLine(m, r) {
   const names = ids => ids.map(id => esc(name(id))).join(' & ');
   const others = m.chall.map(names).join(', ') || '—';
   if (m.res === 'new' || m.res === 'won') {
+    if (r.vacant) return `${names(m.winner)} won the vacant title`;
     const wonIt = m.winner.some(id => r.ids.includes(id));
     if (wonIt) return m.champ.length ? `Won it from ${names(m.champ)}` : `Won the vacant title (vs. ${m.chall.filter(sd => !sd.some(id => m.winner.includes(id))).map(names).join(', ') || '—'})`;
     return `Lost it to ${names(m.winner)}`;
@@ -190,8 +200,8 @@ async function titleView([key]) {
   const blocks = reigns.map((r, i) => {
     const l = x(r.date), w = Math.max(3, daysBetween(r.date, r.end2) * PX);
     const href = r.ids.length === 1 ? `#/w/${r.ids[0]}` : '';
-    const col = colorOf(r);
-    return `<div class="reign ${r.vacant ? 'vacant' : ''}" style="left:${l}px;width:${w}px;${r.vacant ? '' : `--c:${col}`}" ${href ? `onclick="location.hash='${href}'"` : ''}
+    const col = colorOf(r), pat = styleOf(r)?.pat;
+ return `<div class="reign ${r.vacant ? 'vacant' : ''} ${pat || ''}" style="left:${l}px;width:${w}px;${r.vacant ? '' : `--c:${col}`}" ${href ? `onclick="location.hash='${href}'"` : ''}
       title="${esc(plain(r.label))}: ${esc(fmtDate(r.date))} – ${r.end ? esc(fmtDate(r.end)) : 'now'}">
       ${w > 46 ? `<div class="rf">${r.vacant ? vacantFace() : holderFaces(r)}</div>` : ''}${w > 70 ? `<div class="rn">${esc(plain(r.label).replace(/\s*\(.*\)$/, ''))}</div>` : ''}</div>`;
   }).join('');
@@ -210,7 +220,7 @@ async function titleView([key]) {
   // reign list (newest first) with each reign's title matches
   const list = reigns.slice().reverse().map(r => {
     const ms = t.matches.filter(m => m.date >= r.date && (r.end ? m.date <= r.end : true) && (r.vacant || m.champ.some(id => r.ids.includes(id)) || m.winner.some(id => r.ids.includes(id))));
-    return `<div class="card reigncard ${r.vacant ? 'vacant' : ''}" style="${r.vacant ? '' : `--c:${colorOf(r)}`}"><div class="row" style="border:0;padding:0 0 6px">
+ return `<div class="card reigncard ${r.vacant ? 'vacant' : ''} ${styleOf(r)?.pat ? 'stripe-' + styleOf(r).pat : ''}" style="${r.vacant ? '' : `--c:${colorOf(r)}`}"><div class="row" style="border:0;padding:0 0 6px">
       <div class="faceset">${r.vacant ? vacantFace() : holderFaces(r)}</div><div class="grow">
       <div><b>${r.vacant ? esc(r.label) : label(r.label)}</b>${r.end ? '' : ' <span class="chip on-roster">Current</span>'}</div>
       <div class="muted small">${fmtDate(r.date)} – ${r.end ? fmtDate(r.end) : 'now'} · ${daysBetween(r.date, r.end2)} day${daysBetween(r.date, r.end2) === 1 ? '' : 's'}${r.event ? ' · ' + esc(r.event) : ''}</div></div>

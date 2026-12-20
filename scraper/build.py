@@ -157,6 +157,9 @@ def title_of_match(m: dict) -> str | None:
     text = f"{m.get('title') or ''} {m.get('type') or ''}".lower().replace("’", "'")
     if not re.search(r"championship|title", text) or NOT_AEW_TITLE.search(text):
         return None
+    if re.search(r"(?i)for an? [\w' ]*(?:championship|title) (?:match|shot|opportunity)|title shot|"
+                 r"(?:championship|title) (?:match|shot|opportunity) (?:at|on)\b", text):
+        return None  # a battle royal or tournament for a future title shot
     for name, need, avoid in TITLE_KEYS:
         if all(n in text for n in need) and not any(a in text for a in avoid):
             return name

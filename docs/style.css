@@ -334,3 +334,14 @@ body.noscroll { overflow: hidden; }
 details.card summary { cursor: pointer; color: var(--muted); font-size: 14px; padding: 4px 0; }
 .themeline .row { border: 0; padding: 0; }
 .themeline > a { display: inline-block; margin-top: 6px; }
+
+/* wrestler patterns: a tan plaid in the style of a classic check (MJF) */
+.reign.tanplaid, .tbar.tanplaid {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 14px, rgba(20,14,10,.55) 14px 20px, transparent 20px 25px, rgba(255,255,255,.55) 25px 26px, transparent 26px 33px, rgba(176,32,40,.75) 33px 34px, transparent 34px 40px),
+    repeating-linear-gradient(0deg, transparent 0 14px, rgba(20,14,10,.55) 14px 20px, transparent 20px 25px, rgba(255,255,255,.55) 25px 26px, transparent 26px 33px, rgba(176,32,40,.75) 33px 34px, transparent 34px 40px),
+    #c8a16e;
+  border-color: #e3c48f;
+}
+.reign.tanplaid .rn { color: #fff; text-shadow: 0 1px 2px #000, 0 0 4px #000; }
+.reigncard.stripe-tanplaid { border-left: 6px solid transparent; border-image: repeating-linear-gradient(0deg, #c8a16e 0 10px, #2b1f14 10px 13px, #c8a16e 13px 16px, #fff 16px 17px, #c8a16e 17px 21px, #b02028 21px 22px) 1; }
