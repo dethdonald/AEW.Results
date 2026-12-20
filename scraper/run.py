@@ -169,6 +169,18 @@ def update_aew_archive(s, listed: list[dict]):
     log(f"aew archive: {sum(1 for v in arch.values() if v)} event pages")
 
 
+def update_aew_music(s):
+    """New uploads on the official AEW Music YouTube channel, from its public RSS feed."""
+    from . import aewmusic
+    r = s.get(aewmusic.FEED, timeout=60)
+    r.raise_for_status()
+    new = aewmusic.parse_feed(r.text)
+    old = load(SRC / "aew_music_feed.json", [])
+    ids = {x["id"] for x in new}
+    save(SRC / "aew_music_feed.json", new + [x for x in old if x["id"] not in ids])
+    log(f"aew music: {len(new)} in feed, {len(new) + len([x for x in old if x['id'] not in ids])} kept")
+
+
 def update_themes(s):
     """AEW entrance themes for everyone on the roster or with a few AEW matches (weekly refresh)."""
     from . import themes as th
@@ -288,7 +300,7 @@ def main():
         update_aew(s)
         failures = []
         jobs = [("wikipedia", lambda: update_wikipedia(s)), ("aew articles", lambda: update_aew_articles(s)),
-                ("themes", lambda: update_themes(s))]
+                ("themes", lambda: update_themes(s)), ("aew music", lambda: update_aew_music(s))]
         if AEWRESULTS:
             jobs.insert(0, ("aewresults", lambda: update_aewresults(s, state)))
         else:

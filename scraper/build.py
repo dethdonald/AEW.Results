@@ -9,7 +9,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import moderation, aew_parse, aewresults, wiki
+from . import aewmusic, moderation, aew_parse, aewresults, wiki
 from .common import category, norm_name, slugify
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -758,12 +758,20 @@ def build_all():
                                 "allies": allies_now[:120], "allies_all": allies_all[:120]})
     for k, t in teams_out.items():
         t["rivals"] = t_rivals.get(k, [])[:6]
+    # official entrance themes from the AEW Music YouTube channel
+    music_names = {wid: names.get(wid, wid) for wid in rec}
+    for a_ in active:
+        if a_.get("wid"):
+            music_names.setdefault(a_["wid"], a_["name"])
+    music = aewmusic.match(aewmusic.load_videos(_load(SRC / "aew_music_feed.json", [])), music_names, teams_out)
     for wid in list(rec):
         pth = wdir / f"{wid}.json"
         if pth.exists():
             d = json.loads(pth.read_text(encoding="utf-8"))
             d["rivals"] = w_rivals.get(wid, [])[:6]
             d["feuds"] = [f for f in w_feuds if wid in f["A"] or wid in f["B"]][:4]
+            if music.get(wid):
+                d["music"] = [{k: v for k, v in x.items() if k != "rank"} | {"order": x["rank"]} for x in music[wid]]
             _save(pth, d)
     _save(DATA / "teams.json", teams_out)
     for a in active:  # roster cards that are teams (e.g. Young Bucks) link to the team page
