@@ -150,15 +150,20 @@ def wiki_logo_candidates(session, api, series: str) -> list[str]:
     """Logo-looking files on Wikipedia/Commons for a series, for when its infobox shows a poster."""
     urls = []
     for host in ("https://en.wikipedia.org/w/api.php", "https://commons.wikimedia.org/w/api.php"):
-        try:
-            r = session.get(host, params={"action": "query", "list": "search", "srnamespace": 6, "srlimit": 10,
-                                          "srsearch": f'AEW "{series}" logo', "format": "json"}, timeout=30).json()
-        except Exception:
-            continue
-        for hit in r.get("query", {}).get("search", []):
+        hits = []
+        for q in (f'AEW "{series}" logo', f'"{series}" logo'):
+            try:
+                r = session.get(host, params={"action": "query", "list": "search", "srnamespace": 6, "srlimit": 10,
+                                              "srsearch": q, "format": "json"}, timeout=30).json()
+                hits += r.get("query", {}).get("search", [])
+            except Exception:
+                continue
+        for hit in hits:
             t = hit["title"].split(":", 1)[-1]
             words = [w for w in re.findall(r"\w+", series.lower()) if len(w) > 2]
             if "logo" in t.lower() and t.lower().endswith((".png", ".svg")) and all(w in t.lower() for w in words):
                 base = "https://en.wikipedia.org" if "en.wikipedia" in host else "https://commons.wikimedia.org"
-                urls.append(f"{base}/wiki/Special:FilePath/{t.replace(' ', '_')}?width=400")
+                u = f"{base}/wiki/Special:FilePath/{t.replace(' ', '_')}?width=400"
+                if u not in urls:
+                    urls.append(u)
     return urls
