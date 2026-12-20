@@ -786,6 +786,7 @@ SERIES_EXTRA = ["Grand Slam", "Holiday Bash", "Winter Is Coming", "Beach Break",
 
 def series_name(event_name: str) -> str:
     s = re.sub(r"^AEW\s+", "", event_name)
+    s = re.sub(r"^x\s+\S+\s+", "", s, flags=re.I)  # "AEW x NJPW Forbidden Door"
     s = re.sub(r"\s*:.*$", "", s)
     return re.sub(r"\s+\d{4}$", "", s).strip()
 

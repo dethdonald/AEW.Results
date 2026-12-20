@@ -553,7 +553,7 @@ def build_all():
         if e["id"] in done_ids:
             s["cards"].append({"id": e["id"], "name": e["name"], "cat": e["cat"], "done": True})
         else:
-            s["cards"].append({k: e.get(k) for k in ("id", "name", "cat", "type", "venue", "loc", "matches", "wiki")})
+            s["cards"].append({k: e.get(k) for k in ("id", "name", "cat", "type", "venue", "loc", "matches", "wiki", "logo", "poster")})
     upcoming = sorted(shows.values(), key=lambda s: s["date"])
 
     # ---- roster: active (AEW's current roster page) and inactive (everyone else with AEW matches)
