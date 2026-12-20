@@ -1,6 +1,6 @@
 # Elite Archive — what's saved
 
-*This page rebuilds itself every time the data updates. Last rebuilt **Dec 20, 2026 2:41 PM EST** · results data from **Dec 20, 2026 2:41 PM EST**.*
+*This page rebuilds itself every time the data updates. Last rebuilt **Dec 20, 2026 2:42 PM EST** · results data from **Dec 20, 2026 2:42 PM EST**.*
 
 **Open the app:** https://dethdonald.github.io/AEW.Results/
 
@@ -446,6 +446,7 @@ Automatic data updates: **54** in the last 7 days (latest Dec 20, 2026 10:45 AM 
 
 | Date | Change |
 |---|---|
+| Dec 20, 2026 | Add ARCHIVE.md: a readable guide to everything saved, rebuilt with every data update |
 | Dec 20, 2026 | Names: a lone first name no longer swallows a different wrestler (Cody Chhun/Devine aren't Cody Rhodes); possessive team prefixes; alias merges |
 | Dec 20, 2026 | World title 2022: Moxley's interim reign runs alongside Punk's; unification credited as a win over Punk; Penta name fix |
 | Dec 20, 2026 | Add the debut Dynamite (Oct 2, 2019) from Wikipedia; hand-entered shows via data/manual_events.json |
@@ -485,5 +486,4 @@ Automatic data updates: **54** in the last 7 days (latest Dec 20, 2026 10:45 AM 
 | Dec 19, 2026 | Logos on upcoming PPV cards; Forbidden Door series name |
 | Dec 19, 2026 | PPV series logos from Wikipedia, reused for every year of the series |
 | Dec 19, 2026 | Live updates every 15 minutes during shows, following AEW's schedule |
-| Dec 19, 2026 | Continental Classic: link-style grid headers, pending and gold-styled finals |
 
