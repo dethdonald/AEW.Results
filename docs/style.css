@@ -208,3 +208,20 @@ body.noscroll { overflow: hidden; }
 .locsearch { display: flex; gap: 8px; align-items: center; }
 .locsearch .search { flex: 1; }
 .placelink { border-bottom: 1px dotted var(--muted); }
+
+/* moderator mode */
+.modhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0 8px; color: var(--gold); }
+.modhead .btn { margin: 0; }
+.modstatus { position: sticky; top: 56px; z-index: 5; background: #1d2a1f; border: 1px solid #2f6b3c; color: #b9f0c6; padding: 8px 12px; border-radius: 10px; margin-bottom: 8px; font-size: 14px; }
+.modstatus.bad { background: #2a1d1d; border-color: #7a3434; color: #ffc2c2; }
+.modmatch { border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 4px; }
+.modmatch:last-child { border-bottom: 0; }
+.modmatch .match { border-bottom: 0; }
+.modbar { display: flex; flex-wrap: wrap; gap: 6px; }
+.modbar .mb, .modbar select { font: inherit; font-size: 14px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: #1b1b20; color: var(--text); max-width: 100%; }
+.modbar .mb.on { background: var(--gold); border-color: var(--gold); color: #111; font-weight: 700; }
+.modbar .mb.ghost { background: transparent; color: var(--muted); }
+.addm { display: grid; gap: 8px; }
+.addm .btn { margin: 0; }
+.modcall .btn { display: block; margin: 8px 0 0; }
+.chip.modok { color: #7fe3a0; border-color: #2f6b3c; }

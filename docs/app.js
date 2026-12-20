@@ -38,6 +38,8 @@ const pct = r => { const t = r[0] + r[1]; return t ? Math.round(100 * r[0] / t) 
 
 async function boot() {
   const [index, w, up, roster, portraits, teams, status, feuds, shows] = await Promise.all([j('data/index.json'), j('data/wrestlers.json'), tryJ('data/upcoming.json'), tryJ('data/roster.json'), tryJ('data/portraits.json'), tryJ('data/teams.json'), tryJ('data/status.json'), tryJ('data/feuds.json'), tryJ('data/shows.json')]);
+  D.ov = (await tryJ('data/overrides.json')) || { events: {} };
+  D.ov.events ||= {};
   D.teams = teams || {};
   D.status = status || {};
   D.feuds = feuds || { wrestlers: [], teams: [] };
@@ -63,10 +65,15 @@ async function boot() {
 
 async function year(y) { return D.years[y] ||= j(`data/events/${y}.json`); }
 async function getEvent(id) {
+  let e = null;
   const s = D.byId.get(id);
-  if (s) return (await year(s.d.slice(0, 4)))[id];
-  for (const sh of D.up.shows) for (const c of sh.cards) if (c.id == id && !c.done) return { ...c, date: sh.date, upcoming: true };
-  return null;
+  if (s) e = (await year(s.d.slice(0, 4)))[id];
+  if (!e) for (const sh of D.up.shows) for (const c of sh.cards) if (c.id == id && !c.done) e = { ...c, date: sh.date, upcoming: true };
+  if (!e) for (const sh of D.up.shows) for (const a of sh.aew) if (schedId(a) === id)
+    e = { id, name: a.name, date: a.date, cat: catOf(a.name), venue: a.venue, loc: a.city, matches: [], upcoming: true, poster: a.poster };
+  const ov = D.ov?.events?.[id];
+  if (!e && ov?.show) e = { id, ...ov.show, matches: [], upcoming: true };
+  return e && ov ? applyOv(e, ov) : e;
 }
 async function wdetail(id) { return D.wd[id] ||= tryJ(`data/w/${id}.json`); }
 
@@ -75,9 +82,9 @@ function route() {
   const [path, qs] = h.split('?');
   const parts = path.split('/');
   const q = Object.fromEntries(new URLSearchParams(qs || ''));
-  const tab = { titles: 'titles', title: 'titles', '': 'home', feuds: 'home', shows: 'shows', e: 'shows', upcoming: 'upcoming', roster: 'roster', w: 'roster', t: 'roster', h2h: 'roster', search: 'roster' }[parts[0]] || 'home';
+  const tab = { mod: 'home', titles: 'titles', title: 'titles', '': 'home', feuds: 'home', shows: 'shows', e: 'shows', upcoming: 'upcoming', roster: 'roster', w: 'roster', t: 'roster', h2h: 'roster', search: 'roster' }[parts[0]] || 'home';
   document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
-  const view = { titles: titlesView, title: titleView, '': home, feuds: feudsView, shows, e: eventView, upcoming, roster, w: wrestler, t: teamView, h2h, search }[parts[0]] || home;
+  const view = { mod: modView, titles: titlesView, title: titleView, '': home, feuds: feudsView, shows, e: eventView, upcoming, roster, w: wrestler, t: teamView, h2h, search }[parts[0]] || home;
   clearInterval(D.timer);
   $app.style.removeProperty('--accent');
   Promise.resolve(view(parts.slice(1), q)).catch(err => { $app.innerHTML = `<div class="empty">Couldn't load that.<br><span class="small">${esc(err.message)}</span></div>`; });
@@ -362,6 +369,9 @@ function home() {
       ${a?.start_utc ? `<div class="countdown" id="cd">${countdown(a.start_utc)}</div>` : ''}</div></a>`;
     if (a?.start_utc) D.timer = setInterval(() => { const el = document.getElementById('cd'); if (el) el.textContent = countdown(a.start_utc); }, 30e3);
   }
+  if (modToken() && liveShows().length) {
+    html += `<div class="card modcall"><div class="kicker">Moderator</div>${liveShows().map(x => `<a class="btn gold" href="#/e/${esc(x.id)}?edit=1">✎ ${esc(x.name)}</a>`).join('')}</div>`;
+  }
   if (D.feuds.wrestlers.length) {
     html += `<h2>Hot feuds</h2>` + D.feuds.wrestlers.slice(0, 3).map(f => feudCard(f, false)).join('')
       + (D.feuds.teams[0] ? feudCard(D.feuds.teams[0], true) : '') + `<a class="btn" href="#/feuds">All feuds</a>`;
@@ -442,11 +452,13 @@ function matchHtml(m) {
   }
   const meta = [m.res === 'D' ? esc(m.method || 'Draw') : (m.method ? 'by ' + esc(m.method) : ''), m.time ? esc(m.time) : '', m.tc ? '<span class="tc">TITLE CHANGE</span>' : '',
     m.inferred && m.res === 'W' ? '<span class="chip auto" title="Winner read automatically from AEW\'s play-by-play recap; not counted in records yet">auto-read</span>' : '',
-    m.res === 'O' ? '<span class="muted">Result not recorded</span>' : ''].filter(Boolean);
+    m.res === 'O' ? '<span class="muted">Result not recorded</span>' : '',
+    m.mod && m.res !== 'U' ? '<span class="chip modok" title="Result entered by the site\'s moderator">✓ confirmed</span>' : ''].filter(Boolean);
   return `<div class="match">${belt || rest ? `<div class="mtype">${belt}${esc(rest)}</div>` : ''}${faces(m)}${body}${meta.length ? `<div class="meta">${meta.join(' · ')}</div>` : ''}</div>`;
 }
 
-async function eventView([id]) {
+async function eventView([id], q = {}) {
+  if (q.edit && modToken()) return modEdit(id);
   const e = await getEvent(id);
   const acc = e?.accent || D.shows[e?.cat]?.colors?.[0];
   if (acc) $app.style.setProperty('--accent', acc);
@@ -455,6 +467,7 @@ async function eventView([id]) {
     ${e.upcoming ? `<h2>Announced card</h2>` : `<h2>Results</h2>`}
     ${e.matches.some(m => m.inferred) ? `<div class="muted small">Results marked <span class="chip auto">auto-read</span> were read automatically from AEW's play-by-play recap. They're right about 4 times in 5, so they aren't counted in records.</div>` : ''}
     <div class="card">${e.matches.length ? e.matches.map(matchHtml).join('') : '<div class="empty">Nothing announced yet.</div>'}</div>
+    ${modToken() ? `<a class="btn gold" href="#/e/${esc(e.id)}?edit=1">✎ Edit results</a>` : ''}
     <div class="foot">${sourceLink(e)}</div>`;
 }
 
@@ -478,9 +491,11 @@ function upcoming() {
   const up = nextShows();
   $app.innerHTML = `<h1>Upcoming</h1>` + (up.map(s => {
     const a = s.aew?.[0];
-    const cards = s.cards.map(c => c.done
+    const live = modToken() && s.date >= ydayIso() && s.date <= todayIso();
+    const cards = s.cards.map(c => D.ov.events[c.id] && !c.done ? applyOv({ ...c, date: s.date }, D.ov.events[c.id]) : c).map(c => c.done
       ? `<a class="btn" href="#/e/${c.id}">${esc(c.name)} — results</a>`
-      : `<div style="margin-top:10px">${logoImg(c.logo, 'cardlogo')}<div class="kicker">${esc(c.name)} ${chip(c.cat)}</div>${(c.matches || []).length ? c.matches.map(matchHtml).join('') : '<div class="muted small">No matches announced yet.</div>'}${c.wiki ? `<div class="meta">${sourceLink(c)}</div>` : ''}</div>`).join('');
+      : `<div style="margin-top:10px">${logoImg(c.logo, 'cardlogo')}<div class="kicker">${esc(c.name)} ${chip(c.cat)}</div>${(c.matches || []).length ? c.matches.map(matchHtml).join('') : '<div class="muted small">No matches announced yet.</div>'}${c.wiki ? `<div class="meta">${sourceLink(c)}</div>` : ''}${live ? `<a class="btn gold" href="#/e/${esc(c.id)}?edit=1">✎ Enter results</a>` : ''}</div>`).join('')
+      + (live && !s.cards.length ? (s.aew || []).map(a => `<a class="btn gold" href="#/e/${esc(schedId(a))}?edit=1">✎ Enter results: ${esc(a.name)}</a>`).join('') : '');
     return `<div class="card">
       <div class="kicker">${fmtDate(s.date, { weekday: 1 })}${a?.time ? ' · ' + esc(a.time) : ''}</div>
       <h3 style="margin:4px 0 2px">${esc(showTitle(s))}</h3>
@@ -700,7 +715,243 @@ function sourceLink(e) {
 
 function footer() {
   const u = D.index.updated ? new Date(D.index.updated).toLocaleString() : '';
-  return `<div class="foot">Results from <a href="https://www.allelitewrestling.com/news" target="_blank" rel="noopener">AEW.com</a> &amp; <a href="https://en.wikipedia.org/wiki/List_of_All_Elite_Wrestling_pay-per-view_events" target="_blank" rel="noopener">Wikipedia</a> · schedule &amp; photos from <a href="https://www.allelitewrestling.com" target="_blank" rel="noopener">AEW</a><br>Updated ${esc(u)}</div>`;
+  return `<div class="foot">Results from <a href="https://www.allelitewrestling.com/news" target="_blank" rel="noopener">AEW.com</a> &amp; <a href="https://en.wikipedia.org/wiki/List_of_All_Elite_Wrestling_pay-per-view_events" target="_blank" rel="noopener">Wikipedia</a> · schedule &amp; photos from <a href="https://www.allelitewrestling.com" target="_blank" rel="noopener">AEW</a><br>Updated ${esc(u)} · <a href="#/mod">${modToken() ? 'Moderator ✓' : 'Moderator'}</a></div>`;
+}
+
+// ------------------------------------------------------------------ moderator mode
+// Results a moderator enters are committed to docs/data/overrides.json through GitHub's API with the
+// moderator's own token. The site applies them straight away; the next build also counts them in records.
+const REPO = 'dethdonald/AEW.Results', OV_PATH = 'docs/data/overrides.json', TOKEN_KEY = 'aew-mod-token';
+const modToken = () => { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch { return ''; } };
+const ydayIso = () => { const d = new Date(); d.setDate(d.getDate() - 1); return d.toLocaleDateString('en-CA'); };
+const slugId = s => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+const schedId = a => `${a.date}-${slugId(a.name)}`;
+function catOf(n) {
+  n = n.toLowerCase();
+  if (/zero hour|buy[ -]in|pre[ -]show/.test(n)) return 'Pre-show';
+  for (const w of ['Dynamite', 'Collision', 'Rampage', 'Elevation', 'Dark', 'Battle of the Belts']) if (n.startsWith('aew ' + w.toLowerCase())) return w;
+  return 'Special';
+}
+const sideKey = (ids, i) => ids?.length ? [...ids].sort().join('+') : '#' + i;
+const matchKey = m => (m.ids || m.sides.map(() => [])).map((s, i) => sideKey(s, i)).sort().join('|');
+
+function applyResult(m, r) {
+  if (!['W', 'D', 'NC'].includes(r?.res)) return;
+  const ids = m.ids || m.sides.map(() => []);
+  if (r.res === 'W') {
+    const win = ids.findIndex((s, i) => (m._sk ? m._sk[i] : sideKey(s, i)) === r.w);
+    if (win < 0) return;
+    const order = [win, ...m.sides.map((_, i) => i).filter(i => i !== win)];
+    for (const f of ['sides', 'ids', 'mgr', 'mgr_ids', '_sk']) if (Array.isArray(m[f]) && m[f].length === order.length) m[f] = order.map(i => m[f][i]);
+    m.method = r.method || (m.res === 'W' ? m.method : null);
+    m.res = 'W';
+  } else {
+    m.res = 'D';
+    m.method = r.method || (r.res === 'NC' ? 'No contest' : 'Draw');
+  }
+  delete m.inferred;
+  m.mod = true;
+}
+function applyOv(e, ov) {
+  e = structuredClone(e);
+  const tag = m => { m._k = matchKey(m); m._sk = (m.ids || m.sides.map(() => [])).map((s, i) => sideKey(s, i)); return m; };
+  e.matches.forEach(tag);
+  const keys = new Map(e.matches.map(m => [m._k, m]));
+  for (const a of ov.add || []) {
+    const k = a.k || matchKey(a);
+    if (!keys.has(k) && a.sides?.length) {
+      const m = { type: a.type || 'Match', title: a.title || null, res: 'U', sides: [...a.sides], ids: (a.ids || a.sides.map(() => [])).map(x => [...x]), added: true };
+      tag(m); m._k = k; e.matches.push(m); keys.set(k, m);
+    }
+  }
+  for (const [k, r] of Object.entries(ov.m || {})) if (keys.has(k)) applyResult(keys.get(k), r);
+  if (e.matches.some(m => m.res === 'W' || m.res === 'D')) { e.upcoming = false; e.mod = true; }
+  return e;
+}
+
+function liveShows() {  // shows today (or last night, for late finishes) a moderator may want to call
+  const out = [], seen = new Set();
+  for (const sh of D.up.shows) {
+    if (sh.date < ydayIso() || sh.date > todayIso()) continue;
+    for (const c of sh.cards) if (!seen.has(c.id)) { seen.add(c.id); out.push({ id: c.id, name: c.name }); }
+    if (!sh.cards.length) for (const a of sh.aew) out.push({ id: schedId(a), name: a.name });
+  }
+  for (const e of D.index.events) if (e.d >= ydayIso() && !seen.has(e.id) && !out.some(o => o.name === e.n)) out.push({ id: e.id, name: e.n });
+  return out;
+}
+
+async function gh(path, opts = {}) {
+  const r = await fetch(`https://api.github.com/repos/${REPO}${path}`, { cache: 'no-store', ...opts,
+    headers: { Authorization: `Bearer ${modToken()}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opts.body ? { 'Content-Type': 'application/json' } : {}) } });
+  if (!r.ok) { const t = await r.json().catch(() => ({})); throw Object.assign(new Error(`${r.status} ${t.message || ''}`.trim()), { status: r.status }); }
+  return r.json();
+}
+const b64e = s => { const b = new TextEncoder().encode(s); let o = ''; for (let i = 0; i < b.length; i += 0x8000) o += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(o); };
+const b64d = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0)));
+async function fetchOv() {
+  try { const f = await gh(`/contents/${OV_PATH}?ref=main`); const v = JSON.parse(b64d(f.content)); v.events ||= {}; return { v, sha: f.sha }; }
+  catch (err) { if (err.status === 404) return { v: { events: {} }, sha: null }; throw err; }
+}
+// one save at a time; each one re-reads the file so edits from another device aren't lost
+function saveOv(eid, title) {
+  D.saveQ = (D.saveQ || Promise.resolve()).then(async () => {
+    for (let attempt = 0; ; attempt++) {
+      const { v, sha } = await fetchOv();
+      const mine = D.ov.events[eid];
+      if (mine) {
+        v.events[eid] = mine;
+        for (const [k, o] of Object.entries(v.events))  // the same show saved earlier under another name
+          if (k !== eid && o.show && mine.show && o.show.date === mine.show.date && o.show.cat === mine.show.cat) delete v.events[k];
+      } else delete v.events[eid];
+      try {
+        await gh(`/contents/${OV_PATH}`, { method: 'PUT', body: JSON.stringify({ message: `Moderator: ${title}`, branch: 'main', content: b64e(JSON.stringify(v, null, 1) + '\n'), ...(sha ? { sha } : {}) }) });
+        D.ov = v;
+        return;
+      } catch (err) { if (![409, 422].includes(err.status) || attempt >= 2) throw err; }
+    }
+  });
+  return D.saveQ;
+}
+
+async function modView() {
+  const t = modToken();
+  if (!t) {
+    $app.innerHTML = `<h1>Moderator</h1>
+      <div class="card"><p>Moderator mode lets you enter and fix winners on any show, including one that's on right now. Your calls are saved to the site's GitHub repo and override every other source.</p>
+      <p class="small muted">It needs a GitHub key that can edit only this repo. Make one once:</p>
+      <ol class="small">
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → new fine-grained token</a>.</li>
+        <li>Name it “AEW Results moderator” and pick an expiry.</li>
+        <li>Repository access: <b>Only select repositories</b> → <b>AEW.Results</b>.</li>
+        <li>Permissions → Repository → <b>Contents: Read and write</b>. Nothing else.</li>
+        <li>Generate, copy it, and paste it below. It's kept only in this browser.</li>
+      </ol>
+      <form id="tokf"><input class="search" id="tok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+      <button class="btn gold" type="submit">Turn on moderator mode</button></form><div id="tokmsg" class="small"></div></div>`;
+    document.getElementById('tokf').addEventListener('submit', async ev => {
+      ev.preventDefault();
+      const v = document.getElementById('tok').value.trim(), msg = document.getElementById('tokmsg');
+      if (!v) return;
+      try { localStorage.setItem(TOKEN_KEY, v); } catch { msg.textContent = "This browser won't store the key."; return; }
+      msg.textContent = 'Checking…';
+      try {
+        const r = await gh('');
+        if (!r.permissions?.push) throw new Error("this key can't write to AEW.Results");
+        route();
+      } catch (err) { localStorage.removeItem(TOKEN_KEY); msg.textContent = `That key didn't work (${err.message}). Check it's for AEW.Results with Contents: Read and write.`; }
+    });
+    return;
+  }
+  const live = liveShows();
+  $app.innerHTML = `<h1>Moderator</h1>
+    <div class="card"><div class="kicker">On today</div>
+      ${live.length ? live.map(x => `<a class="btn gold" href="#/e/${esc(x.id)}?edit=1">✎ ${esc(x.name)}</a>`).join('') : '<div class="muted small">No show today. Open any show and tap “Edit results” to fix it.</div>'}</div>
+    <div class="card small muted">Tap a winner as each match ends. It's on the site within about a minute, and records, feuds and title histories catch up a couple of minutes later.
+      ${Object.keys(D.ov.events).length} show${Object.keys(D.ov.events).length === 1 ? ' has' : 's have'} moderator results.</div>
+    <button class="btn" id="modoff">Turn off moderator mode on this device</button>`;
+  document.getElementById('modoff').onclick = () => { localStorage.removeItem(TOKEN_KEY); route(); };
+}
+
+const METHODS = ['Pinfall', 'Submission', 'Disqualification', 'Count-out', 'Knockout', 'Referee stoppage', 'Escape', 'Last eliminated', 'Forfeit'];
+const TITLE_NAMES = ['AEW World Title', "AEW Women's World Title", 'AEW World Tag Team Title', "AEW Women's World Tag Team Title", 'AEW World Trios Title', 'AEW TNT Title', 'AEW TBS Title', 'AEW International Title', 'AEW Continental Title', 'AEW National Title'];
+function nameIndex() {
+  if (D.nameIdx) return D.nameIdx;
+  const idx = new Map();
+  for (const [id, w] of Object.entries(D.w)) idx.set(w[0].toLowerCase(), id);
+  for (const r of D.roster.active) if (r.wid) idx.set(r.name.toLowerCase(), r.wid);
+  return D.nameIdx = idx;
+}
+function parseSide(txt) {  // "Darby Allin & Sting" -> side text with {id} markers, ids
+  const parts = txt.split(/\s*(?:&|,|\band\b|\+)\s*/i).map(x => x.trim()).filter(Boolean);
+  const ids = [], out = [];
+  for (const p of parts) { const id = nameIndex().get(p.toLowerCase()); if (id) { ids.push(id); out.push(`{${id}}`); } else out.push(p); }
+  return { side: out.join(' & '), ids };
+}
+
+async function modEdit(id) {
+  $app.innerHTML = '<div class="empty">Loading the latest moderator file…</div>';
+  let base = await getEventRaw(id);
+  try { D.ov = (await fetchOv()).v; } catch (err) {
+    $app.innerHTML = `<div class="empty">Couldn't reach GitHub (${esc(err.message)}).<br><a class="btn" href="#/mod">Moderator settings</a></div>`; return;
+  }
+  if (!base && D.ov.events[id]?.show) base = { id, ...D.ov.events[id].show, matches: [] };
+  if (!base) { $app.innerHTML = '<div class="empty">Show not found.</div>'; return; }
+  const entry = () => (D.ov.events[id] ||= { show: { name: base.name, date: base.date, cat: base.cat, type: base.type || null, venue: base.venue || null, loc: base.loc || null }, m: {}, add: [] });
+  let status = '';
+  const save = async () => {
+    entry().at = new Date().toISOString();
+    status = 'Saving…'; paint();
+    try { await saveOv(id, base.name); status = '✓ Saved — on the site in about a minute.'; }
+    catch (err) { status = `✗ Not saved: ${err.message}${err.status === 401 ? ' — your key may have expired; reset it under Moderator.' : ''}`; }
+    paint();
+  };
+  const paint = () => {
+    const ov = D.ov.events[id];
+    const e = applyOv(base, ov || {});
+    const rows = e.matches.map(m => {
+      const k = m._k, r = ov?.m?.[k], sk = m._sk;
+      const cur = r?.res === 'W' ? r.w : r?.res || (m.res === 'W' ? sk[0] : m.res === 'D' ? 'D' : '');
+      const btn = (val, txt, attr) => `<button type="button" class="mb ${cur === val ? 'on' : ''}" ${attr}>${txt}</button>`;
+      return `<div class="modmatch">${matchHtml(m)}
+        <div class="modbar" data-k="${esc(k)}">
+          ${m.sides.map((sd, i) => btn(sk[i], esc(plain(sd).replace(/\s*\(c\)/, '')) + ' won', `data-w="${esc(sk[i])}"`)).join('')}
+          ${btn('D', 'Draw', 'data-r="D"')}${btn('NC', 'No contest', 'data-r="NC"')}
+          <select data-method><option value="">How? (optional)</option>${METHODS.map(x => `<option ${(r?.method || '') === x ? 'selected' : ''}>${x}</option>`).join('')}</select>
+          ${r ? '<button type="button" class="mb ghost" data-r="clear">Undo my call</button>' : ''}
+          ${m.added ? '<button type="button" class="mb ghost" data-del>Remove match</button>' : ''}
+        </div></div>`;
+    }).join('');
+    $app.innerHTML = `${header(e)}
+      <div class="modhead"><b>Moderator</b> · tap the winner as each match ends<a class="btn" href="#/e/${esc(id)}">Done</a></div>
+      ${status ? `<div class="modstatus ${status.startsWith('✗') ? 'bad' : ''}">${esc(status)}</div>` : ''}
+      <div class="card">${rows || '<div class="empty">No matches on the card yet. Add them below as they happen.</div>'}</div>
+      <h2>Add a match</h2>
+      <form class="card addm" id="addm">
+        <input class="search" name="type" placeholder="Match type (e.g. Singles match, Tag team match)">
+        <input class="search" name="title" list="titlelist" placeholder="Championship on the line (optional)">
+        <input class="search" name="a" list="wlist" placeholder="Side 1 — e.g. Darby Allin" required>
+        <input class="search" name="b" list="wlist" placeholder="Side 2 — e.g. FTR, or Dax Harwood & Cash Wheeler" required>
+        <input class="search" name="c" list="wlist" placeholder="Side 3 (optional)">
+        <div class="small muted">Join partners with “&”. Names that match the roster get linked and counted in records.</div>
+        <button class="btn gold" type="submit">Add match</button>
+      </form>
+      <datalist id="titlelist">${TITLE_NAMES.map(x => `<option value="${esc(x)}">`).join('')}</datalist>
+      <datalist id="wlist">${D.roster.active.filter(r => r.wid).map(r => `<option value="${esc(r.name)}">`).join('')}</datalist>`;
+    $app.querySelectorAll('.modbar').forEach(bar => {
+      const k = bar.dataset.k;
+      bar.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { const o = entry(); o.m[k] = { res: 'W', w: b.dataset.w, method: o.m[k]?.method || null }; save(); });
+      bar.querySelectorAll('[data-r]').forEach(b => b.onclick = () => {
+        const o = entry();
+        if (b.dataset.r === 'clear') delete o.m[k]; else o.m[k] = { res: b.dataset.r, method: null };
+        save();
+      });
+      bar.querySelector('[data-method]').onchange = ev => {
+        const o = entry(); const r = o.m[k];
+        if (!r) { status = 'Pick the winner first, then how they won.'; paint(); return; }
+        r.method = ev.target.value || null; save();
+      };
+      const del = bar.querySelector('[data-del]');
+      if (del) del.onclick = () => { const o = entry(); o.add = (o.add || []).filter(a => (a.k || matchKey(a)) !== k); delete o.m[k]; save(); };
+    });
+    document.getElementById('addm').onsubmit = ev => {
+      ev.preventDefault();
+      const f = new FormData(ev.target);
+      const sides = ['a', 'b', 'c'].map(n => (f.get(n) || '').trim()).filter(Boolean).map(parseSide);
+      if (sides.length < 2) return;
+      const title = (f.get('title') || '').trim() || null;
+      let type = (f.get('type') || '').trim() || (sides.every(x => x.ids.length <= 1) ? 'Singles match' : 'Tag team match');
+      if (title && !type.toLowerCase().includes('title')) type = `${type} for the ${title}`;
+      const a = { type, title, sides: sides.map(x => x.side), ids: sides.map(x => x.ids) };
+      a.k = matchKey(a);
+      const o = entry(); (o.add ||= []).push(a);
+      save();
+    };
+  };
+  paint();
+}
+async function getEventRaw(id) {  // the show as the sources have it, before moderator edits
+  const ov = D.ov; D.ov = { events: {} };
+  try { return await getEvent(id); } finally { D.ov = ov; }
 }
 
 boot().catch(err => { $app.innerHTML = `<div class="empty">No data yet — the first update is still running.<br><span class="small">${esc(err.message)}</span></div>`; });

@@ -214,3 +214,30 @@ def test_recap_locations():
     assert location_of([["p", "Tonight’s episode was broadcast live from the 1stBank Center in Broomfield, CO!"]]) == ("1stBank Center", "Broomfield, CO")
     assert location_of([["p", "The LIVE 3-HOUR SPECIAL AEW Dynamite and Collision from Portland, Maine, on TBS was great!"]])[1] == "Portland, Maine"
     assert location_of([["p", "Nothing about places here."]]) == (None, None)
+
+
+def test_moderation_sets_winner_and_promotes_card():
+    from scraper import moderation as mod
+    card = {"id": "2026-12-19-x", "name": "X", "cat": "PPV", "date": "2026-12-19", "matches": [
+        {"type": "Singles", "res": "U", "sides": ["{a}", "{b} (c)"], "ids": [["a"], ["b"]], "mgr": [None, "{m}"], "mgr_ids": [[], ["m"]]},
+        {"type": "Tag", "res": "U", "sides": ["{c} & {d}", "{e} & {f}"], "ids": [["d", "c"], ["e", "f"]]}]}
+    events, upcoming = [], [card]
+    ov = {"events": {"2026-12-19-x": {"m": {"a|b": {"w": "b", "res": "W", "method": "Pinfall"}},
+                                      "add": [{"type": "Singles", "sides": ["{g}", "{h}"], "ids": [["g"], ["h"]]}]}}}
+    assert mod.apply(ov, events, upcoming) == ["2026-12-19-x"]
+    assert upcoming == [] and len(events) == 1
+    m = events[0]["matches"][0]
+    assert m["res"] == "W" and m["ids"] == [["b"], ["a"]] and m["mgr"] == ["{m}", None] and m["mod"]
+    assert events[0]["matches"][1]["res"] == "U" and events[0]["matches"][2]["added"]
+
+
+def test_moderation_matches_renamed_show_and_draw():
+    from scraper import moderation as mod
+    ev = {"id": "2026-12-23-aew-dynamite-holiday-bash", "name": "AEW Dynamite: Holiday Bash", "cat": "Dynamite", "date": "2026-12-23",
+          "matches": [{"type": "S", "res": "W", "inferred": True, "sides": ["{a}", "{b}"], "ids": [["a"], ["b"]]}]}
+    ov = {"events": {"2026-12-23-aew-dynamite": {"show": {"name": "AEW Dynamite", "date": "2026-12-23", "cat": "Dynamite"},
+                                                 "m": {"a|b": {"res": "NC"}}}}}
+    events = [ev]
+    mod.apply(ov, events, [])
+    assert len(events) == 1 and ev["matches"][0]["res"] == "D" and ev["matches"][0]["method"] == "No contest"
+    assert "inferred" not in ev["matches"][0]

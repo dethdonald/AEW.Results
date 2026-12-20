@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import aew_parse, aewresults, wiki
+from . import moderation, aew_parse, aewresults, wiki
 from .common import norm_name, slugify
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -286,6 +286,7 @@ def build_all():
     now = datetime.now(timezone.utc).isoformat(timespec="minutes")
     today = datetime.now(ET).date().isoformat()
     events, upcoming_cards, names, titles = collect_events(today)
+    moderation.apply(_load(ROOT / "docs" / "data" / "overrides.json", {}), events, upcoming_cards)
     events.sort(key=lambda e: (e["date"], e["id"]))
     attach_posters(events)
     attach_posters(upcoming_cards)

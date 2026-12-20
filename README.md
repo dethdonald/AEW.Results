@@ -45,3 +45,11 @@ cd docs && python -m http.server
 
 Data: [aewresults.com](https://aewresults.com), [Wikipedia](https://en.wikipedia.org), [AEW](https://www.allelitewrestling.com). Personal fan project,
 not affiliated with AEW.
+
+## Moderator mode
+
+Tap **Moderator** at the bottom of any page and paste a fine-grained GitHub token that has only
+**Contents: Read and write** on this repo. After that, every show page has **✎ Edit results** (and
+tonight's show gets a button on Home): tap who won, how, add surprise matches. Each tap commits
+`docs/data/overrides.json`; the site shows it within about a minute, and `rebuild.yml` folds it into
+records, feuds and title histories. Moderator calls win over every scraped source.
