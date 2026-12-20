@@ -282,3 +282,15 @@ def test_show_names_from_recap_titles():
     from scraper.aew_parse import show_of
     assert show_of("A Tribute to PAC: Show Recap, Match Results") == ("AEW A Tribute to PAC", "Special")
     assert show_of("AEW Redemption Results: July 26, 2026 – Kenny Omega Retains")[1] == "PPV"
+
+
+def test_fandom_aew_themes():
+    from scraper.themes import parse_themes
+    t = ("*'''Entrance music'''\n"
+         ':*"[[Retaliation (Theme Song)|Retaliation]]" by CFO$ (June 16, 2014 – 2019)\n'
+         ':*"Unscripted Violence" by Violent Idols (AEW)\n'
+         ':*"Death Rider" by Yonosuke Kitamura (NJPW)\n'
+         ':*"Wild Things" by The Troggs (AEW; 2020 – present)\n\n==Championships==')
+    th = parse_themes(t)
+    assert [x["song"] for x in th] == ["Unscripted Violence", "Wild Things"]
+    assert th[1]["artist"] == "The Troggs" and th[1]["from"] == "2020"

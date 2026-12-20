@@ -436,7 +436,7 @@ def build_all():
     # ---- wrestler records
     rec = defaultdict(lambda: {"all": [0, 0, 0], "ppv": [0, 0, 0], "year": defaultdict(lambda: [0, 0, 0]),
                                "m": [], "opp": defaultdict(lambda: [0, 0, 0]), "tm": Counter(),
-                               "first": None, "last": None, "teams": {}, "mgr_by": Counter()})
+                               "first": None, "last": None, "teams": {}, "mgr_by": Counter(), "tl": []})
     meet = defaultdict(list)       # (a, b) wrestler pair -> [(date, code for a, singles, event id, idx)]
     together = defaultdict(list)   # (a, b) with a < b, same side -> [(date, code, event id, idx)]
     managed = defaultdict(list)    # (manager, wrestler) -> [date]
@@ -444,11 +444,20 @@ def build_all():
     tms = defaultdict(lambda: {"names": Counter(), "members": Counter(), "sizes": Counter(), "rec": [0, 0, 0],
                                "m": [], "first": None, "last": None})
     mgr = defaultdict(lambda: {"n": 0, "rec": [0, 0, 0], "clients": Counter(), "m": [], "first": None, "last": None})
+    tl_extra = defaultdict(list)  # timeline-only matches (auto-read or no result), kept out of records
     for e in events:
         ppv = e["cat"] == "PPV"
         y = e["date"][:4]
         for i, m in enumerate(e["matches"]):
             if m["res"] not in ("W", "D") or m.get("inferred"):
+                # not counted in records, but still on each wrestler's timeline: auto-read results as w/l, no result as ?
+                mg = (m.get("mgr_ids") or [])
+                for si, side in enumerate(m.get("ids") or []):
+                    code = ("w" if si == 0 else "l") if m["res"] == "W" else "?"
+                    for wid in side:
+                        tl_extra[wid].append([e["date"], e["id"], i, code, 1 if ppv else 0, title_of_match(m),
+                                               [o for oi, other in enumerate(m["ids"]) if oi != si for o in other][:6],
+                                               [x for x in side if x != wid][:5], (mg[si] if si < len(mg) else []) or []])
                 continue  # results read from AEW's older play-by-play aren't counted until verified
             for tname, members in m.get("teams", []):
                 si = next((k for k, side in enumerate(m["ids"]) if set(members) & set(side)), None)
@@ -518,6 +527,10 @@ def build_all():
                     if ppv:
                         r["ppv"][slot] += 1
                     r["m"].append([e["id"], i, code])
+                    mg = (m.get("mgr_ids") or [])
+                    r["tl"].append([e["date"], e["id"], i, code, 1 if ppv else 0, title_of_match(m),
+                                    [o for oi, other in enumerate(m["ids"]) if oi != si for o in other][:6],
+                                    [x for x in side if x != wid][:5], (mg[si] if si < len(mg) else []) or []])
                     r["first"] = r["first"] or e["date"]
                     r["last"] = e["date"]
                     for oi, other in enumerate(m["ids"]):
@@ -534,6 +547,7 @@ def build_all():
                 reigns[wid].append({"title": title, "n": r["n"], "date": r["date"], "end": r.get("end"),
                                     "event": r["event"], "with": r["label"] if len(r["ids"]) > 1 else None})
 
+    themes = _load(SRC / "fandom_themes.json", {})
     wdir = DATA / "w"
     if wdir.exists():
         shutil.rmtree(wdir)
@@ -554,7 +568,12 @@ def build_all():
             "teams": sorted(([k, *v, team_key(k)] for k, v in r["teams"].items()), key=lambda t: t[2], reverse=True),
             "managers": [[p, c] for p, c in r["mgr_by"].most_common(8)],
             "reigns": sorted(reigns.get(wid, []), key=lambda x: x["date"], reverse=True),
+            # match-by-match for the timeline: [date, event, match #, W/L/D, PPV?, title, opponents, partners, managers]
+            "tl": sorted(r["tl"] + tl_extra.get(wid, []), key=lambda t: (t[0], t[1], t[2])),
         }
+        th = themes.get(wid) or {}
+        if th.get("themes"):
+            detail["themes"] = {"page": th["page"], "list": th["themes"]}
         if g:
             detail["managed"] = {"n": g["n"], "rec": g["rec"], "clients": [[c, k] for c, k in g["clients"].most_common(15)],
                                  "m": list(reversed(g["m"]))}

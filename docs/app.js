@@ -659,7 +659,10 @@ function recBlock(r) {
   return `<div class="bar"><i class="w" style="width:${100 * r[0] / t}%"></i><i class="l" style="width:${100 * r[1] / t}%"></i><i class="d" style="width:${100 * r[2] / t}%"></i></div>`;
 }
 
-async function wrestler([id]) {
+const profTabs = (id, on) => `<div class="chips subtabs"><a href="#/w/${esc(id)}" class="${on === 'profile' ? 'on' : ''}">Profile</a><a href="#/w/${esc(id)}/timeline" class="${on === 'timeline' ? 'on' : ''}">Timeline</a></div>`;
+
+async function wrestler([id, sub]) {
+  if (sub === 'timeline') return wrestlerTimeline(id);
   const w = await wdetail(id);
   const nm = name(id);
   const p = portraitFor(id);
@@ -678,6 +681,7 @@ async function wrestler([id]) {
   const status = legacy + (st.died ? '' : mem ? `<span class="chip on-roster">Active roster${mem.role && !['Men', 'Women', 'Wrestlers'].includes(mem.role) ? ' · ' + esc(mem.role.replace(/s$/, '')) : ''}</span>` : `<span class="chip">Inactive</span>${last ? ` <span class="muted small">last AEW match ${fmtDate(last)}</span>` : ''}`);
   let html = `<div class="profile">${img}<div><h1>${esc(nm)}</h1>${mem?.sub ? `<div class="kicker">${esc(mem.sub)}</div>` : ''}<div style="margin:4px 0">${status}</div>
       <div class="muted small">${a[0] + a[1] ? pct(a) + '% win rate' : (w.managed ? 'Manager' : '')}</div></div></div>
+    ${profTabs(id, 'profile')}
     ${a[0] + a[1] + a[2] ? `<div class="stats"><div class="stat w"><b>${a[0]}</b><span>Wins</span></div><div class="stat l"><b>${a[1]}</b><span>Losses</span></div>
       <div class="stat"><b>${a[2]}</b><span>Draws</span></div><div class="stat"><b>${a[0] + a[1] + a[2]}</b><span>Matches</span></div></div>
     ${recBlock(a)}
@@ -772,6 +776,156 @@ function footer() {
   const u = D.index.updated ? new Date(D.index.updated).toLocaleString() : '';
   return `<div class="foot">Results from <a href="https://www.allelitewrestling.com/news" target="_blank" rel="noopener">AEW.com</a> &amp; <a href="https://en.wikipedia.org/wiki/List_of_All_Elite_Wrestling_pay-per-view_events" target="_blank" rel="noopener">Wikipedia</a> · schedule &amp; photos from <a href="https://www.allelitewrestling.com" target="_blank" rel="noopener">AEW</a><br>Updated ${esc(u)} · <a href="#/mod">${modToken() ? 'Moderator ✓' : 'Moderator'}</a></div>`;
 }
+
+// ------------------------------------------------------------------ wrestler timeline
+
+const TITLE_HUES = { 'AEW World Title': '#e8b931', "AEW Women's World Title": '#f472b6', 'AEW World Tag Team Title': '#4fa3ff', "AEW Women's World Tag Team Title": '#c084fc',
+  'AEW World Trios Title': '#2dd4bf', 'AEW TNT Title': '#ff6b6b', 'AEW TBS Title': '#a78bfa', 'AEW International Title': '#3ecf8e', 'AEW Continental Title': '#ff9f43',
+  'AEW National Title': '#60a5fa', 'AEW Unified Title': '#facc15' };
+const dayN = d => Math.round(new Date(d + 'T12:00:00Z') / 864e5);
+const dayIso = n => new Date(n * 864e5).toISOString().slice(0, 10);
+function packRows(items, gap = 6) {  // items need .x0 .x1; sets .row, returns row count
+  const ends = [];
+  for (const it of items.sort((a, b) => a.x0 - b.x0)) {
+    let r = ends.findIndex(e => e + gap <= it.x0);
+    if (r < 0) { r = ends.length; ends.push(0); }
+    ends[r] = it.x1; it.row = r;
+  }
+  return ends.length;
+}
+const evName = id => (D.byId.get(id)?.n || id.slice(11).replace(/-/g, ' ')).replace(/^AEW /, '');
+const shortTitle = t => t.replace(/^AEW /, '').replace(/ Title$/, '');
+
+async function wrestlerTimeline(id) {
+  const [w, cc] = await Promise.all([wdetail(id), D.cc ||= tryJ('data/cc.json')]);
+  D.cc = await cc;
+  const nm = name(id);
+  const head = `<div class="profile mini-profile">${avatar(id, 'face', false)}<div><h1>${esc(nm)}</h1><div class="muted small">Everything in AEW, left to right · scroll sideways</div></div></div>${profTabs(id, 'timeline')}`;
+  if (!w?.tl?.length) { $app.innerHTML = head + '<div class="empty">No AEW matches on record yet.</div>'; return; }
+  const tl = w.tl, today = todayIso();
+  const active = !!D.member[id];
+  const firstD = [tl[0][0], ...(w.reigns || []).map(r => r.date), ...(w.teams || []).map(t => t[2])].sort()[0];
+  const lastD = active ? today : [tl[tl.length - 1][0], ...(w.reigns || []).map(r => r.end || today)].sort().pop();
+  const d0 = dayN(firstD) - 25, d1 = dayN(lastD) + 8;
+  const PX = Math.max(1.2, Math.min(7, 2600 / (d1 - d0))), LEFT = 96;
+  const X = d => LEFT + (dayN(d) - d0) * PX;
+  const W = LEFT + (d1 - d0) * PX + 12;
+  let y = 0;
+  const lanes = [];
+  const lane = (label, h, inner, cls = '') => { lanes.push(`<div class="tlane ${cls}" style="height:${h}px;width:${W}px"><div class="tlabel">${label}</div>${inner}</div>`); y += h; };
+
+  // axis
+  let axis = '';
+  for (let yy = +firstD.slice(0, 4); yy <= +lastD.slice(0, 4) + 1; yy++) {
+    for (let mo = 1; mo <= 12; mo++) {
+      const d = `${yy}-${String(mo).padStart(2, '0')}-01`;
+      if (dayN(d) < d0 || dayN(d) > d1) continue;
+      axis += mo === 1 ? `<div class="tyear" style="left:${X(d)}px" id="tly-${yy}">${yy}</div>` : PX * 30 > 26 ? `<div class="tmonth" style="left:${X(d)}px">${MONTHS[mo - 1][0]}</div>` : `<div class="ttick" style="left:${X(d)}px"></div>`;
+    }
+  }
+  lane('', 26, axis, 'axis');
+
+  // milestones
+  const ms = [];
+  const decided = tl.filter(t => 'WwLlD'.includes(t[3]));
+  ms.push({ d: tl[0][0], icon: '🎬', t: `AEW debut · ${evName(tl[0][1])}`, href: `#/e/${tl[0][1]}` });
+  const fw = tl.find(t => t[3] === 'W' || t[3] === 'w'); if (fw) ms.push({ d: fw[0], icon: '✅', t: 'First win', href: `#/e/${fw[1]}` });
+  const fp = tl.find(t => t[4]); if (fp) ms.push({ d: fp[0], icon: '🎟️', t: `First PPV · ${evName(fp[1])}`, href: `#/e/${fp[1]}` });
+  const fpw = tl.find(t => t[4] && (t[3] === 'W' || t[3] === 'w')); if (fpw && fpw !== fp) ms.push({ d: fpw[0], icon: '🎟️', t: 'First PPV win', href: `#/e/${fpw[1]}` });
+  let wins = 0;
+  for (const t of tl) if (t[3] === 'W' && [25, 50, 100, 150, 200, 300].includes(++wins)) ms.push({ d: t[0], icon: '💯', t: `${wins}th win`, href: `#/e/${t[1]}` });
+  for (const r of w.reigns || []) ms.push({ d: r.date, icon: '★', t: `Won ${shortTitle(r.title)}${r.with ? ' (tag)' : ''}`, href: `#/title/${tkey(r.title)}`, gold: true });
+  for (const yv of D.cc?.years || []) {
+    const fin = yv.matches?.find(m => m.st === 'F');
+    if (yv.winner === id) ms.push({ d: fin?.d || `${yv.year}-12-31`, icon: '🏆', t: `Won Continental Classic ${yv.year}`, href: `#/cc?y=${yv.year}`, gold: true });
+    else if (yv.leagues?.some(l => l.rows.some(r => r.id === id))) ms.push({ d: (yv.matches?.find(m => m.ids.includes(id)) || {}).d || `${yv.year}-11-20`, icon: 'C²', t: `Continental Classic ${yv.year}`, href: `#/cc?y=${yv.year}` });
+  }
+  for (const th of w.themes?.list || []) if (th.from) ms.push({ d: `${th.from}-01-01`, icon: '🎵', t: `Theme: ${th.song}`, approx: true });
+  for (const m of ms) { m.x0 = X(m.d); m.x1 = m.x0 + 26 + m.t.length * 6.2; }
+  const mRows = packRows(ms, 8);
+  lane('Milestones', 12 + mRows * 26, ms.map(m => `<a class="tflag${m.gold ? ' gold' : ''}" ${m.href ? `href="${m.href}"` : ''} style="left:${m.x0}px;top:${6 + m.row * 26}px" title="${esc(fmtDate(m.d) + (m.approx ? ' (approx.)' : '') + ' · ' + m.t)}"><i>${m.icon}</i>${esc(m.t)}</a>`).join(''));
+
+  // titles
+  const rs = (w.reigns || []).map(r => ({ ...r, x0: X(r.date), x1: Math.max(X(r.end || today), X(r.date) + 8) }));
+  if (rs.length) {
+    const rows = packRows(rs, 2);
+    lane('Titles', 8 + rows * 30, rs.map(r => `<a class="tbar title" href="#/title/${tkey(r.title)}" style="left:${r.x0}px;width:${r.x1 - r.x0}px;top:${4 + r.row * 30}px;--c:${TITLE_HUES[r.title] || '#e8b931'}" title="${esc(`${r.title} · ${fmtDate(r.date)} – ${r.end ? fmtDate(r.end) : 'now'}${r.with ? ' · ' + plain(r.with) : ''}`)}"><span>★ ${esc(shortTitle(r.title))}${r.n ? ` <small>#${esc(r.n)}</small>` : ''}</span></a>`).join(''));
+  }
+
+  // matches
+  const RES_TXT = { W: 'Won', w: 'Won (auto-read)', L: 'Lost', l: 'Lost (auto-read)', D: 'Draw', '?': 'Result not recorded' };
+  const dots = tl.map(t => { const sz = t[4] ? 14 : 10; const x0 = X(t[0]) - sz / 2; return { t, sz, x0, x1: x0 + sz }; });
+  const drows = Math.min(packRows(dots, 1), 14);
+  lane('Matches', 10 + drows * 15, dots.map(o => {
+    const t = o.t, opp = t[6].map(name).join(', '), part = t[7].length ? ` with ${t[7].map(name).join(', ')}` : '';
+    const tip = `${fmtDate(t[0])} · ${evName(t[1])}\n${RES_TXT[t[3]]}${opp ? ' vs. ' + opp : ''}${part}${t[5] ? '\n' + t[5] + ' match' : ''}`;
+    return `<a class="tdot r${t[3] === '?' ? 'u' : t[3]}${t[5] ? ' tt' : ''}" href="#/e/${t[1]}" style="left:${o.x0}px;top:${5 + Math.min(o.row, 13) * 15 + (14 - o.sz) / 2}px;width:${o.sz}px;height:${o.sz}px" title="${esc(tip)}"></a>`;
+  }).join(''));
+
+  // form: rolling win % over the last 10 decided matches
+  const pts = [];
+  decided.forEach((t, i) => {
+    const win = decided.slice(Math.max(0, i - 9), i + 1);
+    const pctv = win.filter(z => z[3] === 'W' || z[3] === 'w').length / win.length;
+    pts.push(`${X(t[0]).toFixed(1)},${(6 + (1 - pctv) * 44).toFixed(1)}`);
+  });
+  lane('Form<small>win % · last 10</small>', 56, `<svg class="tform" width="${W}" height="56"><line x1="${LEFT}" x2="${W}" y1="28" y2="28" class="mid"/><polyline points="${pts.join(' ')}"/></svg>`);
+
+  // spans built from the match list: managers, partners, rivals
+  const span = (key, get) => {
+    const m = new Map();
+    for (const t of tl) for (const k of get(t)) {
+      const o = m.get(k) || { id: k, n: 0, w: 0, l: 0, first: t[0], last: t[0] };
+      o.n++; o.last = t[0]; if (t[3] === 'W' || t[3] === 'w') o.w++; if (t[3] === 'L' || t[3] === 'l') o.l++;
+      m.set(k, o);
+    }
+    return [...m.values()];
+  };
+  const bars = (label, list, cls, text, href, rowH = 26) => {
+    if (!list.length) return;
+    const items = list.map(o => ({ ...o, x0: X(o.first), x1: Math.max(X(o.last), X(o.first) + 6) }));
+    for (const it of items) it.x1 = Math.max(it.x1, it.x0 + 18 + text(it).replace(/<[^>]+>/g, '').length * 6.4);
+    const rows = packRows(items, 4);
+    lane(label, 6 + rows * rowH, items.map(o => `<a class="tbar ${cls}" href="${href(o)}" style="left:${o.x0}px;width:${Math.max(X(o.last), o.x0 + 6) - o.x0}px;top:${4 + o.row * rowH}px" title="${esc(`${fmtDate(o.first)} – ${fmtDate(o.last)}`)}"><span>${text(o)}</span></a>`).join(''));
+  };
+  bars('Teams &amp; factions', (w.teams || []).map(t => ({ name: t[0], n: t[1], first: t[2], last: t[3], key: t[5] })), 'team',
+    o => `${esc(o.name)} <small>${o.n}</small>`, o => `#/t/${esc(o.key)}`);
+  bars('Tag partners', span('p', t => t[7]).filter(o => o.n >= 3).sort((a, b) => b.n - a.n).slice(0, 10), 'partner',
+    o => `${esc(name(o.id))} <small>${o.w}-${o.l}</small>`, o => `#/w/${esc(o.id)}`);
+  bars('Managers', span('m', t => t[8]).filter(o => o.id !== id), 'manager',
+    o => `${esc(name(o.id))} <small>${o.n}</small>`, o => `#/w/${esc(o.id)}`);
+  bars('Rivalries', span('o', t => t[6]).filter(o => o.n >= 3).sort((a, b) => b.n - a.n).slice(0, 10), 'rival',
+    o => `vs ${esc(name(o.id))} <small>${o.w}-${o.l}</small>`, o => `#/h2h/${esc(id)}/${esc(o.id)}`);
+  const themed = (w.themes?.list || []).filter(t => t.from);
+  if (themed.length) bars('Themes', themed.map(t => ({ ...t, first: `${t.from}-01-01`, last: t.to ? `${t.to}-12-31` : today })), 'theme',
+    o => `🎵 ${esc(o.song)}`, () => '#themes');
+
+  const years = [];
+  for (let yy = +firstD.slice(0, 4); yy <= +lastD.slice(0, 4); yy++) years.push(yy);
+  const totals = tl.reduce((a, t) => (a[t[3]] = (a[t[3]] || 0) + 1, a), {});
+  const themes = w.themes?.list || [];
+  const yt = t => t.yt ? `https://www.youtube.com/watch?v=${encodeURIComponent(t.yt)}` : `https://www.youtube.com/results?search_query=${encodeURIComponent(`AEW ${nm} theme ${t.song} ${t.artist || ''}`.trim())}`;
+  $app.innerHTML = `${head}
+    <div class="chips tlyears">${years.map(yy => `<a href="javascript:void 0" onclick="D.tlJump(${yy})">${yy}</a>`).join('')}<a href="javascript:void 0" onclick="D.tlJump('end')">Now</a></div>
+    <div class="tlwrap" id="tlwrap"><div class="tlcanvas" style="width:${W}px">${lanes.join('')}</div></div>
+    <div class="legend small tllegend"><span class="tdot rW"></span>win <span class="tdot rL"></span>loss <span class="tdot rD"></span>draw <span class="tdot rw"></span><span class="tdot rl"></span>auto-read <span class="tdot ru"></span>no result · big dot = PPV · gold ring = title match</div>
+    <div class="stats"><div class="stat w"><b>${(totals.W || 0) + (totals.w || 0)}</b><span>Wins</span></div><div class="stat l"><b>${(totals.L || 0) + (totals.l || 0)}</b><span>Losses</span></div>
+      <div class="stat"><b>${totals.D || 0}</b><span>Draws</span></div><div class="stat"><b>${(w.reigns || []).length}</b><span>Title reigns</span></div></div>
+    <h2 id="themes">Theme songs in AEW</h2>
+    ${themes.length ? `<div class="card">${themes.map(t => `<div class="row theme"><div class="tnote">🎵</div><div class="grow"><b>${esc(t.song)}</b>${t.artist ? ` <span class="muted">by ${esc(t.artist)}</span>` : ''}
+        ${t.note ? `<div class="muted small">${esc(t.note)}</div>` : ''}</div>
+        ${t.yt ? `<button class="btn gold" onclick="D.playTheme(this,'${esc(t.yt)}')">▶ Play</button>` : `<a class="btn" href="${esc(yt(t))}" target="_blank" rel="noopener">▶ YouTube</a>`}</div>`).join('')}</div>
+      <div class="foot">Theme history from the <a href="https://prowrestling.fandom.com/wiki/${encodeURIComponent((w.themes.page || '').replace(/ /g, '_'))}" target="_blank" rel="noopener">Pro Wrestling Wiki</a> (CC BY-SA). ${themes.some(t => !t.yt) ? '“YouTube” opens a search for the song.' : ''}</div>`
+      : '<div class="muted small">No AEW theme songs on record for this wrestler yet.</div>'}`;
+  const wrap = document.getElementById('tlwrap');
+  D.tlJump = yy => { const el = yy === 'end' ? null : document.getElementById('tly-' + yy); wrap.scrollTo({ left: el ? el.offsetLeft - LEFT - 10 : wrap.scrollWidth, behavior: 'smooth' }); };
+  wrap.scrollLeft = wrap.scrollWidth;  // start at the most recent
+}
+D.playTheme = (btn, vid) => {
+  const row = btn.closest('.theme');
+  row.insertAdjacentHTML('afterend', `<div class="ytwrap"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen title="Theme song"></iframe></div>`);
+  btn.remove();
+};
 
 // ------------------------------------------------------------------ Continental Classic
 

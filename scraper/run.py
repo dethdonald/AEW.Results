@@ -169,6 +169,20 @@ def update_aew_archive(s, listed: list[dict]):
     log(f"aew archive: {sum(1 for v in arch.values() if v)} event pages")
 
 
+def update_themes(s):
+    """AEW entrance themes for everyone on the roster or with a few AEW matches (weekly refresh)."""
+    from . import themes as th
+    wrestlers = load(ROOT / "docs" / "data" / "wrestlers.json", {})
+    roster = load(ROOT / "docs" / "data" / "roster.json", {})
+    people = {wid: w[0] for wid, w in wrestlers.items() if sum(w[1:4]) >= 3}
+    for r in (roster.get("active", []) if isinstance(roster, dict) else []):
+        if r.get("wid"):
+            people.setdefault(r["wid"], r.get("name") or r["wid"])
+    cache = th.fetch(s, people, load(SRC / "fandom_themes.json", {}))
+    save(SRC / "fandom_themes.json", cache)
+    log(f"themes: {sum(1 for v in cache.values() if v.get('themes'))} wrestlers with AEW themes ({len(cache)} checked)")
+
+
 def update_logo_files(s, series: dict):
     """Clean copies of every show logo (see scraper/logos.py), reusing earlier ones."""
     from . import logos as lg
@@ -272,7 +286,8 @@ def main():
         s = session()
         update_aew(s)
         failures = []
-        jobs = [("wikipedia", lambda: update_wikipedia(s)), ("aew articles", lambda: update_aew_articles(s))]
+        jobs = [("wikipedia", lambda: update_wikipedia(s)), ("aew articles", lambda: update_aew_articles(s)),
+                ("themes", lambda: update_themes(s))]
         if AEWRESULTS:
             jobs.insert(0, ("aewresults", lambda: update_aewresults(s, state)))
         else:
