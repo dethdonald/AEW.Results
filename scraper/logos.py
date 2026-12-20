@@ -13,7 +13,7 @@ from PIL import Image, ImageOps
 from .common import slugify
 
 OUT = Path(__file__).resolve().parent.parent / "docs" / "img" / "logos"
-VERSION = 2
+VERSION = 3
 HEIGHT = 120          # stored height; the site shows them in a fixed box
 MAX_W = 360
 
@@ -65,6 +65,23 @@ def _photographic(im: Image.Image) -> bool:
     return len(set(small.getdata())) > 1800
 
 
+def _dark_key(rgba: Image.Image) -> Image.Image | None:
+    """A wide logo printed on a near-black background (e.g. a JPEG): turn darkness into transparency.
+    Posters are portrait or mostly bright, so they don't pass."""
+    w, h = rgba.size
+    if w < 1.3 * h:
+        return None
+    lum = rgba.convert("L")
+    if max(lum.getpixel(p) for p in [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)]) > 70:
+        return None
+    alpha = lum.point(lambda v: 0 if v < 55 else min(255, (v - 55) * 4))
+    if sum(1 for a in alpha.getdata() if a == 0) < 0.45 * w * h:
+        return None
+    out = rgba.copy()
+    out.putalpha(alpha)
+    return out
+
+
 def clean_logo(data: bytes) -> Image.Image | None:
     im = Image.open(io.BytesIO(data))
     im.load()
@@ -72,7 +89,10 @@ def clean_logo(data: bytes) -> Image.Image | None:
     alpha0 = list(rgba0.getchannel("A").getdata())
     see_through = sum(1 for a in alpha0 if a < 25) / max(1, len(alpha0))
     if see_through < 0.05 and _photographic(im):
-        return None  # an opaque picture: a poster or photo
+        keyed = _dark_key(rgba0)
+        if keyed is None:
+            return None  # an opaque picture: a poster or photo
+        rgba0, see_through = keyed, 0.5
     rgba = rgba0 if see_through >= 0.05 else _clear_background(im)
     if rgba is None:
         return None
