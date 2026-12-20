@@ -499,3 +499,6 @@ details.card summary { cursor: pointer; color: var(--muted); font-size: 14px; pa
 .newstitle { font-size: 13px; line-height: 1.25; padding: 3px 8px 0; margin-bottom: 9px; max-height: 5em; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .newscard.more { justify-content: center; align-items: center; text-align: center; }
 .newscard.more .newstitle { color: var(--gold, #d4af37); font-weight: 600; }
+
+/* upcoming: each show's banner from AEW.com/events */
+.upbanner { display: block; width: 100%; height: auto; border-radius: 10px; margin: 0 0 10px; background: #111; }

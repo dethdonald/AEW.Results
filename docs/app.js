@@ -690,7 +690,9 @@ function upcoming() {
       : `<div style="margin-top:10px">${logoImg(c.logo, 'cardlogo')}<div class="kicker">${esc(c.name)} ${chip(c.cat)}</div>${(c.matches || []).length ? c.matches.map(matchHtml).join('') : '<div class="muted small">No matches announced yet.</div>'}${c.wiki ? `<div class="meta">${sourceLink(c)}</div>` : ''}${live ? `<a class="btn gold" href="#/e/${esc(c.id)}?edit=1">✎ Enter results</a>` : ''}</div>`).join('')
       + (!s.cards.length ? (s.aew || []).filter(a => a.card?.length).map(a => `<div style="margin-top:10px"><div class="kicker">Announced card · <a href="#/e/${esc(schedId(a))}">${a.card.length} match${a.card.length === 1 ? '' : 'es'}</a></div>${a.card.map(matchHtml).join('')}</div>`).join('') : '')
       + (live && !s.cards.length ? (s.aew || []).map(a => `<a class="btn gold" href="#/e/${esc(schedId(a))}?edit=1">✎ Enter results: ${esc(a.name)}</a>`).join('') : '');
+    const banners = (s.aew || []).filter(x => x.poster).map(x => `<a href="#/e/${esc(schedId(x))}"><img class="upbanner" src="${esc(x.poster)}" alt="${esc(x.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></a>`).join('');
     return `<div class="card">
+      ${banners}
       <div class="kicker">${fmtDate(s.date, { weekday: 1 })}${a?.time ? ' · ' + esc(a.time) : ''}</div>
       <h3 style="margin:4px 0 2px">${esc(showTitle(s))}</h3>
       <div class="muted small">${esc([a?.venue, a?.city].filter(Boolean).join(' · ') || s.cards[0]?.loc || '')}</div>
