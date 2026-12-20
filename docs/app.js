@@ -223,31 +223,34 @@ function loadD3() {
   });
 }
 
-function graphData(mode) {
+function graphData(mode, layers) {
   const links = [], seen = new Set();
-  if (mode === 'rivalries') {
-    for (const r of D.feuds.rivalries || []) links.push({ source: r.a, target: r.b, w: r.n, hot: false, label: `${r.n} matches` });
-  } else {
-    for (const f of D.feuds.wrestlers) for (const a of f.A) for (const b of f.B) {
-      const k = [a, b].sort().join('|');
-      if (seen.has(k)) continue;
-      seen.add(k);
-      links.push({ source: a, target: b, w: f.recent + 1, hot: !!f.next, label: f.next ? `next: ${f.next.event}` : `${f.recent} recent` });
-    }
+  const add = (a, b, w, kind, hot) => {
+    const k = [a, b].sort().join('|') + kind;
+    if (seen.has(k)) return;
+    seen.add(k);
+    links.push({ source: a, target: b, w, kind, hot });
+  };
+  if (layers.feuds) {
+    if (mode === 'all') for (const r of D.feuds.rivalries || []) add(r.a, r.b, r.n, 'feud', false);
+    else for (const f of D.feuds.wrestlers) for (const a of f.A) for (const b of f.B) add(a, b, f.recent + 1, 'feud', !!f.next);
+  }
+  if (layers.allies) {
+    for (const r of (mode === 'all' ? D.feuds.allies_all : D.feuds.allies) || [])
+      add(r.a, r.b, mode === 'all' ? Math.max(1, r.n / 4) : r.recent, r.kind === 'manager' ? 'manager' : 'ally', false);
   }
   const deg = {};
   for (const l of links) { deg[l.source] = (deg[l.source] || 0) + l.w; deg[l.target] = (deg[l.target] || 0) + l.w; }
-  const nodes = Object.keys(deg).map(id => ({ id, deg: deg[id] }));
-  return { nodes, links };
+  return { nodes: Object.keys(deg).map(id => ({ id, deg: deg[id] })), links };
 }
 
-async function drawGraph(mode) {
+async function drawGraph(mode, layers) {
   const box = document.getElementById('graph');
   if (!box) return;
   let d3;
   try { d3 = await loadD3(); } catch { box.innerHTML = '<div class="empty">Couldn\'t load the graph.</div>'; return; }
-  const { nodes, links } = graphData(mode);
-  if (!nodes.length) { box.innerHTML = '<div class="empty">No feuds right now.</div>'; return; }
+  const { nodes, links } = graphData(mode, layers);
+  if (!nodes.length) { box.innerHTML = '<div class="empty">Nothing to show. Turn on Feuds or Allies.</div>'; return; }
   box.innerHTML = '';
   const W = box.clientWidth || 360, H = box.clientHeight || 480;
   const rOf = n => 12 + Math.min(14, Math.sqrt(n.deg) * 3.2);
@@ -266,7 +269,7 @@ async function drawGraph(mode) {
   };
   D.graphFit = fit;
   const link = g.append('g').selectAll('line').data(links).join('line')
-    .attr('class', d => 'edge' + (d.hot ? ' hot' : '')).attr('stroke-width', d => 1 + Math.min(6, d.w * 0.9));
+    .attr('class', d => `edge ${d.kind}` + (d.hot ? ' hot' : '')).attr('stroke-width', d => 1 + Math.min(6, d.w * 0.9));
   const node = g.append('g').selectAll('g').data(nodes).join('g').attr('class', 'node')
     .on('click', (ev, d) => { location.hash = `#/w/${d.id}`; });
   node.each(function (d) {
@@ -283,7 +286,9 @@ async function drawGraph(mode) {
     .on('drag', (ev, d) => { d.fx = ev.x; d.fy = ev.y; })
     .on('end', (ev, d) => { if (!ev.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }));
   const sim = d3.forceSimulation(nodes)
-    .force('link', d3.forceLink(links).id(d => d.id).distance(d => 70 + 40 / d.w).strength(0.6))
+    .force('link', d3.forceLink(links).id(d => d.id)
+      .distance(d => d.kind === 'feud' ? 80 + 40 / d.w : 45 + 20 / d.w)   // allies sit close, rivals further apart
+      .strength(d => d.kind === 'feud' ? 0.5 : 0.8))
     .force('charge', d3.forceManyBody().strength(-220))
     .force('collide', d3.forceCollide().radius(d => rOf(d) + 14))
     .force('x', d3.forceX(W / 2).strength(0.03)).force('y', d3.forceY(H / 2).strength(0.03))
@@ -295,16 +300,27 @@ async function drawGraph(mode) {
 }
 
 function feudsView(_, q) {
-  const mode = q.g === 'rivalries' ? 'rivalries' : 'feuds';
-  $app.innerHTML = `<h1>Feuds</h1><div class="muted small">Worked out from the results: people who keep facing each other at PPVs, or have a rematch booked.</div>
-    <div class="chips" style="margin-top:10px"><a href="#/feuds" class="${mode === 'feuds' ? 'on' : ''}">Active feuds</a><a href="#/feuds?g=rivalries" class="${mode === 'rivalries' ? 'on' : ''}">All-time rivalries</a></div>
+  const mode = q.g === 'rivalries' || q.g === 'all' ? 'all' : 'now';
+  const layers = { feuds: q.f !== '0', allies: q.a !== '0' };
+  const link = (o) => {
+    const p = { g: mode, f: layers.feuds ? '1' : '0', a: layers.allies ? '1' : '0', ...o };
+    return `#/feuds?g=${p.g}&f=${p.f}&a=${p.a}`;
+  };
+  $app.innerHTML = `<h1>Feuds &amp; allies</h1><div class="muted small">Worked out from the results: who keeps facing each other, and who keeps teaming up.</div>
+    <div class="chips" style="margin-top:10px"><a href="${link({ g: 'now' })}" class="${mode === 'now' ? 'on' : ''}">Right now</a><a href="${link({ g: 'all' })}" class="${mode === 'all' ? 'on' : ''}">All-time</a></div>
+    <div class="chips"><a href="${link({ f: layers.feuds ? '0' : '1' })}" class="toggle feudt ${layers.feuds ? 'on' : ''}">${layers.feuds ? '✓ ' : ''}Feuds</a>
+      <a href="${link({ a: layers.allies ? '0' : '1' })}" class="toggle allyt ${layers.allies ? 'on' : ''}">${layers.allies ? '✓ ' : ''}Allies</a></div>
     <div class="graphwrap" id="gwrap"><div id="graph" class="graph"><div class="loading">Drawing…</div></div>
       <div class="graphbtns"><button class="btn" onclick="D.graphFit && D.graphFit()">Fit</button>
       <button class="btn" onclick="const w=document.getElementById('gwrap');w.classList.toggle('full');document.body.classList.toggle('noscroll');setTimeout(()=>D.graphFit&&D.graphFit(300),50);this.textContent=w.classList.contains('full')?'Close':'Full screen'">Full screen</button></div></div>
-    <div class="muted small">${mode === 'feuds' ? 'Thicker lines = more recent meetings. Gold = rematch already booked.' : 'Pairs with 3+ PPV matches. Thicker lines = more meetings.'} Drag the background to pan, pinch or scroll to zoom, drag people to rearrange, tap someone to open them.</div>
-    <h2>Singles &amp; groups</h2>${D.feuds.wrestlers.slice(0, 25).map(f => feudCard(f, false)).join('') || '<div class="empty">None right now.</div>'}
-    <h2>Tag teams &amp; factions</h2>${D.feuds.teams.slice(0, 12).map(f => feudCard(f, true)).join('') || '<div class="empty">None right now.</div>'}`;
-  drawGraph(mode);
+    <div class="legend small"><span class="ln feud"></span>feud${mode === 'now' ? ' <span class="ln hot"></span>rematch booked' : ''} <span class="ln ally"></span>teammates <span class="ln manager"></span>manager</div>
+    <div class="muted small">${mode === 'now' ? 'Feuds: repeat meetings in the last 5 months. Allies: teamed up repeatedly in the last 5 months.' : 'Feuds: 3+ matches against each other. Allies: 4+ matches as partners.'} Thicker lines = more matches. Drag the background to pan, pinch to zoom, tap someone to open them.</div>
+    ${layers.feuds ? `<h2>Singles &amp; groups</h2>${D.feuds.wrestlers.slice(0, 25).map(f => feudCard(f, false)).join('') || '<div class="empty">None right now.</div>'}
+    <h2>Tag teams &amp; factions</h2>${D.feuds.teams.slice(0, 12).map(f => feudCard(f, true)).join('') || '<div class="empty">None right now.</div>'}` : ''}
+    ${layers.allies ? `<h2>${mode === 'now' ? 'Current alliances' : 'Longest-running partnerships'}</h2><div class="card">${((mode === 'all' ? D.feuds.allies_all : D.feuds.allies) || []).slice(0, 20).map(r => `<div class="row">
+      <div class="faceset">${avatar(r.a, 'mini', false)}${avatar(r.b, 'mini', false)}</div><div class="grow"><div><a href="#/w/${r.a}">${esc(name(r.a))}</a> &amp; <a href="#/w/${r.b}">${esc(name(r.b))}</a>${r.kind === 'manager' ? ' <span class="chip">manager</span>' : ''}</div>
+      <div class="muted small">${r.n} matches together${r.recent ? ` · ${r.recent} recently` : ''}${r.rec ? ` · ${r.rec[0]}-${r.rec[1]}` : ''} · last ${fmtDate(r.last)}</div></div></div>`).join('')}</div>` : ''}`;
+  drawGraph(mode, layers);
 }
 
 function home() {

@@ -314,6 +314,8 @@ def build_all():
                                "m": [], "opp": defaultdict(lambda: [0, 0, 0]), "tm": Counter(),
                                "first": None, "last": None, "teams": {}, "mgr_by": Counter()})
     meet = defaultdict(list)       # (a, b) wrestler pair -> [(date, code for a, singles, event id, idx)]
+    together = defaultdict(list)   # (a, b) with a < b, same side -> [(date, code, event id, idx)]
+    managed = defaultdict(list)    # (manager, wrestler) -> [date]
     tmeet = defaultdict(list)      # (team a, team b) -> same
     tms = defaultdict(lambda: {"names": Counter(), "members": Counter(), "sizes": Counter(), "rec": [0, 0, 0],
                                "m": [], "first": None, "last": None})
@@ -355,6 +357,16 @@ def build_all():
                     for wid in m["ids"][si]:
                         rec[wid]["mgr_by"][mid] += 1
             singles = len(m["ids"]) == 2 and all(len(x) == 1 for x in m["ids"])
+            for si, side in enumerate(m["ids"]):
+                code = "D" if m["res"] == "D" else ("W" if si == 0 else "L")
+                for x_ in side:
+                    for y_ in side:
+                        if x_ < y_:
+                            together[(x_, y_)].append((e["date"], code, e["id"], i))
+                for mid in (m.get("mgr_ids") or [[]] * len(m["ids"]))[si] if si < len(m.get("mgr_ids") or []) else []:
+                    for x_ in side:
+                        if mid != x_:
+                            managed[(mid, x_)].append(e["date"])
             for si, side in enumerate(m["ids"]):
                 for sj, other in enumerate(m["ids"]):
                     if si == sj:
@@ -569,10 +581,37 @@ def build_all():
     w_rivals, w_feuds = rivalry_tables(meet, up_pairs, today)
     t_rivals, t_feuds = rivalry_tables({k: v for k, v in tmeet.items() if k[0] in teams_out and k[1] in teams_out},
                                        up_team_pairs, today)
+    # ---- allies: people who keep teaming up, and managers with their wrestlers
+    from datetime import date as _d, timedelta as _td
+    _t = _d.fromisoformat(today)
+    recent_cut, year_cut = (_t - _td(days=150)).isoformat(), (_t - _td(days=365)).isoformat()
+    allies_now, allies_all = [], []
+    for (a_, b_), ms in together.items():
+        n = len(ms)
+        rec_n = sum(1 for x in ms if x[0] >= recent_cut)
+        yr_n = sum(1 for x in ms if x[0] >= year_cut)
+        last = max(x[0] for x in ms)
+        wl = [sum(1 for x in ms if x[1] == c) for c in "WLD"]
+        item = {"a": a_, "b": b_, "n": n, "recent": rec_n, "rec": wl, "last": last, "kind": "partners"}
+        if rec_n >= 2 or (rec_n >= 1 and yr_n >= 3):
+            allies_now.append(item)
+        if n >= 4:
+            allies_all.append(item)
+    for (mid, wid_), ds in managed.items():
+        n = len(ds)
+        rec_n = sum(1 for d in ds if d >= recent_cut)
+        item = {"a": mid, "b": wid_, "n": n, "recent": rec_n, "rec": None, "last": max(ds), "kind": "manager"}
+        if rec_n >= 2:
+            allies_now.append(item)
+        if n >= 4:
+            allies_all.append(item)
+    allies_now.sort(key=lambda x: (-x["recent"], -x["n"]))
+    allies_all.sort(key=lambda x: -x["n"])
     all_time = sorted(({"a": a_, "b": r["id"], "n": r["n"], "singles": r["singles"], "rec": r["rec"], "last": r["last"]}
                        for a_, rs in w_rivals.items() for r in rs if a_ < r["id"] and r["n"] >= 3),
                       key=lambda x: -(x["n"] + x["singles"]))[:90]
-    _save(DATA / "feuds.json", {"wrestlers": w_feuds[:40], "teams": t_feuds[:20], "rivalries": all_time})
+    _save(DATA / "feuds.json", {"wrestlers": w_feuds[:40], "teams": t_feuds[:20], "rivalries": all_time,
+                                "allies": allies_now[:120], "allies_all": allies_all[:120]})
     for k, t in teams_out.items():
         t["rivals"] = t_rivals.get(k, [])[:6]
     for wid in list(rec):

@@ -195,3 +195,10 @@ body.noscroll { overflow: hidden; }
 .showthumb { background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; }
 .thumblogo { max-height: 60%; max-width: 70%; object-fit: contain; filter: drop-shadow(0 2px 8px rgba(0,0,0,.6)); }
 .winner a, .side a { border-bottom-color: var(--accent, var(--gold-dim)); }
+.graph .edge.ally { stroke: #5aa9ff; stroke-opacity: .7; }
+.graph .edge.manager { stroke: #b48cff; stroke-opacity: .75; stroke-dasharray: 4 3; }
+.ln { display: inline-block; width: 18px; height: 3px; border-radius: 2px; vertical-align: middle; margin-left: 4px; }
+.ln.feud { background: #f0616d; } .ln.hot { background: var(--gold); } .ln.ally { background: #5aa9ff; }
+.ln.manager { background: repeating-linear-gradient(90deg, #b48cff 0 4px, transparent 4px 7px); }
+.chips a.toggle.feudt.on { background: #f0616d; border-color: #f0616d; color: #111; }
+.chips a.toggle.allyt.on { background: #5aa9ff; border-color: #5aa9ff; color: #111; }
