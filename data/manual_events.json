@@ -1,0 +1,26 @@
+[
+ {
+  "_source": "https://en.wikipedia.org/wiki/AEW_Dynamite_debut_episode (AEW never posted a results article for this show)",
+  "id": "2019-10-02-aew-dynamite",
+  "name": "AEW Dynamite",
+  "date": "2019-10-02",
+  "type": "TV-Show",
+  "cat": "Dynamite",
+  "venue": "Capital One Arena",
+  "loc": "Washington, D.C.",
+  "matches": [
+   {"type": "Singles match", "title": null, "res": "W", "method": "Pinfall", "time": "11:53",
+    "sides": ["{cody-rhodes}", "{sammy-guevara}"], "ids": [["cody-rhodes"], ["sammy-guevara"]],
+    "mgr": ["{brandi-rhodes}", null], "mgr_ids": [["brandi-rhodes"], []]},
+   {"type": "Singles match", "title": null, "res": "W", "time": "2:55",
+    "sides": ["{maxwell-jacob-friedman}", "{brandon-cutler}"], "ids": [["maxwell-jacob-friedman"], ["brandon-cutler"]]},
+   {"type": "Singles match", "title": null, "res": "W", "time": "13:02",
+    "sides": ["{pac}", "{adam-page}"], "ids": [["pac"], ["adam-page"]]},
+   {"type": "AEW Women's World Championship match", "title": "AEW Women's World Title", "res": "W", "time": "13:26",
+    "sides": ["{riho}", "{nyla-rose}"], "ids": [["riho"], ["nyla-rose"]]},
+   {"type": "Six-man tag team match", "title": null, "res": "W", "time": "12:29",
+    "sides": ["{chris-jericho}, {mike-santana} & {ortiz}", "The Elite ({kenny-omega}, {matthew-jackson} & {nicholas-jackson})"],
+    "ids": [["chris-jericho", "mike-santana", "ortiz"], ["kenny-omega", "matthew-jackson", "nicholas-jackson"]]}
+  ]
+ }
+]

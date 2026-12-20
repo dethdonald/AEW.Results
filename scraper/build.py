@@ -125,6 +125,11 @@ def collect_events(today: str):
                 ev["name"] = f"AEW {hit[2]}: {ev['name'][4:] if ev['name'].startswith('AEW ') else ev['name']}"
                 ev["id"] = f"{ev['date']}-{slugify(ev['name'])}"
         aew_events.append(ev)
+    # shows no source covers, entered by hand from a cited source (data/manual_events.json)
+    for ev in _load(ROOT / "data" / "manual_events.json", []):
+        ev = {k: v for k, v in ev.items() if not k.startswith("_")}
+        if not any(x["date"] == ev["date"] and x["cat"] == ev["cat"] for x in aew_events):
+            aew_events.append({**ev, "src": "manual"})
     for k, v in aew_people.items():
         names.setdefault(k, v)
     seen_ids = {e["id"] for e in events}
