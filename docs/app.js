@@ -135,6 +135,7 @@ const WRESTLER_STYLE = {
   'kyle-fletcher': { c: '#ff4fa3' },
   'will-ospreay': { c: '#2ecc71' },
   'maxwell-jacob-friedman': { c: '#c8a16e', pat: 'tanplaid' },
+  'jon-moxley': { c: '#c0141c', pat: 'bloody' },
 };
 const styleOf = r => r && !r.vacant ? (r.ids || []).map(id => WRESTLER_STYLE[id]).find(Boolean) : null;
 function champColors(reigns) {
@@ -203,6 +204,7 @@ async function titleView([key]) {
     const col = colorOf(r), pat = styleOf(r)?.pat;
  return `<div class="reign ${r.vacant ? 'vacant' : ''} ${pat || ''}" style="left:${l}px;width:${w}px;${r.vacant ? '' : `--c:${col}`}" ${href ? `onclick="location.hash='${href}'"` : ''}
       title="${esc(plain(r.label))}: ${esc(fmtDate(r.date))} – ${r.end ? esc(fmtDate(r.end)) : 'now'}">
+      ${pat === 'bloody' ? '<i class="drip d1"></i><i class="drip d2"></i><i class="drip d3"></i><i class="drip d4"></i>' : ''}
       ${w > 46 ? `<div class="rf">${r.vacant ? vacantFace() : holderFaces(r)}</div>` : ''}${w > 70 ? `<div class="rn">${esc(plain(r.label).replace(/\s*\(.*\)$/, ''))}</div>` : ''}</div>`;
   }).join('');
   const dots = marks.map(m => {
