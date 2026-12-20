@@ -180,7 +180,7 @@ def parse_aew_event_page(html: str, url: str) -> dict | None:
     if not h1 or not t:
         return None
     og = soup.find("meta", property="og:image")
-    img = _small_src(soup.select_one("main img"), 1200) or (og.get("content") if og else None)
+    img = (og.get("content") if og else None) or _small_src(soup.select_one("main img"), 1200)  # og:image is the event's own art
     when = t.get("datetime") or ""
     date_txt = clean(t.get_text())
     m = re.match(r"([A-Za-z]+) (\d{1,2}), (\d{4})", date_txt)

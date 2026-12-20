@@ -240,6 +240,8 @@ def team_key(name: str) -> str:
 def attach_posters(events: list[dict]):
     """Header graphic for each show from AEW's event pages (they only exist for recent/upcoming shows)."""
     arch = [a for a in _load(SRC / "aew_event_archive.json", {}).values() if a and a.get("poster")]
+    shared = {u for u, c in Counter(a["poster"] for a in arch).items() if c >= 3}  # generic AEW graphic, not show art
+    arch = [a for a in arch if a["poster"] not in shared]
     by_date = defaultdict(list)
     for a in arch + _load(SRC / "aew_events.json", []):
         if a.get("poster") and a.get("date"):
@@ -269,8 +271,8 @@ def attach_logos(events: list[dict]):
                 e["banner"] = sh["bg"]
             if sh.get("colors"):
                 e["accent"] = sh["colors"][0]
-        if e.get("poster") and pal.get(e["poster"]):
-            e["accent"] = pal[e["poster"]][0]
+        if e.get("poster") and pal.get(e["poster"]) and not (sh and sh.get("colors")):
+            e["accent"] = pal[e["poster"]][0]  # PPVs and specials take their colours from their poster
         if e.get("logo"):
             continue
         key = e["cat"] if e["cat"] in wiki.SHOW_ARTICLES else re.sub(r"^AEW\s+|\s+\d{4}(:.*)?$", "", e["name"])

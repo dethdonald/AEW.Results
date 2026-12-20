@@ -138,7 +138,10 @@ def update_aew_archive(s, listed: list[dict]):
     arch = load(SRC / "aew_event_archive.json", {})
     ids = [int(re.search(r"/events/(\d+)", e["url"]).group(1)) for e in listed if re.search(r"/events/(\d+)", e["url"])]
     top = max(ids + [int(k) for k in arch] + [0])
-    todo = [i for i in range(1, top + 1) if str(i) not in arch or i in ids]  # new pages once, listed ones refreshed
+    from collections import Counter
+    shared = {u for u, c in Counter(v["poster"] for v in arch.values() if v and v.get("poster")).items() if c >= 3}
+    stale = {int(k) for k, v in arch.items() if v and v.get("poster") in shared}  # generic logo saved by mistake
+    todo = [i for i in range(1, top + 1) if str(i) not in arch or i in ids or i in stale]  # new once, listed/stale refreshed
     for i in todo:
         r = s.get(f"{aew.AEW_BASE}/events/{i}", timeout=60)
         time.sleep(1.5)
