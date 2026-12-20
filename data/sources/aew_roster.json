@@ -1,5 +1,14 @@
 [
  {
+  "name": "MJF",
+  "sub": "AEW WORLD CHAMPION",
+  "url": "https://www.allelitewrestling.com/roster/122",
+  "img": "https://www.allelitewrestling.com/imgproxy/roQsMGCPBzRneXd-WvwrqHZ6MyCu24Gr__1a_3Qa5Ww/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTIvMjAvOTBjOTkyMDMtMjlhOC00MmY4LWE2ZDEtM2IwNGYyNTFjMGVjLmpwZw.jpg",
+  "cats": [
+   "Men"
+  ]
+ },
+ {
   "name": "Mercedes Moné",
   "sub": "AEW WOMEN'S WORLD CHAMPION",
   "url": "https://www.allelitewrestling.com/roster/116",
@@ -1199,15 +1208,6 @@
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/100",
   "img": "https://www.allelitewrestling.com/imgproxy/kmZYbxB0ubl3ADeJoNiMfCjt-LmiRjT6pmYcYqAtwK8/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMDgvMjEvNDIxYTk0OTYtOWUyYS00NzJiLWJmNzQtMzBjOGU0MWEzNzM5LmpwZw.jpg",
-  "cats": [
-   "Men"
-  ]
- },
- {
-  "name": "MJF",
-  "sub": null,
-  "url": "https://www.allelitewrestling.com/roster/122",
-  "img": "https://www.allelitewrestling.com/imgproxy/aJO5F5_I6x4POO1PPr5pOd4ZGoGMRz9esZXgootIdL4/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMDgvMjEvNGY2ODc0NWUtOTVmMi00YTAwLWJiNDAtMTlmZmFhOWE1MDI1LmpwZw.jpg",
   "cats": [
    "Men"
   ]
