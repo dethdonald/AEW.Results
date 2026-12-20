@@ -255,3 +255,15 @@ def test_continental_classic_grid():
     cas = blue["grid"][1]
     assert [c["r"] if c else "-" for c in cas] == ["W", "-", "L", "W", "L", "D"]
     assert cc["winner"] == "kyle-fletcher" and len(cc["semis"]) == 1 and cc["final"]["method"] == "pinfall"
+
+
+def test_live_gate_windows():
+    from datetime import datetime, timezone
+    from scraper.live_gate import live_now
+    dyn = [{"name": "AEW Dynamite", "start": "2026-12-26T01:00+00:00", "hours": 2, "pre": 0}]   # Fri 8pm ET
+    ppv = [{"name": "AEW Worlds End", "start": "2026-12-20T01:00+00:00", "hours": 4, "pre": 1}]
+    at = lambda s: datetime.fromisoformat(s).replace(tzinfo=timezone.utc)
+    assert live_now(dyn, at("2026-12-26T00:50")) and live_now(dyn, at("2026-12-26T03:55"))   # 15 min early; +55 min overrun
+    assert not live_now(dyn, at("2026-12-26T04:10")) and not live_now(dyn, at("2026-12-25T22:00"))
+    assert "catch-up" in live_now(dyn, at("2026-12-26T06:05"))
+    assert live_now(ppv, at("2026-12-19T23:50"))  # Zero Hour

@@ -1,0 +1,61 @@
+name: Live show updates
+
+# Every 15 minutes, a quick check against docs/data/schedule.json (built from AEW's own schedule,
+# so a show moved to another night is followed). Only during a show, the hour after it, and one
+# catch-up three hours later does it run the full update.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Update now even if no show is on"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            docs/data/schedule.json
+            scraper/live_gate.py
+          sparse-checkout-cone-mode: false
+      - id: check
+        env:
+          FORCE: ${{ inputs.force }}
+        run: python3 scraper/live_gate.py
+
+  update:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: update
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Configure git
+        run: |
+          git config user.name "aew-results-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Update
+        env:
+          COMMIT: "1"
+          AEWRESULTS: "0"
+          WIKI_WINDOW_DAYS: "5000"
+        run: python -m scraper.run update

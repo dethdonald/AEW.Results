@@ -5,12 +5,12 @@ import json
 import re
 import shutil
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from . import moderation, aew_parse, aewresults, wiki
-from .common import norm_name, slugify
+from .common import category, norm_name, slugify
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "docs" / "data"
@@ -282,6 +282,43 @@ def attach_logos(events: list[dict]):
             e["logo"] = logo
 
 
+SHOW_HOURS = {"Dynamite": 2, "Collision": 2, "Rampage": 1, "Elevation": 1, "Dark": 1, "Battle of the Belts": 1}
+
+
+def show_schedule(aew_events: list[dict], cards: list[dict], previous: dict) -> dict:
+    """Air times for the live-update workflow: AEW's own schedule (so moved shows are followed),
+    Wikipedia's PPV cards as a fallback, and anything from the last two days kept so the
+    after-show check still happens once a show drops off AEW's listings."""
+    now = datetime.now(timezone.utc)
+    shows = {}
+    for p in previous.get("shows", []):
+        if datetime.fromisoformat(p["start"]) > now - timedelta(days=2):
+            shows[p["key"]] = p
+    for c in cards:  # no air time on Wikipedia: assume 8pm Eastern, AEW's usual
+        if c.get("date") and c["date"] >= (now - timedelta(days=1)).date().isoformat():
+            start = datetime.fromisoformat(c["date"] + "T20:00").replace(tzinfo=ET).astimezone(timezone.utc)
+            shows.setdefault(f"{c['date']}|{c['cat']}", {"key": f"{c['date']}|{c['cat']}", "name": c["name"],
+                                                         "start": start.isoformat(timespec="minutes"), "guessed": True})
+    for a in aew_events:
+        if not a.get("start_utc") or not a.get("date"):
+            continue
+        start = datetime.fromisoformat(a["start_utc"].replace("Z", "+00:00")).astimezone(timezone.utc)
+        cat = category(a["name"])
+        key = f"{a['date']}|{'PPV' if cat in ('Special', 'PPV') else cat}"
+        shows[key] = {"key": key, "name": a["name"], "start": start.isoformat(timespec="minutes")}
+    for sh in shows.values():
+        cat = category(sh["name"])
+        n = sh["name"].lower()
+        if "/" in n and "dynamite" in n and "collision" in n or "3-hour" in n or "three-hour" in n:
+            hours, pre = 3, 0
+        elif cat in SHOW_HOURS:
+            hours, pre = SHOW_HOURS[cat], 0
+        else:  # a PPV: about four hours, with an hour of Zero Hour before it
+            hours, pre = 4, 1
+        sh["hours"], sh["pre"] = hours, pre
+    return {"shows": sorted(shows.values(), key=lambda x: x["start"])}
+
+
 def build_all():
     now = datetime.now(timezone.utc).isoformat(timespec="minutes")
     today = datetime.now(ET).date().isoformat()
@@ -496,6 +533,7 @@ def build_all():
     # ---- upcoming schedule (AEW dates + Wikipedia PPV cards)
     arch_by_url = {a["url"]: a for a in _load(SRC / "aew_event_archive.json", {}).values() if a}
     aew_events = [a for a in _load(SRC / "aew_events.json", []) if a.get("date") and a["date"] >= today]
+    _save(DATA / "schedule.json", show_schedule(_load(SRC / "aew_events.json", []), upcoming_cards, _load(DATA / "schedule.json", {})))
     for a in aew_events:  # list cards lower on AEW's page only have lazy-load placeholders
         if not a.get("poster") or "data:image" in a["poster"]:
             a["poster"] = (arch_by_url.get(a["url"]) or {}).get("poster")
