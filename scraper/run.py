@@ -115,6 +115,7 @@ def update_wikipedia(s):
         logos = wiki.series_logos(s, names)
         save(SRC / "wiki_series_logos.json", logos)
         log(f"wikipedia: logos for {len(logos)} of {len(names)} PPV series")
+        update_logo_files(s, logos)
     except Exception as e:
         log("series logo lookup failed:", e)
     titles = wiki.wikitext(s, wiki.TITLE_PAGES)
@@ -166,6 +167,31 @@ def update_aew_archive(s, listed: list[dict]):
                 arch[str(i)] = ev
     save(SRC / "aew_event_archive.json", dict(sorted(arch.items(), key=lambda kv: int(kv[0]))))
     log(f"aew archive: {sum(1 for v in arch.values() if v)} event pages")
+
+
+def update_logo_files(s, series: dict):
+    """Clean copies of every show logo (see scraper/logos.py), reusing earlier ones."""
+    from . import logos as lg
+    done = load(SRC / "logo_files.json", {})
+    shows = load(SRC / "aew_show_pages.json", {})
+    commons = load(SRC / "logos_commons.json", {})
+    weekly = wiki.series_logos(s, ["Dynamite", "Collision", "Rampage", "Dark", "Dark: Elevation", "Battle of the Belts"])
+    wanted = {}
+    for key in ("Dynamite", "Collision", "Rampage", "Dark", "Elevation", "Battle of the Belts"):
+        urls = [u for u in ((shows.get(key) or {}).get("logo"), commons.get(key), weekly.get("Dark: Elevation" if key == "Elevation" else key)) if u]
+        if urls:
+            wanted[key] = urls
+    for key, url in series.items():
+        if key in wanted:
+            continue
+        prev = done.get(key) or {}
+        if prev.get("file"):
+            wanted[key] = [prev["src"]] + ([url] if url != prev["src"] else [])
+        else:
+            wanted[key] = [url] + lg.wiki_logo_candidates(s, wiki.api, key)
+    files = lg.process(s, wanted, done)
+    save(SRC / "logo_files.json", files)
+    log(f"logos: {sum(1 for v in files.values() if v.get('file'))} clean, rejected {[k for k, v in files.items() if not v.get('file')]}")
 
 
 def update_show_branding(s):

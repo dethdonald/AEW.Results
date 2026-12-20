@@ -263,6 +263,7 @@ def attach_logos(events: list[dict]):
     shows = _load(SRC / "aew_show_pages.json", {})
     pal = _load(SRC / "art_colors.json", {})
     series = _load(SRC / "wiki_series_logos.json", {})
+    cleaned = _load(SRC / "logo_files.json", {})
     for e in events:
         sh = shows.get(e["cat"]) or next((shows[k] for k in shows if k in e.get("name", "")), None)
         if sh:  # weekly show: its own logo, banner and colours
@@ -285,6 +286,20 @@ def attach_logos(events: list[dict]):
             logo = series.get(hit) if hit else None
         if logo:
             e["logo"] = logo
+        if cleaned:  # use the cleaned-up copy (transparent, trimmed, one size); never a poster
+            ckey = e["cat"] if e["cat"] in cleaned and e["cat"] in WEEKLY_LOGO_KEYS else None
+            if not ckey:
+                sname = wiki.series_name(e["name"]).lower()
+                ckey = max((k for k in cleaned if k not in WEEKLY_LOGO_KEYS and (sname == k.lower() or sname.startswith(k.lower() + " "))),
+                           key=len, default=None)
+            f = (cleaned.get(ckey) or {}).get("file") if ckey else None
+            if f:
+                e["logo"] = f
+            else:
+                e.pop("logo", None)
+
+
+WEEKLY_LOGO_KEYS = ("Dynamite", "Collision", "Rampage", "Dark", "Elevation", "Battle of the Belts")
 
 
 SHOW_HOURS = {"Dynamite": 2, "Collision": 2, "Rampage": 1, "Elevation": 1, "Dark": 1, "Battle of the Belts": 1}
