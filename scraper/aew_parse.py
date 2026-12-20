@@ -117,9 +117,15 @@ class Names:
 
     def find(self, text: str) -> tuple[str | None, str]:
         toks = _tokens(text)
+        # a lone first name ("Cody") inside a short full name ("Cody Chhun") is someone else
+        core = re.split(r"\s+[-–—]\s+|\s+with\s+", re.sub(r"\([^()]*\)", " ", text))[0]
+        short_name = len(_tokens(core)) <= 3 and bool(re.fullmatch(r"\s*(?:[A-Z][\w’'.-]*\s*){2,3}", core))
         for n in range(min(self.maxn, len(toks)), 0, -1):
             for i in range(len(toks) - n, -1, -1):  # rightmost first: decorations come before the name
                 sid = self.by_tokens.get(tuple(toks[i:i + n]))
+                if sid and n == 1 and short_name and i + 1 < len(toks) and toks[i + 1] in _tokens(core) \
+                        and toks[i + 1] not in ("c", "jr", "sr", "ii", "iii"):
+                    continue  # 'Cody' inside 'Cody Chhun' is someone else's first name
                 if sid:
                     return sid, self.name_of.get(sid, text)
         return None, text
@@ -130,9 +136,10 @@ def _strip_decor(s: str) -> str:
     s = re.sub(r",?\s*D\.M\.D\.?", "", s)                    # Dr. Britt Baker, D.M.D.
     s = re.sub(r"\((?:c|c\.|\d+|[\d.]+ pts?)\)", " ", s, flags=re.I)  # champion / tournament points
     s = re.sub(r"^.*?[’']s\s+(?=[A-Z])", "", s) if re.match(r"^[^,&]*?[’']s\s+[A-Z]", s) else s  # "Death Riders’ X"
+    s = re.sub(r"^[^,&]*?s[’']\s+(?=[A-Z])", "", s)  # "Triangle of Madness’ Thekla"
     s = re.sub(r"^.*\bChampions?\b\s+(?=[A-Z])", "", s)            # "AEW TNT Champion X"
-    s = re.sub(r"^(\S+\s+\S+.*?)\s+of\s+(?:the\s+)?[A-Z][^,&]*$", r"\1", s)  # "Jake Doyle of the Don Callis Family"
     s = re.sub(r"^(?:Face|Pillar|Heart|Voice|King|Queen) of (?:the )?[A-Z]\w+\s+", "", s)  # "Face of the Revolution Wardlow"
+    s = re.sub(r"^(\S+\s+\S+.*?)\s+of\s+(?:the\s+)?[A-Z][^,&]*$", r"\1", s)  # "Jake Doyle of the Don Callis Family"
     return clean(s.strip(" !.:-–—"))
 
 
@@ -170,7 +177,7 @@ def side(text: str, names: Names, people: dict) -> tuple[str, list[str], list[st
     text = re.sub(r"\s*\(\s*\)", "", text)  # 'Penta El Zero Miedo ()' 
     if len(re.findall(r"\((?!c\.?\))", text)) >= 2:
         # several teams on one side: "The Brawling Birds (Alex Windsor and Jamie Hayter), Wrathlander (...) & ..."
-        text = re.sub(r"(?:[A-Z][\w’'.]*\s+){0,4}?[A-Z][\w’'.]*\s*\(([^()]*(?:\band\b|&|,)[^()]*)\)", r"\1", text)
+        text = re.sub(r"(?:[A-Z][\w’'.]*\s+(?:of\s+|the\s+)?){0,4}?[A-Z][\w’'.]*\s*\(([^()]*(?:\band\b|&|,)[^()]*)\)", r"\1", text)
     labels, ids = [], []
     dash = re.match(r"^([^—–(]{2,60}?)\s*[—–]\s*(.+)$", re.sub(r"\((?:c|c\.|\d+)\)", "", text, flags=re.I).strip())
     if dash:  # "The Acclaimed—Anthony Bowens & Max Caster"
