@@ -234,8 +234,9 @@ const RES = { retained: ['retained', 'Retained'], new: ['new', 'New champion'], 
 
 function defenseLine(m, r) {
   const names = ids => ids.map(id => esc(name(id))).join(' & ');
-  const others = m.chall.map(names).join(', ') || '—';
+  const others = m.chall.map((ids, k) => ids.length ? names(ids) : esc(plain(m.chl?.[k] || ''))).filter(Boolean).join(', ') || '—';
   if (m.res === 'new' || m.res === 'won') {
+    if (m.wiki) return m.winner.some(id => r.ids.includes(id)) ? (m.res === 'won' ? 'Won the vacant title' : 'Became champion') : `Title went to ${names(m.winner)}`;
     if (r.vacant) return `${names(m.winner)} won the vacant title`;
     const wonIt = m.winner.some(id => r.ids.includes(id));
     if (wonIt) return m.champ.length ? `Won it from ${names(m.champ)}` : `Won the vacant title (vs. ${m.chall.filter(sd => !sd.some(id => m.winner.includes(id))).map(names).join(', ') || '—'})`;
@@ -289,7 +290,7 @@ async function titleView([key]) {
     const ring = changed ? colorOf(reigns.find(r => !r.vacant && m.winner.some(id => r.ids.includes(id)) && r.date === m.date) || reignAt(m.date, m.winner))
       : colorOf(reignAt(m.date, m.champ));
     const tip = `${m.sides.map(plain).join(' vs. ')} · ${m.event} · ${RES[m.res][1]}`;
-    return `<a class="tmark ${RES[m.res][0]}" style="left:${m.mx - 13}px;top:${markTop + m.row * 34}px;--c:${ring || '#777'}" href="#/e/${m.e}" title="${esc(tip)}">
+    return `<a class="tmark ${RES[m.res][0]}" style="left:${m.mx - 13}px;top:${markTop + m.row * 34}px;--c:${ring || '#777'}" href="${m.e ? `#/e/${m.e}` : `#/title/${key}`}" title="${esc(tip)}">
       ${who ? avatar(who, 'mini', false) : '<span class="mini"><span>?</span></span>'}${changed ? '<span class="star">★</span>' : ''}</a>`;
   }).join('');
   const axis = years.map(y => `<div class="ytick" style="left:${x(y + '-01-01')}px">${y}</div>`).join('');
@@ -302,9 +303,9 @@ async function titleView([key]) {
       <div><b>${r.vacant ? esc(r.label) : label(r.label)}</b>${r.end ? '' : ' <span class="chip on-roster">Current</span>'}</div>
       <div class="muted small">${fmtDate(r.date)} – ${r.end ? fmtDate(r.end) : 'now'} · ${daysBetween(r.date, r.end2)} day${daysBetween(r.date, r.end2) === 1 ? '' : 's'}${r.event ? ' · ' + esc(r.event) : ''}</div></div>
       ${r.n && !r.vacant ? `<span class="muted small">#${esc(r.n)}</span>` : ''}</div>
-      ${ms.map(m => `<a class="row defense" href="#/e/${m.e}"><span class="dot ${RES[m.res][0]}">${m.res === 'new' || m.res === 'won' ? '★' : m.res === 'retained' ? '✓' : ''}</span><div class="grow">
+      ${ms.map(m => `<a class="row defense" href="${m.e ? `#/e/${m.e}` : `#/title/${key}`}"><span class="dot ${RES[m.res][0]}">${m.res === 'new' || m.res === 'won' ? '★' : m.res === 'retained' ? '✓' : ''}</span><div class="grow">
         <div class="small">${defenseLine(m, r)}</div>
-        <div class="muted small">${fmtDate(m.date)} · ${esc(m.event)} · ${RES[m.res][1]}</div></div></a>`).join('') || '<div class="muted small">No title matches on record.</div>'}</div>`;
+        <div class="muted small">${fmtDate(m.date)} · ${esc(m.event)} · ${RES[m.res][1]}${m.wiki ? ' · match not in the results' : ''}</div></div></a>`).join('') || '<div class="muted small">No title matches on record.</div>'}</div>`;
   }).join('');
 
   $app.innerHTML = `<div class="kicker"><a href="#/titles">Championships</a></div><h1>${esc(t.name.replace(/^AEW /, 'AEW '))}</h1>

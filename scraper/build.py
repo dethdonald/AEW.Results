@@ -111,8 +111,9 @@ def collect_events(today: str):
         ev = aew_parse.parse_article(art, finder, aew_people)
         if not ev or ev["date"] > today:
             continue
-        if ev["cat"] == "PPV" and any(d == ev["date"] for d, _ in wiki_dates):
-            continue  # Wikipedia's PPV tables are more detailed
+        near = {(date.fromisoformat(ev["date"]) + timedelta(days=k)).isoformat() for k in (-1, 0, 1)}
+        if ev["cat"] == "PPV" and any(d in near and c == "PPV" for d, c in wiki_dates):
+            continue  # Wikipedia's PPV tables are more detailed (AEW's article can be dated a day off)
         if (ev["date"], wiki.series_name(ev["name"]).lower()) in wiki_series:
             continue  # the same show is already in from Wikipedia
         if ev["cat"] == "Special":
@@ -144,6 +145,24 @@ def collect_events(today: str):
     return events + past, upcoming, names, titles, announced
 
 
+def drop_preview_leftovers(events: list[dict]):
+    """A results article that ends with a plug for the next show ("Next week on Dynamite: ...") leaves
+    matches with no winner. If the same pairing is on a show within the next 8 days, it was a preview."""
+    def sig(m):
+        return frozenset(frozenset(s) for s in m["ids"] if s)
+    by_date = sorted(events, key=lambda e: e["date"])
+    for i, e in enumerate(by_date):
+        loose = [m for m in e["matches"] if m["res"] not in ("W", "D") and sum(map(len, m["ids"])) >= 2]
+        if not loose:
+            continue
+        end = (date.fromisoformat(e["date"]) + timedelta(days=8)).isoformat()
+        later = {sig(m) for f in by_date[i + 1:] if f["date"] <= end for m in f["matches"] if m["res"] in ("W", "D")}
+        keep = [m for m in e["matches"] if not (m in loose and sig(m) in later)]
+        if len(keep) != len(e["matches"]):
+            print("dropped preview matches:", e["id"], len(e["matches"]) - len(keep))
+            e["matches"] = keep
+
+
 TITLE_KEYS = [  # (title name in titles.json, must contain, must not contain)
     ("AEW Women's World Tag Team Title", ["women", "tag"], []),
     ("AEW World Tag Team Title", ["tag team"], ["women"]),
@@ -161,17 +180,39 @@ NOT_AEW_TITLE = re.compile(r"(?i)\b(roh|njpw|iwgp|cmll|nwa|tna|ftw|aaa|wwe|elimi
                            r"number one|#1|qualif|league match|block match)\b")
 
 
-def title_of_match(m: dict) -> str | None:
-    text = f"{m.get('title') or ''} {m.get('type') or ''}".lower().replace("’", "'")
+def _title_name(text: str) -> str | None:
+    text = text.lower().replace("’", "'").replace("all-atlantic", "international")
     if not re.search(r"championship|title", text) or NOT_AEW_TITLE.search(text):
         return None
-    if re.search(r"(?i)for an? [\w' ]*(?:championship|title) (?:match|shot|opportunity)|title shot|"
-                 r"(?:championship|title) (?:match|shot|opportunity) (?:at|on)\b", text):
-        return None  # a battle royal or tournament for a future title shot
     for name, need, avoid in TITLE_KEYS:
         if all(n in text for n in need) and not any(a in text for a in avoid):
             return name
     return None
+
+
+def titles_of_match(m: dict) -> list[str]:
+    """Every AEW title on the line in a match (a unification match can have several)."""
+    whole = f"{m.get('title') or ''} {m.get('type') or ''}".lower().replace("’", "'")
+    if not re.search(r"championship|title", whole):
+        return []
+    if re.search(r"(?i)for an? [\w' ]*(?:championship|title) (?:match|shot|opportunity)|title shot|"
+                 r"(?:championship|title) (?:match|shot|opportunity) (?:at|on)\b|eliminator|contender|qualif", whole):
+        return []  # a battle royal or tournament for a future title shot
+    out = []
+    if m.get("title"):
+        for piece in re.split(r"\s+&\s+|\s+and\s+(?=aew\b)", m["title"]):
+            n = _title_name(piece)
+            if n and n not in out:
+                out.append(n)
+        if out:
+            return out
+    n = _title_name(whole)
+    return [n] if n else []
+
+
+def title_of_match(m: dict) -> str | None:
+    t = titles_of_match(m)
+    return t[0] if t else None
 
 
 def check_reigns_against_results(titles: dict, events: list[dict], names: dict) -> list[str]:
@@ -181,14 +222,17 @@ def check_reigns_against_results(titles: dict, events: list[dict], names: dict) 
     won = defaultdict(list)  # (title, date) -> winning sides
     for e in events:
         for m in e["matches"]:
-            name = title_of_match(m)
-            if name and m["res"] == "W" and not m.get("inferred") and m["ids"] and m["ids"][0]:
-                won[(name, e["date"])].append((m["ids"][0], m["sides"][0]))
+            for name in titles_of_match(m):
+                if m["res"] == "W" and not m.get("inferred") and m["ids"] and m["ids"][0]:
+                    won[(name, e["date"])].append((m["ids"][0], m["sides"][0]))
     for name, reigns in titles.items():
         for r in reigns:
             if r.get("vacant") or not r.get("ids"):
                 continue
             hits = won.get((name, r["date"]))
+            same_night = [x for x in reigns if x["date"] == r["date"] and x.get("ids")]
+            if len(same_night) > 1:
+                continue  # two changes that night (a cash-in): each winner has their own reign
             if hits and not any(set(r["ids"]) & set(ids) for ids, _ in hits):
                 ids, label = hits[-1]
                 fixed.append(f"{name} {r['date']}: {r['label']} -> {label}")
@@ -197,7 +241,103 @@ def check_reigns_against_results(titles: dict, events: list[dict], names: dict) 
     return fixed
 
 
+def fix_inferred_title_results(titles: dict, events: list[dict]) -> list[str]:
+    """A winner read from a recap's prose ("...and pinned Deeb!") can be wrong. In a title match where the
+    title didn't change hands, the champion won (or kept it on a DQ/count-out): put them first."""
+    fixed = []
+    for e in events:
+        ed = date.fromisoformat(e["date"])
+        for m in e["matches"]:
+            if m["res"] != "W" or not m.get("inferred") or m.get("mod"):
+                continue
+            for name in titles_of_match(m):
+                reigns = titles.get(name) or []
+                if any(abs((date.fromisoformat(r["date"]) - ed).days) <= 1 for r in reigns):
+                    break  # the title changed hands around then: leave it
+                held = [r for r in reigns if r["date"] <= e["date"]]
+                cur = held[-1] if held else None
+                if not cur or cur.get("vacant") or not cur.get("ids"):
+                    break
+                champ = next((k for k, s_ in enumerate(m["ids"]) if set(cur["ids"]) & set(s_)), None)
+                if champ in (None, 0):
+                    break
+                order = [champ] + [k for k in range(len(m["sides"])) if k != champ]
+                for f in ("sides", "ids", "mgr", "mgr_ids", "teams"):
+                    if isinstance(m.get(f), list) and len(m[f]) == len(order):
+                        m[f] = [m[f][k] for k in order]
+                m["checked"] = "title"
+                fixed.append(f"{e['id']}: {name} -> {m['sides'][0]}")
+                break
+    return fixed
+
+
 ROH_CURRENT: dict[str, list[str]] = {}
+
+
+def _fits(r: dict, side: set) -> bool:
+    """Is this match side the reign's champion(s)? Teams may be listed with a manager or a name the
+    results couldn't link ("Adam Page & Brodido ({bandido} & {brody-king})")."""
+    ids = set(r["ids"])
+    if ids == side or (len(ids) > 1 and ids <= side):
+        return True
+    return len(ids) > 1 and len(ids & side) >= len(ids) - 1 and len(ids & side) >= 2 and side <= ids
+
+
+def _fill_title_changes(out: dict, events: list[dict]):
+    """Every reign should begin with a title match. When the results don't tag that match as a title
+    match, find it (the new champion beating the old one that night); failing that, list the change
+    from Wikipedia's reign table so the history isn't missing it."""
+    by_date = defaultdict(list)
+    for e in events:
+        by_date[e["date"]].append(e)
+    for name, t in out.items():
+        reigns, ms = t["reigns"], t["matches"]
+        for k, r in enumerate(reigns):
+            if r.get("vacant") or not r.get("ids"):
+                continue
+            rd = date.fromisoformat(r["date"])
+            near = [(rd + timedelta(days=x)).isoformat() for x in (0, -1, 1)]
+            if any(m["res"] in ("new", "won") and m["date"] in near and _fits(r, set(m["winner"]))
+                   for m in ms):
+                continue
+            prev = reigns[k - 1] if k > 0 else None
+            prev_ids = set(prev["ids"]) if prev and not prev.get("vacant") else set()
+            if prev_ids == set(r["ids"]):
+                continue  # an interim champion becoming the undisputed one: the same holder
+            found = None
+            for d in near:
+                for e in by_date.get(d, []):
+                    for i, m in enumerate(e["matches"]):
+                        sides = [set(x) for x in m["ids"]]
+                        win = next((j for j, s_ in enumerate(sides) if s_ and _fits(r, s_)), None)
+                        if win is None or (m["res"] == "W" and win != 0 and not m.get("inferred")):
+                            continue
+                        if prev_ids and not any(prev_ids & s_ for j, s_ in enumerate(sides) if j != win):
+                            continue
+                        if not prev_ids and not re.search(r"(?i)title|championship|final", f"{m.get('title') or ''} {m.get('type') or ''}"):
+                            continue
+                        found = (e, i, m, win)
+                        break
+                    if found:
+                        break
+                if found:
+                    break
+            if found:
+                e, i, m, win = found
+                ms[:] = [x for x in ms if not (x["e"] == e["id"] and x["i"] == i)]
+                champ_side = next((j for j, s_ in enumerate(m["ids"]) if prev_ids & set(s_)), None)
+                ms.append({"date": e["date"], "e": e["id"], "i": i, "event": e["name"],
+                           "champ": m["ids"][champ_side] if champ_side is not None else [],
+                           "chall": [x for j, x in enumerate(m["ids"]) if j != champ_side and x],
+                           "winner": m["ids"][win], "res": "new" if prev_ids else "won", "sides": m["sides"]})
+            else:
+                shows = [e for e in by_date.get(r["date"], []) if e["cat"] != "Pre-show"] or by_date.get(r["date"], [])
+                ev = shows[0] if shows else None
+                ms.append({"date": r["date"], "e": ev["id"] if ev else None, "i": None,
+                           "event": ev["name"] if ev else f"AEW {r.get('event') or ''}".strip(),
+                           "champ": sorted(prev_ids), "chall": [], "winner": list(r["ids"]),
+                           "res": "new" if prev_ids else "won",
+                           "sides": [r["label"]], "wiki": True})
 
 
 def build_title_timelines(titles: dict, events: list[dict]) -> dict:
@@ -209,35 +349,55 @@ def build_title_timelines(titles: dict, events: list[dict]) -> dict:
         for r in reigns:
             out[name]["reigns"].append({k: r.get(k) for k in ("n", "label", "ids", "date", "end", "event", "vacant")})
     for e in events:
+        ed = date.fromisoformat(e["date"])
         for i, m in enumerate(e["matches"]):
-            name = title_of_match(m)
-            if not name or name not in out or not any(m["ids"]):
+          for name in titles_of_match(m):
+            if name not in out or not any(m["ids"]):
                 continue
             reigns = out[name]["reigns"]
-            # the champion going in: a reign that ended that day (title changed hands there), else the one in force
-            holder = next((r for r in reigns if r.get("end") == e["date"] and r["date"] < e["date"]), None) \
-                or next((r for r in reversed(reigns) if r["date"] <= e["date"] and (not r.get("end") or e["date"] < r["end"])), None)
-            hold_ids = set(holder["ids"]) if holder and not holder["vacant"] else set()
-            champ_side = next((k for k, side in enumerate(m["ids"]) if hold_ids & set(side)), None)
-            if champ_side is None:
-                champ_side = next((k for k, lab in enumerate(m["sides"]) if "(c)" in lab), None)
-            if m["res"] == "W" and not m.get("inferred"):
-                outcome = "retained" if champ_side == 0 else ("new" if champ_side is not None else "won")
-            elif m["res"] == "W":
-                outcome = "auto"
+            sides = [set(s) for s in m["ids"]]
+            # a reign that began at this match (dates can be a day apart between sources)
+            fits = _fits
+            cands = [k for k, r in enumerate(reigns) if not r.get("vacant") and r.get("ids")
+                     and abs((date.fromisoformat(r["date"]) - ed).days) <= 1 and any(fits(r, s_) for s_ in sides)]
+            if m["res"] == "W" and len(cands) > 1:  # two changes that night (a cash-in): the one this winner began
+                cands = [k for k in cands if fits(reigns[k], sides[0])] or cands
+            started = reigns[cands[0]] if cands else None
+            # the champion going in: the reign before the one that began here, else the one in force
+            if started:
+                holder = reigns[cands[0] - 1] if cands[0] > 0 else None
+            else:
+                before = [r for r in reigns if r["date"] <= e["date"]]
+                holder = before[-1] if before else None
+            hold_ids = set(holder["ids"]) if holder and not holder.get("vacant") else set()
+            champ_side = next((k for k, side in enumerate(sides) if hold_ids & side), None)
+            if champ_side is None and not started:
+                # the champion isn't in it: an eliminator, a qualifier or a tournament match for a vacant title
+                continue
+            winner = m["ids"][0] if m["res"] == "W" else []
+            if started:
+                win_side = next(k for k, s in enumerate(sides) if _fits(started, s))
+                winner = m["ids"][win_side]
+                outcome = "new" if hold_ids else "won"
+            elif m["res"] == "W" and not m.get("inferred") and champ_side != 0:
+                outcome = "new"  # a clear result the title lists haven't caught up with yet
             elif m["res"] == "D":
                 outcome = "draw"
             else:
-                outcome = "unknown"
+                outcome = "retained"  # the title didn't change hands (a win, a DQ/count-out or a no contest)
+                winner = m["ids"][champ_side] if m["res"] != "W" or m.get("inferred") else winner
             out[name]["matches"].append({
                 "date": e["date"], "e": e["id"], "i": i, "event": e["name"],
                 "champ": m["ids"][champ_side] if champ_side is not None else [],
-                "chall": [side for k, side in enumerate(m["ids"]) if k != champ_side and side],
-                "winner": m["ids"][0] if m["res"] == "W" else [], "res": outcome,
+                "chall": [side for k, side in enumerate(m["ids"]) if k != champ_side],
+                "chl": [re.sub(r"<!--.*?-->|\s*\((?:NJPW|ROH|CMLL|AAA|TNA|WWE|Stardom)\)", "", lab).strip()
+                        for k, lab in enumerate(m["sides"]) if k != champ_side],
+                "winner": winner, "res": outcome,
                 "sides": m["sides"],
             })
+    _fill_title_changes(out, events)
     for t in out.values():
-        t["matches"].sort(key=lambda x: (x["date"], x["e"], x["i"]))
+        t["matches"].sort(key=lambda x: (x["date"], x["e"] or "", x["i"] if x["i"] is not None else 99))
         cur = t["reigns"][-1] if t["reigns"] else None
         t["current"] = cur if cur and not cur.get("end") and not cur.get("vacant") else None
         t["first"] = t["reigns"][0]["date"] if t["reigns"] else None
@@ -408,9 +568,12 @@ def build_all():
     now = datetime.now(timezone.utc).isoformat(timespec="minutes")
     today = datetime.now(ET).date().isoformat()
     events, upcoming_cards, names, titles, announced = collect_events(today)
+    drop_preview_leftovers(events)
     moderation.apply(_load(ROOT / "docs" / "data" / "overrides.json", {}), events, upcoming_cards)
     for line in check_reigns_against_results(titles, events, names):
         print("title reign corrected from match result:", line)
+    for line in fix_inferred_title_results(titles, events):
+        print("auto-read winner corrected by title history:", line)
     events.sort(key=lambda e: (e["date"], e["id"]))
     attach_posters(events)
     attach_posters(upcoming_cards)

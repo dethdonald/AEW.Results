@@ -39,10 +39,26 @@ STOP = {"the", "and", "of", "aew", "roh", "champion", "champions", "world", "tnt
 
 def title_date(title: str, published: str) -> str | None:
     t = title.lower()
+    pub = date.fromisoformat(published) if published else None
+
+    def sane(d: date) -> str:
+        # a typo'd title date ("Fright Night Dynamite Results: October 26" posted Oct 29): results go up
+        # the night of the show or the morning after
+        if pub and (pub - d).days >= 3 and (pub - d).days < 30:
+            return (pub - timedelta(days=1)).isoformat()
+        return d.isoformat()
     m = re.search(r"(january|february|march|april|may|june|july|august|september|october|november|december)\s+"
                   r"(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})", t)
     if m:
-        return date(int(m.group(3)), MONTHS[m.group(1)], int(m.group(2))).isoformat()
+        return sane(date(int(m.group(3)), MONTHS[m.group(1)], int(m.group(2))))
+    m = re.search(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b(?:,?\s+(\d{4}))?", t)
+    if m and pub:
+        mon = next(v for k, v in MONTHS.items() if k.startswith(m.group(1)[:3]))
+        y = int(m.group(3)) if m.group(3) else pub.year - (1 if mon == 12 and pub.month == 1 else 0)
+        try:
+            return sane(date(y, mon, int(m.group(2))))
+        except ValueError:
+            pass
     m = re.search(r"\b(\d{1,2})/(\d{1,2})/(\d{2,4})\b", t)
     if m:
         y = int(m.group(3))
@@ -114,7 +130,8 @@ def _strip_decor(s: str) -> str:
     s = re.sub(r"\((?:c|c\.|\d+|[\d.]+ pts?)\)", " ", s, flags=re.I)  # champion / tournament points
     s = re.sub(r"^.*?[’']s\s+(?=[A-Z])", "", s) if re.match(r"^[^,&]*?[’']s\s+[A-Z]", s) else s  # "Death Riders’ X"
     s = re.sub(r"^.*\bChampions?\b\s+(?=[A-Z])", "", s)            # "AEW TNT Champion X"
-    s = re.sub(r"\s+of\s+(?:the\s+)?[A-Z][^,&]*$", "", s)          # "Jake Doyle of the Don Callis Family"
+    s = re.sub(r"^(\S+\s+\S+.*?)\s+of\s+(?:the\s+)?[A-Z][^,&]*$", r"\1", s)  # "Jake Doyle of the Don Callis Family"
+    s = re.sub(r"^(?:Face|Pillar|Heart|Voice|King|Queen) of (?:the )?[A-Z]\w+\s+", "", s)  # "Face of the Revolution Wardlow"
     return clean(s.strip(" !.:-–—"))
 
 
@@ -132,7 +149,7 @@ def _pieces(s: str, names: "Names | None" = None) -> list[str]:
         w = p.split()
         if names and len(w) == 1 and i + 1 < len(parts) and len(parts[i + 1].split()) == 2:
             cand = f"{p} {parts[i + 1].split()[-1]}"
-            if names.find(cand)[0] and not names.find(p)[0]:
+            if names.find(cand)[0]:  # even if a lone "Matt" is someone's name somewhere
                 p = cand
         out.append(p)
     return out

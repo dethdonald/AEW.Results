@@ -193,6 +193,9 @@ def _side(text: str, slug_of, names: dict) -> tuple[str, list[str], str | None, 
     del _CUR["teams"][n_teams:]  # a manager's group isn't a team the wrestlers belong to
     champ = "(c)" in text
     text = clean(text.replace("(c)", ""))
+    tm = re.match(r"^([^()]*\[\[[^()]*?)\s*(\(.*\[\[.*\))$", text)
+    if tm and "/" in tm.group(1):  # "Bullet Club Gold/[[Bang Bang Gang]] ([[..]], [[..]], and [[..]])"
+        text = f"{_LINK.sub(lambda x: x.group(2) or x.group(1), tm.group(1))} {tm.group(2)}"
     if re.match(r"^[^\[\]()]+\(.*\[\[.*\)$", text):  # unlinked team name, e.g. "Davis and Doyle ([[..]] and [[..]])"
         labels_ids = [_unit(text, slug_of, names)]
     else:
@@ -207,7 +210,7 @@ def parse_results_table(text: str, slug_of, names: dict) -> list[dict]:
     code = mwp.parse(text)
     out = []
     for tpl in code.filter_templates():
-        if not str(tpl.name).strip().lower().startswith("pro wrestling results table"):
+        if not re.match(r"(?:pro|professional) wrestling results table", str(tpl.name).strip().lower()):
             continue
         params = {str(p.name).strip(): str(p.value) for p in tpl.params}
         n = 1
