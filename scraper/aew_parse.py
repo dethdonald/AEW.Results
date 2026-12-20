@@ -550,6 +550,9 @@ def card_announcements(art: dict, names: "Names", people: dict) -> list[dict]:
                 cur["matches"].append(m)
             elif len(t) > 90:
                 collecting = False
+    for x in out:
+        x["full"] = True
+    out += _title_announcements(art, names, people)
     for x in out:  # a preview lists each match twice (card, then write-ups)
         seen, keep = set(), []
         for m in x["matches"]:
@@ -558,3 +561,67 @@ def card_announcements(art: dict, names: "Names", people: dict) -> list[dict]:
                 seen.add(k); keep.append(m)
         x["matches"] = keep
     return [x for x in out if x["matches"]]
+
+
+SET_FOR = re.compile(r"(?i)^(.+?\bvs\.?\s.+?)\s+(?:is\s+|are\s+)?(?:set|official|announced|booked|confirmed|made official|signed)\s+(?:for|at)\s+(.+)$")
+EARNS = re.compile(r"(?i)^(.+?)\s+(?:wins\b.*?\s+)?earns?\s+(?:an?\s+)?((?:AEW\s+|TNT\s+|TBS\s+)?[\w' ]*?(?:championship|title))\s+"
+                   r"(?:match|shot|opportunity)\s+(?:at|on)\s+(.+)$")
+
+
+def _surname_side(m: dict, names: "Names") -> dict:
+    """Headlines use surnames ("Omega vs. Knight"): link a side when its surname belongs to one known wrestler."""
+    if not hasattr(names, "_surnames"):
+        count, sur = {}, {}
+        for toks, sid in names.by_tokens.items():
+            if len(toks) >= 2:
+                count.setdefault(toks[-1], set()).add(sid)
+        names._surnames = {k: next(iter(v)) for k, v in count.items() if len(v) == 1 and len(k) > 3}
+    for i, side_txt in enumerate(m["sides"]):
+        if m["ids"][i]:
+            continue
+        ids, labs = [], []
+        for piece in re.split(r"\s*(?:&|,|\band\b)\s*", side_txt):
+            toks = _tokens(piece)
+            sid = names._surnames.get(toks[-1]) if len(toks) == 1 else None
+            if sid:
+                ids.append(sid); labs.append("{%s}" % sid)
+            else:
+                labs.append(piece)
+        if ids:
+            m["ids"][i], m["sides"][i] = ids, " & ".join(labs)
+    return m
+
+
+def _title_announcements(art: dict, names: "Names", people: dict) -> list[dict]:
+    """Single matches announced in a headline: "Omega vs. Knight Set for AEW Redemption",
+    "Takeshita Wins Casino Battle Royale, Earns AEW World Championship Match at New Year's Smash"."""
+    pub = art.get("date") or ""
+    title = re.sub(r"(?i)^breaking(?: news)?:\s*", "", art.get("title", "")).replace("’", "'")
+    body = " ".join(t for _, t in art.get("blocks", [])[:12])
+    out = []
+
+    def target(show: str) -> dict:
+        show = re.sub(r"(?i)\s+(?:on|this|next)\s+.*$", "", show).strip(" .!")
+        key = re.sub(r"(?i)^AEW\s+", "", show)
+        m = re.search(re.escape(key) + r"[^.]{0,60}?\b(" + _MON + r")\s+\d{1,2}", body.replace("’", "'"), re.I)
+        return {"name": show if show.lower().startswith("aew") else f"AEW {show}",
+                "date": _month_day(m.group(0), pub) if m else None, "published": pub, "matches": []}
+
+    e = EARNS.match(title.replace(",", ""))
+    if e:
+        who, belt, show = e.group(1), e.group(2), e.group(3)
+        t = target(show)
+        m = card_line(f"{belt}: {who} vs. {belt.replace('Championship', 'Champion').replace('Title', 'Champion')} (TBA)", names, people)
+        if m:
+            m["ids"][1], m["sides"][1] = [], f"{belt.replace('Championship', 'Champion')} (TBA)"
+            t["matches"].append(m)
+            out.append(t)
+    for seg in re.split(r"\s*[,–—;]\s*|\s+-\s+", title):
+        sm = SET_FOR.match(seg.strip())
+        if sm:
+            t = target(sm.group(2))
+            m = card_line(sm.group(1), names, people)
+            if m:
+                t["matches"].append(_surname_side(m, names))
+                out.append(t)
+    return out

@@ -445,7 +445,7 @@ const withLine = (m, i) => m.mgr?.[i] ? `<div class="with">with ${label(m.mgr[i]
 
 function matchHtml(m) {
   const belt = m.title ? `<span class="belt">${esc(m.title)}</span> ` : '';
-  const rest = m.title ? m.type.replace(m.title, '').trim() : m.type;
+  const rest = m.title ? m.type.replace(m.title, '').replace(m.title.replace(/Title$/, 'Championship'), '').replace(/^\s*(Match)?\s*[:–-]?\s*/i, '').trim() : m.type;
   let body;
   if (m.res === 'W') {
     body = `<div class="winner">${label(m.sides[0])}</div>${withLine(m, 0)}<div class="def">def.</div><div class="loser">${m.sides.slice(1).map((x, i) => label(x) + withLine(m, i + 1)).join('<br>')}</div>`;

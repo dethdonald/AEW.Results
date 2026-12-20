@@ -609,12 +609,28 @@ def build_all():
     def announced_for(d: str, name: str) -> list | None:
         """The newest official card AEW has published for this show."""
         key = wiki.series_name(name).lower()
-        week_before = (date.fromisoformat(d) - timedelta(days=7)).isoformat()
+        weekly = key in ("dynamite", "collision", "rampage", "dynamite & collision", "dynamite/collision")
+        since = (date.fromisoformat(d) - timedelta(days=7 if weekly else 60)).isoformat()
+        nm = re.sub(r"^aew\s+", "", name.lower())
         hits = [x for x in announced if x["published"] <= d and
-                (x["date"] == d or (not x["date"] and x["published"] >= week_before and key and key in x["name"].lower()))]
+                (x["date"] == d or (not x["date"] and x["published"] >= since and key and
+                                    (key in x["name"].lower() or re.sub(r"^aew\s+", "", x["name"].lower()) in nm)))]
         if not hits:
             return None
-        return max(hits, key=lambda x: (x["published"], x.get("art") or 0, len(x["matches"])))["matches"]
+        order = lambda x: (x["published"], x.get("art") or 0)
+        full = [x for x in hits if x.get("full")]
+        base = max(full, key=lambda x: (*order(x), len(x["matches"]))) if full else None
+        card = list(base["matches"]) if base else []
+        def mkey(m):
+            return tuple(sorted("+".join(sorted(i)) for i in m["ids"] if i)) or (m["type"].lower(),)
+        have = {mkey(m) for m in card}
+        for x in sorted(hits, key=order):  # single announcements since the last full card
+            if x.get("full") or (base and order(x) < order(base)):
+                continue
+            for m in x["matches"]:
+                if mkey(m) not in have:
+                    have.add(mkey(m)); card.append(m)
+        return card or None
     shows = {}
     for a in aew_events:
         card = announced_for(a["date"], a["name"])

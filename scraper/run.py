@@ -173,7 +173,9 @@ def update_aew_music(s):
     """New uploads on the official AEW Music YouTube channel, from its public RSS feed."""
     from . import aewmusic
     r = s.get(aewmusic.FEED, timeout=60)
-    r.raise_for_status()
+    if not r.ok:  # YouTube's feed is sometimes briefly unavailable; the next run catches up
+        log(f"aew music: feed unavailable ({r.status_code}), skipping")
+        return
     new = aewmusic.parse_feed(r.text)
     old = load(SRC / "aew_music_feed.json", [])
     ids = {x["id"] for x in new}
