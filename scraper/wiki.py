@@ -773,3 +773,52 @@ def parse_continental_classic(text: str, slug_of) -> dict | None:
     if out["final"] and out["final"]["w"]:
         out["winner"] = out["final"]["w"]
     return out
+
+
+# ---------------------------------------------------------------- PPV series logos
+# Each PPV series article ("AEW Full Gear") shows the series logo in its infobox. One logo per
+# series, so a new year's show (even one not on Wikipedia yet) gets the series' existing logo.
+
+SERIES_EXTRA = ["Grand Slam", "Holiday Bash", "Winter Is Coming", "Beach Break", "Bash at the Beach", "Battle of the Belts",
+                "Fight for the Fallen", "Fyter Fest", "Forbidden Door", "Wrestle Dynasty", "Dynasty", "Revolution", "Worlds End",
+                "WrestleDream", "All Out", "All In", "Double or Nothing", "Full Gear", "Redemption", "Blood & Guts", "Maximum Carnage"]
+
+
+def series_name(event_name: str) -> str:
+    s = re.sub(r"^AEW\s+", "", event_name)
+    s = re.sub(r"\s*:.*$", "", s)
+    return re.sub(r"\s+\d{4}$", "", s).strip()
+
+
+def _infobox_file(text: str) -> str | None:
+    head = text.split("\n==", 1)[0]
+    for param in ("image", "logo"):
+        m = re.search(rf"\|\s*{param}\s*=\s*(.+)", head)
+        if not m:
+            continue
+        v = m.group(1)
+        f = re.search(r"(?:File|Image):([^|\]\n]+)", v)
+        name = (f.group(1) if f else v.split("|")[0]).strip()
+        if re.search(r"\.(png|jpe?g|svg|gif|webp)$", name, re.I):
+            return name.replace(" ", "_")
+    return None
+
+
+def series_logos(session, series: list[str]) -> dict[str, str]:
+    found = {}
+    tries = [lambda s: f"AEW {s}", lambda s: f"{s} (professional wrestling)", lambda s: f"{s} (AEW)", lambda s: s]
+    todo = list(dict.fromkeys(series))
+    for make in tries:
+        if not todo:
+            break
+        pages = wikitext(session, [make(s) for s in todo])
+        left = []
+        for s in todo:
+            text = pages.get(make(s)) or ""
+            f = _infobox_file(text) if ("Elite Wrestling" in text or "AEW" in text) else None
+            if f:
+                found[s] = f"https://en.wikipedia.org/wiki/Special:FilePath/{f}?width=320"
+            else:
+                left.append(s)
+        todo = left
+    return found

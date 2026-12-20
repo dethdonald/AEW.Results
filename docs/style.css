@@ -130,7 +130,7 @@ select { font: inherit; color: var(--text); background: var(--panel); border: 1p
 .tc-logo { max-height: 56px; max-width: 60%; display: block; margin-bottom: 10px; }
 .tc-name { font-family: Oswald, sans-serif; font-size: 30px; line-height: 1.05; text-transform: uppercase; letter-spacing: .02em; }
 .tc-sub { color: var(--muted); font-size: 13px; margin-top: 6px; }
-.rowlogo { height: 26px; max-width: 70px; object-fit: contain; flex: none; opacity: .9; }
+.rowlogo { height: 30px; max-width: 76px; object-fit: contain; flex: none; filter: drop-shadow(0 0 1px rgba(255,255,255,.35)); }
 .cardlogo { height: 34px; max-width: 120px; object-fit: contain; display: block; margin-bottom: 6px; }
 .thumb { width: calc(100% + 28px); margin: -14px -14px 10px; aspect-ratio: 16/9; object-fit: cover; display: block; border-radius: var(--radius) var(--radius) 0 0; }
 .belt-ic { font-size: 18px; flex: none; }

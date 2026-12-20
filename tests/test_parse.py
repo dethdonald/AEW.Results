@@ -267,3 +267,11 @@ def test_live_gate_windows():
     assert not live_now(dyn, at("2026-12-26T04:10")) and not live_now(dyn, at("2026-12-25T22:00"))
     assert "catch-up" in live_now(dyn, at("2026-12-26T06:05"))
     assert live_now(ppv, at("2026-12-19T23:50"))  # Zero Hour
+
+
+def test_series_logo_names():
+    from scraper import wiki
+    assert wiki.series_name("AEW Worlds End 2026: Zero Hour") == "Worlds End"
+    assert wiki.series_name("AEW All In: London") == "All In"
+    assert wiki._infobox_file('{{Infobox\n| image = <div style="x">[[File:All In logo.png|250px]]</div>\n}}') == "All_In_logo.png"
+    assert wiki._infobox_file("{{Infobox\n| image = AEW Full Gear logo.png\n| caption = x\n}}") == "AEW_Full_Gear_logo.png"

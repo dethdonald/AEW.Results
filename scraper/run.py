@@ -110,6 +110,13 @@ def update_wikipedia(s):
         save(SRC / "logos_commons.json", wiki.commons_logos(s, {**wiki.SHOW_ARTICLES, **series}))
     except Exception as e:
         log("logo lookup failed:", e)
+    try:
+        names = sorted({wiki.series_name(r["name"]) for r in all_rows} | set(wiki.SERIES_EXTRA))
+        logos = wiki.series_logos(s, names)
+        save(SRC / "wiki_series_logos.json", logos)
+        log(f"wikipedia: logos for {len(logos)} of {len(names)} PPV series")
+    except Exception as e:
+        log("series logo lookup failed:", e)
     titles = wiki.wikitext(s, wiki.TITLE_PAGES)
     save(SRC / "wiki_title_pages.json", titles, compact=True)
     log(f"wikipedia: {len(titles)} title histories")

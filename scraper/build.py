@@ -262,6 +262,7 @@ def attach_logos(events: list[dict]):
     commons = _load(SRC / "logos_commons.json", {})
     shows = _load(SRC / "aew_show_pages.json", {})
     pal = _load(SRC / "art_colors.json", {})
+    series = _load(SRC / "wiki_series_logos.json", {})
     for e in events:
         sh = shows.get(e["cat"]) or next((shows[k] for k in shows if k in e.get("name", "")), None)
         if sh:  # weekly show: its own logo, banner and colours
@@ -278,6 +279,10 @@ def attach_logos(events: list[dict]):
         key = e["cat"] if e["cat"] in wiki.SHOW_ARTICLES else re.sub(r"^AEW\s+|\s+\d{4}(:.*)?$", "", e["name"])
         logo = art.get(f"AEW {key}") if key in ("Dynamite", "Collision") else None
         logo = logo or commons.get(key)
+        if not logo and e["cat"] not in shows:  # PPVs and specials: the series' logo, any year
+            sname = wiki.series_name(e["name"]).lower()
+            hit = max((k for k in series if sname == k.lower() or sname.startswith(k.lower() + " ")), key=len, default=None)
+            logo = series.get(hit) if hit else None
         if logo:
             e["logo"] = logo
 
