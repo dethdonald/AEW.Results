@@ -2,131 +2,154 @@
  "Dynamite": {
   "src": "https://www.allelitewrestling.com/imgproxy/10M9R39pJ5LWxQu8DJwVChPe4Uh556SMJVBp_hDQOuI/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTAvMjMvMzFiNmM4NDItOTY3OC00OTljLTllNjYtODVjNmFhNjhlNDQ3LnBuZw.png",
   "file": "img/logos/dynamite.png",
-  "v": 3
+  "v": 4
  },
  "Collision": {
   "src": "https://www.allelitewrestling.com/imgproxy/6aZQVxMS2bGVIcMbzHc583GjpCpxd0oiycaHtEgoTVw/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMDgvMjUvYjgxNDg5NTMtYzkwZS00OGQ1LThmNjctZmYzMzMyMjRjZWE2LnBuZw.png",
   "file": "img/logos/collision.png",
-  "v": 3
+  "v": 4
  },
  "Rampage": {
   "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Rampage_Logo.jpg?width=320",
   "file": "img/logos/rampage.png",
-  "v": 3
+  "v": 4
  },
  "Dark": {
   "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Dark_logo.jpg?width=320",
   "file": "img/logos/dark.png",
-  "v": 3
+  "v": 4
  },
  "Elevation": {
   "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Dark_Elevation_logo.jpg?width=320",
   "file": "img/logos/elevation.png",
-  "v": 3
+  "v": 4
  },
  "Battle of the Belts": {
   "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Battle_of_the_Belts_logo.png?width=320",
   "file": "img/logos/battle-of-the-belts.png",
-  "v": 3
+  "v": 4
  },
  "All In": {
   "src": "https://en.wikipedia.org/wiki/Special:FilePath/All_In_logo.png?width=320",
   "file": "img/logos/all-in.png",
-  "v": 3
+  "v": 4
  },
  "All Out": {
   "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_All_Out_2023.png?width=320",
   "file": "img/logos/all-out.png",
-  "v": 3
+  "v": 4
  },
  "Bash at the Beach": {
   "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_BATB_2020.jpg?width=320",
   "file": null,
-  "v": 3
+  "v": 4,
+  "tried": [
+   "https://en.wikipedia.org/wiki/Special:FilePath/AEW_BATB_2020.jpg?width=320"
+  ]
  },
  "Beach Break": {
   "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Beach_Break.png?width=320",
   "file": "img/logos/beach-break.png",
-  "v": 3
+  "v": 4
  },
  "Blood & Guts": {
   "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Blood_and_Guts_logo.png?width=320",
   "file": "img/logos/blood-guts.png",
-  "v": 3
+  "v": 4
  },
  "Double or Nothing": {
   "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Double_or_Nothing_logo.png?width=320",
   "file": "img/logos/double-or-nothing.png",
-  "v": 3
+  "v": 4
  },
  "Dynasty": {
   "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Dynasty.png?width=320",
   "file": "img/logos/dynasty.png",
-  "v": 3
+  "v": 4
  },
  "Fight for the Fallen": {
   "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_FFTF_LOGO.png?width=320",
   "file": "img/logos/fight-for-the-fallen.png",
-  "v": 3
+  "v": 4
  },
  "Full Gear": {
   "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Full_Gear_logo.png?width=320",
   "file": "img/logos/full-gear.png",
-  "v": 3
+  "v": 4
  },
  "Fyter Fest": {
   "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Fyter_Fest.png?width=320",
   "file": "img/logos/fyter-fest.png",
-  "v": 3
- },
- "Grand Slam": {
-  "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Grand_Slam_2024.jpg?width=320",
-  "file": null,
-  "v": 3
+  "v": 4
  },
  "Holiday Bash": {
   "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Dynamite_Holiday_Bash.jpg?width=320",
   "file": null,
-  "v": 3
+  "v": 4,
+  "tried": [
+   "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Dynamite_Holiday_Bash.jpg?width=320"
+  ]
  },
  "Maximum Carnage": {
   "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Maximum_Carnage_promotional_poster.jpeg?width=320",
   "file": null,
-  "v": 3
- },
- "Redemption": {
-  "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Redemption_(2026)_poster.jpg?width=320",
-  "file": null,
-  "v": 3
+  "v": 4,
+  "tried": [
+   "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Maximum_Carnage_promotional_poster.jpeg?width=320"
+  ]
  },
  "Revolution": {
   "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Revolution.png?width=320",
   "file": "img/logos/revolution.png",
-  "v": 3
+  "v": 4
  },
  "Winter Is Coming": {
   "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Winter_Is_Coming_logo.png?width=320",
   "file": "img/logos/winter-is-coming.png",
-  "v": 3
+  "v": 4
  },
  "Worlds End": {
   "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Worlds_End.png?width=320",
   "file": "img/logos/worlds-end.png",
-  "v": 3
+  "v": 4
  },
  "WrestleDream": {
   "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_WrestleDream.png?width=320",
   "file": "img/logos/wrestledream.png",
-  "v": 3
+  "v": 4
  },
  "Forbidden Door": {
   "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_x_NJPW_Forbidden_Door.png?width=320",
   "file": "img/logos/forbidden-door.png",
-  "v": 3
+  "v": 4
  },
  "Wrestle Dynasty": {
-  "src": "https://en.wikipedia.org/wiki/Special:FilePath/Wrestle_Dynasty_(2025)_poster.jpg?width=320",
-  "file": null,
-  "v": 3
+  "src": "https://en.wikipedia.org/wiki/Special:FilePath/Wrestle_Dynasty_2025_Tokyo_Logo.png?width=400",
+  "file": "img/logos/wrestle-dynasty.png",
+  "v": 4
+ },
+ "Grand Slam": {
+  "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Grand_Slam_2024.jpg?width=500#crop=0.13,0.08,0.87,0.93",
+  "file": "img/logos/grand-slam.png",
+  "v": 4,
+  "cropped": true
+ },
+ "Redemption": {
+  "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Redemption_(2026)_poster.jpg?width=500#crop=0.03,0.57,0.97,0.75",
+  "file": "img/logos/redemption.png",
+  "v": 4,
+  "cropped": true
+ },
+ "Summer Blockbuster": {
+  "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Summer_Blockbuster_promotional_poster.jpg?width=500#crop=0.02,0.05,0.5,0.48",
+  "file": "img/logos/summer-blockbuster.png",
+  "v": 4,
+  "cropped": true
+ },
+ "September to Remember": {
+  "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_September_to_Remember.jpg?width=500#crop=0.0,0.61,0.52,0.94",
+  "file": "img/logos/september-to-remember.png",
+  "v": 4,
+  "cropped": true
  }
 }
