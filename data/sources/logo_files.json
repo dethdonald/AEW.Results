@@ -99,9 +99,10 @@
   ]
  },
  "Revolution": {
-  "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Revolution.png?width=320",
+  "src": "local:data/logos/revolution.png#2a596d39c1",
   "file": "img/logos/revolution.png",
-  "v": 4
+  "v": 4,
+  "supplied": true
  },
  "Winter Is Coming": {
   "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Winter_Is_Coming_logo.png?width=320",
@@ -135,21 +136,21 @@
   "cropped": true
  },
  "Redemption": {
-  "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Redemption_(2026)_poster.jpg?width=500#crop=0.03,0.57,0.97,0.75",
+  "src": "local:data/logos/redemption.png#caeea9ba49",
   "file": "img/logos/redemption.png",
   "v": 4,
-  "cropped": true
+  "supplied": true
  },
  "Summer Blockbuster": {
-  "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Summer_Blockbuster_promotional_poster.jpg?width=500#crop=0.02,0.05,0.5,0.48",
+  "src": "local:data/logos/summer-blockbuster.png#5a8297d7f3",
   "file": "img/logos/summer-blockbuster.png",
   "v": 4,
-  "cropped": true
+  "supplied": true
  },
  "September to Remember": {
-  "src": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_September_to_Remember.jpg?width=500#crop=0.0,0.61,0.52,0.94",
+  "src": "local:data/logos/september-to-remember.png#47380c2b68",
   "file": "img/logos/september-to-remember.png",
   "v": 4,
-  "cropped": true
+  "supplied": true
  }
 }

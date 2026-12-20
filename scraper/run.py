@@ -226,8 +226,13 @@ def update_logo_files(s, series: dict):
     crops = load(ROOT / "data" / "logo_crops.json", {})
     for key in crops:
         wanted.pop(key, None)  # these come from a poster crop instead
+    local = lg.process_local(ROOT / "data" / "logos", list(wanted) + list(crops), done)
+    for key in local:
+        wanted.pop(key, None)
+        crops.pop(key, None)
     files = lg.process(s, wanted, done)
     files.update(lg.process_crops(s, crops, done))
+    files.update(local)
     save(SRC / "logo_files.json", files)
     log(f"logos: {sum(1 for v in files.values() if v.get('file'))} clean, rejected {[k for k, v in files.items() if not v.get('file')]}")
 

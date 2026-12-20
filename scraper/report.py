@@ -275,6 +275,7 @@ def write_report():
     add("| `docs/data/w/<wrestler>.json` | Each wrestler's matches, timeline and theme songs |")
     add("| `docs/data/overrides.json` | Results you set in moderator mode |")
     add("| `data/manual_events.json` | Shows entered by hand (with their source) |")
+    add("| `data/logos/<show>.png` | Show logos you supplied (these win over downloaded ones) |")
     add("| `data/name_overrides.json`, `data/team_members.json` | Name fixes and team line-ups |")
     add("| `data/sources/` | Raw copies of the AEW.com and Wikipedia pages the data is built from |")
     add("| `scraper/` | The code that downloads and builds everything |")

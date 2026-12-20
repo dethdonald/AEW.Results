@@ -213,3 +213,28 @@ def process_crops(session, crops: dict, done: dict) -> dict:
         logo.save(OUT / f"{name}.png", optimize=False)
         out[key] = {"src": src, "file": f"img/logos/{name}.png", "v": VERSION, "cropped": True}
     return out
+
+
+def process_local(folder, keys: list[str], done: dict) -> dict:
+    """Logo files supplied by hand in data/logos/<show>.png win over anything downloaded or cropped."""
+    import hashlib
+    OUT.mkdir(parents=True, exist_ok=True)
+    out = {}
+    by_slug = {slugify(k): k for k in keys}
+    for f in sorted(folder.glob("*.png")):
+        key = by_slug.get(f.stem)
+        if not key:
+            continue
+        data = f.read_bytes()
+        src = f"local:data/logos/{f.name}#{hashlib.sha1(data).hexdigest()[:10]}"
+        prev = done.get(key) or {}
+        if prev.get("src") == src and prev.get("file") and (OUT.parent.parent / prev["file"]).exists():
+            out[key] = prev
+            continue
+        logo = clean_logo(data)
+        if logo is None:
+            print("hand-supplied logo unusable:", f)
+            continue
+        logo.save(OUT / f"{f.stem}.png", optimize=False)
+        out[key] = {"src": src, "file": f"img/logos/{f.stem}.png", "v": VERSION, "supplied": True}
+    return out

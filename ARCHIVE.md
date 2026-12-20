@@ -1,6 +1,6 @@
 # Elite Archive — what's saved
 
-*This page rebuilds itself every time the data updates. Last rebuilt **Dec 20, 2026 2:42 PM EST** · results data from **Dec 20, 2026 2:42 PM EST**.*
+*This page rebuilds itself every time the data updates. Last rebuilt **Dec 20, 2026 3:09 PM EST** · results data from **Dec 20, 2026 3:08 PM EST**.*
 
 **Open the app:** https://dethdonald.github.io/AEW.Results/
 
@@ -145,8 +145,8 @@ Counts only results that are known (auto-read ones included).
 | 5 | Orange Cassidy | 45–45–0 | Megan Bayne | 28 |
 | 6 | Adam Page | 42–27–0 | Matt Jackson | 28 |
 | 7 | Kyle Fletcher | 42–22–0 | Nick Jackson | 28 |
-| 8 | Claudio Castagnoli | 38–31–2 | Orange Cassidy | 26 |
-| 9 | Kevin Knight | 38–30–0 | Mike Bailey | 23 |
+| 8 | Kevin Knight | 38–30–0 | Orange Cassidy | 26 |
+| 9 | Claudio Castagnoli | 38–31–2 | Mike Bailey | 23 |
 | 10 | Will Ospreay | 37–13–0 | Tommaso Ciampa | 23 |
 
 ## Title histories
@@ -435,6 +435,7 @@ Matches where the recap never clearly says who won. These can be set in moderato
 | `docs/data/w/<wrestler>.json` | Each wrestler's matches, timeline and theme songs |
 | `docs/data/overrides.json` | Results you set in moderator mode |
 | `data/manual_events.json` | Shows entered by hand (with their source) |
+| `data/logos/<show>.png` | Show logos you supplied (these win over downloaded ones) |
 | `data/name_overrides.json`, `data/team_members.json` | Name fixes and team line-ups |
 | `data/sources/` | Raw copies of the AEW.com and Wikipedia pages the data is built from |
 | `scraper/` | The code that downloads and builds everything |
@@ -442,7 +443,7 @@ Matches where the recap never clearly says who won. These can be set in moderato
 
 ## Change log
 
-Automatic data updates: **54** in the last 7 days (latest Dec 20, 2026 10:45 AM EST).
+Automatic data updates: **55** in the last 7 days (latest Dec 20, 2026 2:42 PM EST).
 
 | Date | Change |
 |---|---|
