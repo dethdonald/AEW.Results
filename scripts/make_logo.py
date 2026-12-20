@@ -2,7 +2,7 @@
 
 Run: python3 scripts/make_logo.py path/to/archivo-black.woff2
 Writes docs/img/brand/: logo.svg (for dark backgrounds), logo-light.svg (for light backgrounds),
-mark.svg (the EA monogram), icon.svg (app icon), wordmark.svg (header lockup).
+mark.svg (the EA monogram), icon.svg (app icon).
 The lettering is converted to outlines, so the files don't depend on any installed font.
 """
 from __future__ import annotations
@@ -98,18 +98,6 @@ def icon() -> str:
             f'<g transform="translate(256 256) scale(.62) translate(-492.5 -305)">{monogram("#ffffff")}</g></svg>')
 
 
-def wordmark(t: Type) -> str:
-    """Header lockup: the monogram, then ELITE over ARCHIVE."""
-    size, track = 118, 6
-    w = max(t.width("ELITE", size, track), t.width("ARCHIVE", size, track))
-    x0 = 830
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="185 160 {x0 - 185 + w + 10:.0f} 285" role="img" aria-label="Elite Archive">'
-            f'<defs>{GOLD}</defs>{monogram("#ffffff")}'
-            f'<path d="{t.path("ELITE", x0 + t.width("ELITE", size, track) / 2, 286, size, track)}" fill="url(#gold)"/>'
-            f'<path d="{t.path("ARCHIVE", x0 + t.width("ARCHIVE", size, track) / 2, 440, size, track)}" fill="#ffffff"/>'
-            f'</svg>')
-
-
 if __name__ == "__main__":
     t = Type(sys.argv[1])
     OUT.mkdir(parents=True, exist_ok=True)
@@ -117,5 +105,4 @@ if __name__ == "__main__":
     (OUT / "logo-light.svg").write_text(logo(t, "#111111"))
     (OUT / "mark.svg").write_text(mark("#ffffff"))
     (OUT / "icon.svg").write_text(icon())
-    (OUT / "wordmark.svg").write_text(wordmark(t))
     print("wrote", sorted(p.name for p in OUT.iterdir()))

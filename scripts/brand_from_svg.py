@@ -76,13 +76,6 @@ def main(font: str) -> None:
     (BRAND / "icon.svg").write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Elite Archive"><defs>{GOLD}</defs>'
         f'<rect width="512" height="512" rx="96" fill="#0b0b0d"/><g transform="translate(256 262) scale(.82) translate(-322.5 -241.5)">{mono}</g></svg>')
-    size, track, x0 = 118, 6, 570
-    w = max(t.width("ELITE", size, track), t.width("ARCHIVE", size, track))
-    (BRAND / "wordmark.svg").write_text(
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="104 100 {x0 - 104 + w * 1.1 + 10:.0f} 283" role="img" aria-label="Elite Archive"><defs>{GOLD}</defs>{mono}'
-        f'<g transform="translate({x0} 0) scale(1.1 1) translate({-x0} 0)">'
-        f'<path d="{t.path("ELITE", x0 + t.width("ELITE", size, track) / 2, 228, size, track)}" fill="url(#gold)"/>'
-        f'<path d="{t.path("ARCHIVE", x0 + t.width("ARCHIVE", size, track) / 2, 372, size, track)}" fill="#ffffff"/></g></svg>')
     print("built", sorted(p.name for p in BRAND.glob("*.svg")))
 
 
