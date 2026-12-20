@@ -1086,3 +1086,10 @@ def build_all():
         if died and last and last > died:  # appeared after this "death": the Wikipedia match is someone else
             del status[k]
     _save(DATA / "status.json", {k: v for k, v in status.items() if k in wrestlers})
+
+    # ---- the readable guide to all of it (ARCHIVE.md)
+    try:
+        from . import report
+        report.write_report()
+    except Exception as exc:  # the guide must never break a data update
+        print("ARCHIVE.md not rebuilt:", exc)

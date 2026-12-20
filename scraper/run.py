@@ -55,8 +55,10 @@ def commit(msg: str):
         return
     subprocess.run(["git", "add", "docs/data", "docs/img", "data"], cwd=ROOT, check=True)
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode == 0:
+        subprocess.run(["git", "checkout", "--", "ARCHIVE.md"], cwd=ROOT)  # only its timestamp moved
         log("no changes to commit")
         return
+    subprocess.run(["git", "add", "ARCHIVE.md"], cwd=ROOT)
     subprocess.run(["git", "commit", "-q", "-m", msg], cwd=ROOT, check=True)
     for _ in range(3):
         subprocess.run(["git", "pull", "-q", "--rebase", "-X", "theirs"], cwd=ROOT)

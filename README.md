@@ -2,6 +2,8 @@
 
 ![Elite Archive](docs/img/brand/logo-light.svg)
 
+**📖 [See everything that's saved — champions, latest results, title histories and the change log → ARCHIVE.md](ARCHIVE.md)** (rebuilt automatically with every update)
+
 Elite Archive is a phone-friendly site for AEW results: every Dynamite, Collision, Rampage and PPV, win/loss records,
 head-to-head stats, announced cards for upcoming shows, and the AEW show schedule.
 
