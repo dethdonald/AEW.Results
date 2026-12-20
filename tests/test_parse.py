@@ -294,3 +294,13 @@ def test_fandom_aew_themes():
     th = parse_themes(t)
     assert [x["song"] for x in th] == ["Unscripted Violence", "Wild Things"]
     assert th[1]["artist"] == "The Troggs" and th[1]["from"] == "2020"
+
+
+def test_fandom_themes_by_aew_years():
+    from scraper.themes import parse_themes
+    t = ("*'''Entrance music'''\n"
+         '**"Light Up The Night" by PRS (2019)\n**"Swervin On \'Em" by DJDPT (2022)\n'
+         '**"Better Than You" by These Wolves\n**"Old One" by X (WWE)\n\n==Championships==')
+    other = []
+    th = parse_themes(t, 2022, other)
+    assert [x["song"] for x in th] == ["Swervin On 'Em"] and other == ["Better Than You"]

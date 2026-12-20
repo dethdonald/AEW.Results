@@ -178,7 +178,8 @@ def update_themes(s):
     for r in (roster.get("active", []) if isinstance(roster, dict) else []):
         if r.get("wid"):
             people.setdefault(r["wid"], r.get("name") or r["wid"])
-    cache = th.fetch(s, people, load(SRC / "fandom_themes.json", {}))
+    debut = {wid: int(w[4][:4]) for wid, w in wrestlers.items() if w[4]}
+    cache = th.fetch(s, people, load(SRC / "fandom_themes.json", {}), debut=debut)
     save(SRC / "fandom_themes.json", cache)
     log(f"themes: {sum(1 for v in cache.values() if v.get('themes'))} wrestlers with AEW themes ({len(cache)} checked)")
 
