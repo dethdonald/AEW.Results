@@ -1,6 +1,6 @@
 # Elite Archive — what's saved
 
-*This page rebuilds itself every time the data updates. Last rebuilt **Dec 20, 2026 4:09 PM EST** · results data from **Dec 20, 2026 4:08 PM EST**.*
+*This page rebuilds itself every time the data updates. Last rebuilt **Dec 20, 2026 4:10 PM EST** · results data from **Dec 20, 2026 4:10 PM EST**.*
 
 **Open the app:** https://dethdonald.github.io/AEW.Results/
 
