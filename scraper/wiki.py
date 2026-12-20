@@ -379,9 +379,10 @@ def parse_title_history(text: str, slug_of, names: dict) -> list[dict]:
         if not champ or not d:
             continue
         _CUR["teams"] = []
-        vacant = bool(re.match(r"(?i)^(vacated|deactivated|vacant)", champ))
+        plain_champ = clean(_LINK.sub(lambda x: x.group(2) or x.group(1), champ)).strip("'[]{} ")
+        vacant = bool(re.match(r"(?i)^(vacated|deactivated|vacant|tbd|tba|to be determined)\b", plain_champ))
         if vacant:
-            label, ids = champ.split()[0].capitalize(), []
+            label, ids = ("Vacant" if re.match(r"(?i)^(tbd|tba|to be)", plain_champ) else plain_champ.split()[0].capitalize()), []
         else:
             label, ids, _, _ = _side(champ, slug_of, names)
         ev = _strip(get("event"))

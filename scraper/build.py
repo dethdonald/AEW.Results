@@ -109,6 +109,77 @@ def collect_events(today: str):
     return events + past, upcoming, names, titles
 
 
+TITLE_KEYS = [  # (title name in titles.json, must contain, must not contain)
+    ("AEW Women's World Tag Team Title", ["women", "tag"], []),
+    ("AEW World Tag Team Title", ["tag team"], ["women"]),
+    ("AEW World Trios Title", ["trios"], []),
+    ("AEW Women's World Title", ["women", "world"], ["tag"]),
+    ("AEW TNT Title", ["tnt"], []),
+    ("AEW TBS Title", ["tbs"], []),
+    ("AEW International Title", ["international"], []),
+    ("AEW Continental Title", ["continental"], []),
+    ("AEW National Title", ["national"], []),
+    ("AEW Unified Title", ["unified"], []),
+    ("AEW World Title", ["world"], ["women", "tag", "trios"]),
+]
+NOT_AEW_TITLE = re.compile(r"(?i)\b(roh|njpw|iwgp|cmll|nwa|tna|ftw|aaa|wwe|eliminator|contender|contendership|"
+                           r"number one|#1|qualif|league match|block match)\b")
+
+
+def title_of_match(m: dict) -> str | None:
+    text = f"{m.get('title') or ''} {m.get('type') or ''}".lower().replace("’", "'")
+    if not re.search(r"championship|title", text) or NOT_AEW_TITLE.search(text):
+        return None
+    for name, need, avoid in TITLE_KEYS:
+        if all(n in text for n in need) and not any(a in text for a in avoid):
+            return name
+    return None
+
+
+def build_title_timelines(titles: dict, events: list[dict]) -> dict:
+    """Per championship: every reign (Wikipedia) and every title match (results): who held it going in,
+    who challenged, and whether it changed hands."""
+    out = {}
+    for name, reigns in titles.items():
+        out[name] = {"name": name, "reigns": [], "matches": []}
+        for r in reigns:
+            out[name]["reigns"].append({k: r.get(k) for k in ("n", "label", "ids", "date", "end", "event", "vacant")})
+    for e in events:
+        for i, m in enumerate(e["matches"]):
+            name = title_of_match(m)
+            if not name or name not in out or not any(m["ids"]):
+                continue
+            reigns = out[name]["reigns"]
+            # the champion going in: a reign that ended that day (title changed hands there), else the one in force
+            holder = next((r for r in reigns if r.get("end") == e["date"] and r["date"] < e["date"]), None) \
+                or next((r for r in reversed(reigns) if r["date"] <= e["date"] and (not r.get("end") or e["date"] < r["end"])), None)
+            hold_ids = set(holder["ids"]) if holder and not holder["vacant"] else set()
+            champ_side = next((k for k, side in enumerate(m["ids"]) if hold_ids & set(side)), None)
+            if champ_side is None:
+                champ_side = next((k for k, lab in enumerate(m["sides"]) if "(c)" in lab), None)
+            if m["res"] == "W" and not m.get("inferred"):
+                outcome = "retained" if champ_side == 0 else ("new" if champ_side is not None else "won")
+            elif m["res"] == "W":
+                outcome = "auto"
+            elif m["res"] == "D":
+                outcome = "draw"
+            else:
+                outcome = "unknown"
+            out[name]["matches"].append({
+                "date": e["date"], "e": e["id"], "i": i, "event": e["name"],
+                "champ": m["ids"][champ_side] if champ_side is not None else [],
+                "chall": [side for k, side in enumerate(m["ids"]) if k != champ_side and side],
+                "winner": m["ids"][0] if m["res"] == "W" else [], "res": outcome,
+                "sides": m["sides"],
+            })
+    for t in out.values():
+        t["matches"].sort(key=lambda x: (x["date"], x["e"], x["i"]))
+        cur = t["reigns"][-1] if t["reigns"] else None
+        t["current"] = cur if cur and not cur.get("end") and not cur.get("vacant") else None
+        t["first"] = t["reigns"][0]["date"] if t["reigns"] else None
+    return out
+
+
 def rivalry_tables(meet: dict, upcoming_pairs: dict, today: str):
     """From head-to-head meetings: greatest rivals (by volume; singles count double) and active feuds
     (repeat meetings recently, or a rematch already booked). Pairs that come from the same matches
@@ -345,6 +416,7 @@ def build_all():
     for k, v in names.items():
         wrestlers.setdefault(k, [v, 0, 0, 0, None, None])
     _save(DATA / "titles.json", titles)
+    _save(DATA / "title_timelines.json", build_title_timelines(titles, events))
 
     # ---- upcoming schedule (AEW dates + Wikipedia PPV cards)
     arch_by_url = {a["url"]: a for a in _load(SRC / "aew_event_archive.json", {}).values() if a}

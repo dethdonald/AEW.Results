@@ -67,9 +67,9 @@ function route() {
   const [path, qs] = h.split('?');
   const parts = path.split('/');
   const q = Object.fromEntries(new URLSearchParams(qs || ''));
-  const tab = { '': 'home', feuds: 'home', shows: 'shows', e: 'shows', upcoming: 'upcoming', roster: 'roster', w: 'roster', t: 'roster', h2h: 'roster', search: 'roster' }[parts[0]] || 'home';
+  const tab = { titles: 'titles', title: 'titles', '': 'home', feuds: 'home', shows: 'shows', e: 'shows', upcoming: 'upcoming', roster: 'roster', w: 'roster', t: 'roster', h2h: 'roster', search: 'roster' }[parts[0]] || 'home';
   document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
-  const view = { '': home, feuds: feudsView, shows, e: eventView, upcoming, roster, w: wrestler, t: teamView, h2h, search }[parts[0]] || home;
+  const view = { titles: titlesView, title: titleView, '': home, feuds: feudsView, shows, e: eventView, upcoming, roster, w: wrestler, t: teamView, h2h, search }[parts[0]] || home;
   clearInterval(D.timer);
   Promise.resolve(view(parts.slice(1), q)).catch(err => { $app.innerHTML = `<div class="empty">Couldn't load that.<br><span class="small">${esc(err.message)}</span></div>`; });
   window.scrollTo(0, 0);
@@ -89,6 +89,107 @@ function countdown(startUtc) {
   if (t <= 0) return t > -4 * 3600e3 ? 'Live now' : '';
   const d = Math.floor(t / 864e5), h = Math.floor(t / 36e5) % 24, m = Math.floor(t / 6e4) % 60;
   return d ? `${d}d ${h}h ${m}m` : `${h}h ${m}m`;
+}
+
+// ------------------------------------------------------------------ championships
+
+const tkey = n => n.toLowerCase().replace(/^aew\s+/, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+async function timelines() { return D.tl ||= j('data/title_timelines.json'); }
+const daysBetween = (a, b) => Math.max(1, Math.round((new Date(b) - new Date(a)) / 864e5));
+const todayIso = () => new Date().toLocaleDateString('en-CA');
+const holderFaces = (r, cls = 'mini') => (r?.ids || []).slice(0, 3).map(id => avatar(id, cls, false)).join('');
+
+async function titlesView() {
+  const tl = await timelines();
+  $app.innerHTML = `<h1>Championships</h1>` + Object.values(tl).map(t => {
+    const c = t.current;
+    return `<a class="card titlecard-row" href="#/title/${tkey(t.name)}"><div class="faceset">${c ? holderFaces(c) : '<span class="mini"><span>—</span></span>'}</div>
+      <div class="grow"><div class="kicker">${esc(t.name.replace(/^AEW /, ''))}</div>
+      <div>${c ? esc(plain(c.label)) : '<span class="muted">Vacant</span>'}</div>
+      <div class="muted small">${t.reigns.filter(r => !r.vacant).length} reigns since ${yr(t.first)} · ${t.matches.length} title matches</div></div></a>`;
+  }).join('');
+}
+
+const RES = { retained: ['retained', 'Retained'], new: ['new', 'New champion'], won: ['new', 'Won vacant title'], auto: ['auto', 'Result auto-read'], draw: ['draw', 'Draw'], unknown: ['auto', 'Result not recorded'] };
+
+function defenseLine(m, r) {
+  const names = ids => ids.map(id => esc(name(id))).join(' & ');
+  const others = m.chall.map(names).join(', ') || '—';
+  if (m.res === 'new' || m.res === 'won') {
+    const wonIt = m.winner.some(id => r.ids.includes(id));
+    if (wonIt) return m.champ.length ? `Won it from ${names(m.champ)}` : `Won the vacant title (vs. ${m.chall.filter(sd => !sd.some(id => m.winner.includes(id))).map(names).join(', ') || '—'})`;
+    return `Lost it to ${names(m.winner)}`;
+  }
+  return `vs. ${others}`;
+}
+
+async function titleView([key]) {
+  const tl = await timelines();
+  const t = Object.values(tl).find(x => tkey(x.name) === key);
+  if (!t) { $app.innerHTML = '<div class="empty">Title not found.</div>'; return; }
+  const reigns = t.reigns.map(r => ({ ...r, end2: r.end || todayIso() }));
+  const real = reigns.filter(r => !r.vacant);
+  const longest = real.slice().sort((a, b) => daysBetween(b.date, b.end2) - daysBetween(a.date, a.end2))[0];
+  const most = {};
+  real.forEach(r => { const k = r.label; most[k] = (most[k] || 0) + 1; });
+  const mostK = Object.entries(most).sort((a, b) => b[1] - a[1])[0];
+
+  // horizontal timeline geometry
+  const start = reigns[0]?.date || t.first, end = todayIso();
+  const PX = 1.7, W = daysBetween(start, end) * PX + 140;
+  const x = d => daysBetween(start, d) * PX + 20;
+  const years = [];
+  for (let y = +start.slice(0, 4) + 1; y <= +end.slice(0, 4); y++) years.push(y);
+  // stack match markers into rows so they don't overlap
+  const rows = [];
+  const marks = t.matches.map(m => {
+    const mx = x(m.date);
+    let row = rows.findIndex(last => mx - last > 30);
+    if (row < 0) { row = rows.length; rows.push(mx); } else rows[row] = mx;
+    return { ...m, mx, row };
+  });
+  const laneH = 64, markTop = laneH + 34, H = markTop + Math.max(1, rows.length) * 34 + 10;
+
+  const blocks = reigns.map((r, i) => {
+    const l = x(r.date), w = Math.max(3, daysBetween(r.date, r.end2) * PX);
+    const href = r.ids.length === 1 ? `#/w/${r.ids[0]}` : '';
+    return `<div class="reign ${r.vacant ? 'vacant' : i % 2 ? 'b' : 'a'}" style="left:${l}px;width:${w}px" ${href ? `onclick="location.hash='${href}'"` : ''}
+      title="${esc(plain(r.label))}: ${esc(fmtDate(r.date))} – ${r.end ? esc(fmtDate(r.end)) : 'now'}">
+      ${w > 46 && !r.vacant ? `<div class="rf">${holderFaces(r)}</div>` : ''}${w > 70 ? `<div class="rn">${esc(plain(r.label).replace(/\s*\(.*\)$/, ''))}</div>` : ''}</div>`;
+  }).join('');
+  const dots = marks.map(m => {
+    const who = (m.res === 'new' || m.res === 'won' ? m.winner : m.chall.flat())[0];
+    const tip = `${m.sides.map(plain).join(' vs. ')} · ${m.event} · ${RES[m.res][1]}`;
+    return `<a class="tmark ${RES[m.res][0]}" style="left:${m.mx - 13}px;top:${markTop + m.row * 34}px" href="#/e/${m.e}" title="${esc(tip)}">
+      ${who ? avatar(who, 'mini', false) : '<span class="mini"><span>?</span></span>'}</a>`;
+  }).join('');
+  const axis = years.map(y => `<div class="ytick" style="left:${x(y + '-01-01')}px">${y}</div>`).join('');
+
+  // reign list (newest first) with each reign's title matches
+  const list = reigns.slice().reverse().map(r => {
+    const ms = t.matches.filter(m => m.date >= r.date && (r.end ? m.date <= r.end : true) && (r.vacant || m.champ.some(id => r.ids.includes(id)) || m.winner.some(id => r.ids.includes(id))));
+    return `<div class="card reigncard ${r.vacant ? 'vacant' : ''}"><div class="row" style="border:0;padding:0 0 6px">
+      <div class="faceset">${r.vacant ? '' : holderFaces(r)}</div><div class="grow">
+      <div><b>${r.vacant ? esc(r.label) : label(r.label)}</b>${r.end ? '' : ' <span class="chip on-roster">Current</span>'}</div>
+      <div class="muted small">${fmtDate(r.date)} – ${r.end ? fmtDate(r.end) : 'now'} · ${daysBetween(r.date, r.end2)} days${r.event ? ' · ' + esc(r.event) : ''}</div></div>
+      ${r.n && !r.vacant ? `<span class="muted small">#${esc(r.n)}</span>` : ''}</div>
+      ${ms.map(m => `<a class="row defense" href="#/e/${m.e}"><span class="dot ${RES[m.res][0]}"></span><div class="grow">
+        <div class="small">${defenseLine(m, r)}</div>
+        <div class="muted small">${fmtDate(m.date)} · ${esc(m.event)} · ${RES[m.res][1]}</div></div></a>`).join('') || '<div class="muted small">No title matches on record.</div>'}</div>`;
+  }).join('');
+
+  $app.innerHTML = `<div class="kicker"><a href="#/titles">Championships</a></div><h1>${esc(t.name.replace(/^AEW /, 'AEW '))}</h1>
+    <div class="muted small">${t.current ? 'Champion: ' + label(t.current.label) : 'Currently vacant'}</div>
+    <div class="stats"><div class="stat"><b>${real.length}</b><span>Reigns</span></div><div class="stat"><b>${t.matches.length}</b><span>Title matches</span></div>
+      <div class="stat"><b>${longest ? daysBetween(longest.date, longest.end2) : 0}</b><span>Longest (days)</span></div><div class="stat"><b>${mostK ? mostK[1] : 0}</b><span>Most reigns</span></div></div>
+    <div class="muted small">Longest: ${longest ? label(longest.label) : '—'} · Most reigns: ${mostK ? label(mostK[0]) : '—'}</div>
+    <h2>Timeline</h2>
+    <div class="legend small"><span class="dot retained"></span>retained <span class="dot new"></span>new champion <span class="dot auto"></span>auto-read / unknown</div>
+    <div class="tl" id="tl"><div class="tl-in" style="width:${W}px;height:${H}px">${axis}${blocks}${dots}</div></div>
+    <div class="muted small">Scroll sideways through the title's history. Top: each reign. Below: every title match, showing the challenger. Tap one to open it.</div>
+    <h2>Reigns</h2>${list}`;
+  const el = document.getElementById('tl');
+  el.scrollLeft = el.scrollWidth;  // start at today
 }
 
 function feudCard(f, team) {
@@ -451,7 +552,7 @@ function credit(p) {
 function reignsHtml(rs) {
   if (!rs?.length) return '';
   const days = r => Math.round(((r.end ? new Date(r.end) : new Date()) - new Date(r.date)) / 864e5);
-  return `<h2>Title history</h2><div class="card">${rs.map(r => `<div class="row"><span class="belt-ic">🏆</span><div class="grow">
+  return `<h2>Title history</h2><div class="card">${rs.map(r => `<div class="row" style="cursor:pointer" onclick="location.hash='#/title/${tkey(r.title)}'"><span class="belt-ic">🏆</span><div class="grow">
     <div>${esc(r.title)}${r.end ? '' : ' <span class="chip on-roster">Current</span>'}</div>
     <div class="muted small">${fmtDate(r.date)} – ${r.end ? fmtDate(r.end) : 'now'} · ${days(r)} days${r.event ? ' · won at ' + esc(r.event) : ''}</div>
     ${r.with ? `<div class="muted small">with ${label(r.with)}</div>` : ''}</div></div>`).join('')}</div>`;
