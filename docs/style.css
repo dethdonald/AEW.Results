@@ -439,3 +439,4 @@ details.card summary { cursor: pointer; color: var(--muted); font-size: 14px; pa
 .ccb-p .mini { width: 30px; height: 30px; flex: none; }
 .ccb-res { font-size: 11px; color: var(--gold); text-transform: uppercase; font-weight: 700; }
 .ccb-how { font-size: 11px; color: var(--muted); margin-top: 3px; text-align: center; }
+.cap small.champline-txt.roh, .kicker.roh { color: #ff5a5f; }
