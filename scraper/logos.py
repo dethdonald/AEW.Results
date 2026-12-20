@@ -13,6 +13,7 @@ from PIL import Image, ImageOps
 from .common import slugify
 
 OUT = Path(__file__).resolve().parent.parent / "docs" / "img" / "logos"
+VERSION = 2
 HEIGHT = 120          # stored height; the site shows them in a fixed box
 MAX_W = 360
 
@@ -60,18 +61,19 @@ def _clear_background(im: Image.Image) -> Image.Image | None:
 
 def _photographic(im: Image.Image) -> bool:
     """Posters and photos: lots of distinct colours across most of the frame."""
-    small = im.convert("RGB").resize((64, 64))
-    colours = len(set(small.getdata()))
-    return colours > 2600
+    small = im.convert("RGB").resize((64, 64), Image.NEAREST)  # no blending, so flat artwork stays flat
+    return len(set(small.getdata())) > 1800
 
 
 def clean_logo(data: bytes) -> Image.Image | None:
     im = Image.open(io.BytesIO(data))
     im.load()
-    has_alpha = im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info)
-    if not has_alpha and _photographic(im):
-        return None
-    rgba = _clear_background(im)
+    rgba0 = im.convert("RGBA")
+    alpha0 = list(rgba0.getchannel("A").getdata())
+    see_through = sum(1 for a in alpha0 if a < 25) / max(1, len(alpha0))
+    if see_through < 0.05 and _photographic(im):
+        return None  # an opaque picture: a poster or photo
+    rgba = rgba0 if see_through >= 0.05 else _clear_background(im)
     if rgba is None:
         return None
     alpha = rgba.getchannel("A")
@@ -81,7 +83,7 @@ def clean_logo(data: bytes) -> Image.Image | None:
     rgba = rgba.crop(box)
     w, h = rgba.size
     visible = sum(1 for a in rgba.getchannel("A").getdata() if a > 24)
-    if visible > 0.96 * w * h and _photographic(rgba):
+    if see_through < 0.05 and visible > 0.96 * w * h and _photographic(rgba):
         return None  # a full-bleed picture, not a logo
     # dark artwork disappears on the dark theme: lighten it
     lum = [l for l, a in zip(rgba.convert("L").getdata(), rgba.getchannel("A").getdata()) if a > 24]
@@ -100,10 +102,10 @@ def process(session, wanted: dict[str, list[str]], done: dict) -> dict:
     out = {}
     for key, urls in wanted.items():
         prev = done.get(key)
-        if prev and prev.get("src") in urls and (prev.get("file") is None or (OUT.parent.parent / prev["file"]).exists()):
+        if prev and prev.get("v") == VERSION and prev.get("src") in urls and (prev.get("file") is None or (OUT.parent.parent / prev["file"]).exists()):
             out[key] = prev
             continue
-        result = {"src": urls[0] if urls else None, "file": None}
+        result = {"src": urls[0] if urls else None, "file": None, "v": VERSION}
         for url in urls:
             try:
                 r = session.get(url, timeout=30)
@@ -118,7 +120,7 @@ def process(session, wanted: dict[str, list[str]], done: dict) -> dict:
                 continue
             name = slugify(key) or "logo"
             logo.save(OUT / f"{name}.png", optimize=False)
-            result = {"src": url, "file": f"img/logos/{name}.png"}
+            result = {"src": url, "file": f"img/logos/{name}.png", "v": VERSION}
             break
         out[key] = result
     return out

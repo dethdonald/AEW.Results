@@ -293,6 +293,8 @@ def attach_logos(events: list[dict]):
                 ckey = max((k for k in cleaned if k not in WEEKLY_LOGO_KEYS and (sname == k.lower() or sname.startswith(k.lower() + " "))),
                            key=len, default=None)
             f = (cleaned.get(ckey) or {}).get("file") if ckey else None
+            if f and not (ROOT / "docs" / f).exists():
+                f = None
             if f:
                 e["logo"] = f
             else:

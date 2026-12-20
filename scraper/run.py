@@ -53,7 +53,7 @@ def save(p: Path, obj, compact=False):
 def commit(msg: str):
     if os.environ.get("COMMIT") != "1":
         return
-    subprocess.run(["git", "add", "docs/data", "data"], cwd=ROOT, check=True)
+    subprocess.run(["git", "add", "docs/data", "docs/img", "data"], cwd=ROOT, check=True)
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode == 0:
         log("no changes to commit")
         return
@@ -179,6 +179,9 @@ def update_logo_files(s, series: dict):
     wanted = {}
     for key in ("Dynamite", "Collision", "Rampage", "Dark", "Elevation", "Battle of the Belts"):
         urls = [u for u in ((shows.get(key) or {}).get("logo"), commons.get(key), weekly.get("Dark: Elevation" if key == "Elevation" else key)) if u]
+        prev = done.get(key) or {}
+        if not prev.get("file"):  # nothing usable yet: look for a logo file as well
+            urls += lg.wiki_logo_candidates(s, wiki.api, "Dark Elevation" if key == "Elevation" else key)
         if urls:
             wanted[key] = urls
     for key, url in series.items():
