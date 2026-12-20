@@ -459,3 +459,28 @@ details.card summary { cursor: pointer; color: var(--muted); font-size: 14px; pa
 .wx.wx-nyla { background: linear-gradient(180deg, #d6336c, #5e1230 60%, #0d0d0d); border-color: #d6336c; }
 .wx.wx-riho { background: linear-gradient(180deg, #ffd3e8, #ffb8d9 55%, #ffffff); border-color: #ffb8d9; }
 .wx.wx-riho .rn { color: #fff; }
+.wx.wx-dragon2 { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='14'%3E%3Cpath d='M0 14a10 10 0 0 1 20 0M-10 7a10 10 0 0 1 20 0M10 7a10 10 0 0 1 20 0' fill='none' stroke='%23000' stroke-opacity='.35' stroke-width='1.4'/%3E%3C/svg%3E") 0 0 / 20px 14px, linear-gradient(180deg, #3aa257, #174d27); border-color: #2f8a4a; }
+.wx.wx-camo { background: radial-gradient(28px 14px at 20% 30%, #4a4e30 98%, transparent) 0 0 / 70px 40px, radial-gradient(22px 12px at 70% 70%, #3a3524 98%, transparent) 0 0 / 60px 36px, radial-gradient(18px 10px at 45% 60%, #807a52 98%, transparent) 0 0 / 50px 30px, #6b7048; border-color: #8a8f60; }
+.wx.wx-davis { background: linear-gradient(180deg, #1f7a3e 0 70%, #e0b62c 70% 100%); border-color: #e0b62c; }
+.wx.wx-persephone { background: linear-gradient(180deg, #8e1420, #3a070d 60%, #0a0a0a); border-color: #8e1420; }
+.wx.wx-saraya { background: linear-gradient(180deg, #7a3fbf, #2a1245 60%, #0a0a0a); border-color: #7a3fbf; }
+.wx.wx-sky { background: linear-gradient(180deg, #1fb5a8, #0b3d39 60%, #0a0a0a); border-color: #1fb5a8; }
+/* Team looks */
+.wx.wx-t-ftr { background: linear-gradient(180deg, #e0b62c 0 22%, #1a1a1a 22% 100%); border-color: #c9a227; }
+.wx.wx-t-bucks { background: linear-gradient(115deg, #0d0d0d 0 60%, #8a6c12 60% 62%, #e0b62c 62% 100%); border-color: #e0b62c; }
+.wx.wx-t-acclaimed { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='26'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.16' stroke-width='1.3'%3E%3Ccircle cx='8' cy='18' r='3'/%3E%3Ccircle cx='16' cy='18' r='3'/%3E%3Cpath d='M10 16l8-11M14 16L6 5'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 30px 26px, linear-gradient(180deg, #7a4fb0, #3e2266); border-color: #7a4fb0; }
+.wx.wx-t-gunns { background: linear-gradient(180deg, #b3121f, #3d070b 60%, #0a0a0a); border-color: #b3121f; }
+.wx.wx-t-lucha { background: linear-gradient(180deg, #0d0d0d 0 45%, #c95a10 100%); border-color: #ff7a1a; }
+.wx.wx-t-hob { background: radial-gradient(80% 120% at 70% 60%, rgba(160,165,175,.35), transparent 70%), linear-gradient(180deg, #151515, #050505); border-color: #8a8d91; }
+.wx.wx-t-hurt { background: linear-gradient(180deg, #0d0d0d 0 40%, #6e7178 100%); border-color: #c0c4cc; }
+.wx.wx-t-brodido { background: linear-gradient(135deg, #c8102e 0 50%, #0d0d0d 50% 100%); border-color: #c8102e; }
+.wx.wx-t-sting { background: linear-gradient(100deg, #f0f0f0 0 30%, #0b0b0b 30% 38%, #f0f0f0 38% 46%, #0b0b0b 46% 100%); border-color: #bbb; }
+.wx.wx-t-pp { background: linear-gradient(90deg, #1fb5a8, #6a3fb0); border-color: #1fb5a8; }
+.wx.wx-t-harley { background: linear-gradient(180deg, #ffc2dc, #ffe68a); border-color: #ffb3d1; }
+.wx.wx-t-dd { background: linear-gradient(180deg, #a8102a, #3a050e 60%, #0a0a0a); border-color: #a8102a; }
+.wx.wx-t-windsor { background: linear-gradient(180deg, #23397a 0 60%, #ffffff 60% 66%, #c8102e 66% 100%); border-color: #23397a; }
+.wx.wx-t-jetspeed { background: linear-gradient(180deg, #6cc6ff 0 70%, #ffd43b 70% 100%); border-color: #6cc6ff; }
+.wx.wx-t-dogs { background: linear-gradient(180deg, #0d0d0d 0 55%, #8a0d18 100%); border-color: #b3121f; }
+.wx.wx-t-newlevel { background: linear-gradient(180deg, #f2c230 0 33%, #2a9d4a 33% 66%, #c8102e 66% 100%); border-color: #f2c230; }
+.wx.wx-t-keith { background: linear-gradient(180deg, #7d45c2, #3a1a66 65%, #b8901f 100%); border-color: #c9a227; }
+.wx.wx-t-harley .rn, .wx.wx-t-jetspeed .rn { color: #fff; }
