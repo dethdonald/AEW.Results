@@ -1,1 +1,23 @@
-{"events": {}}
+{
+ "events": {
+  "2026-12-19-aew-worlds-end-2026": {
+   "show": {
+    "name": "AEW Worlds End 2026",
+    "date": "2026-12-19",
+    "cat": "PPV",
+    "type": "Pay Per View",
+    "venue": "Target Center",
+    "loc": "Minneapolis, Minnesota"
+   },
+   "m": {
+    "kyle-fletcher|maxwell-jacob-friedman": {
+     "res": "W",
+     "w": "maxwell-jacob-friedman",
+     "method": null
+    }
+   },
+   "add": [],
+   "at": "2026-12-20T05:48:15.845Z"
+  }
+ }
+}
