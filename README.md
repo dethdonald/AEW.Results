@@ -1,6 +1,8 @@
-# AEW.Results
+# Elite Archive
 
-A phone-friendly site for AEW results: every Dynamite, Collision, Rampage and PPV, win/loss records,
+![Elite Archive](docs/img/brand/logo-light.svg)
+
+Elite Archive is a phone-friendly site for AEW results: every Dynamite, Collision, Rampage and PPV, win/loss records,
 head-to-head stats, announced cards for upcoming shows, and the AEW show schedule.
 
 **Site:** https://dethdonald.github.io/AEW.Results/ (once GitHub Pages is on — see below)
@@ -53,3 +55,7 @@ Tap **Moderator** at the bottom of any page and paste a fine-grained GitHub toke
 tonight's show gets a button on Home): tap who won, how, add surprise matches. Each tap commits
 `docs/data/overrides.json`; the site shows it within about a minute, and `rebuild.yml` folds it into
 records, feuds and title histories. Moderator calls win over every scraped source.
+
+## Brand
+
+The logo is vector, drawn by `scripts/make_logo.py` (lettering converted to outlines) into `docs/img/brand/`: `logo.svg` for dark backgrounds, `logo-light.svg` for light ones, `mark.svg` (EA monogram), `wordmark.svg` (header) and `icon.svg` plus PNG app icons.

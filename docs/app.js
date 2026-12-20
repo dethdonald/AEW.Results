@@ -1,4 +1,4 @@
-// AEW Results — static single-page app. Data comes from ./data (built by the scraper).
+// Elite Archive — static single-page app. Data comes from ./data (built by the scraper).
 const $app = document.getElementById('app');
 const D = { years: {}, wd: {} };
 window.D = D;  // used by a few inline handlers
@@ -1153,7 +1153,7 @@ async function modView() {
       <p class="small muted">It needs a GitHub key that can edit only this repo. Make one once:</p>
       <ol class="small">
         <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → new fine-grained token</a>.</li>
-        <li>Name it “AEW Results moderator” and pick an expiry.</li>
+        <li>Name it “Elite Archive moderator” and pick an expiry.</li>
         <li>Repository access: <b>Only select repositories</b> → <b>AEW.Results</b>.</li>
         <li>Permissions → Repository → <b>Contents: Read and write</b>. Nothing else.</li>
         <li>Generate, copy it, and paste it below. It's kept only in this browser.</li>

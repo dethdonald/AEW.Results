@@ -27,7 +27,8 @@ h3 { font-size: 15px; margin: 0; }
 .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between;
   padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px 10px; background: rgba(11,11,13,.92); backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line); }
-.brand { font-size: 22px; font-weight: 700; color: var(--gold); }
+.brand { display: flex; align-items: center; }
+.brand img { height: 34px; width: auto; display: block; }
 .brand span { color: var(--text); margin-left: 6px; font-weight: 500; }
 .search-btn { background: none; border: 0; color: var(--text); padding: 6px; }
 
