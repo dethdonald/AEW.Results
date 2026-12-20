@@ -979,10 +979,30 @@ async function ccView(_, q) {
   const who = (id, n) => `<a href="#/w/${esc(id)}">${esc(ccName(id, n))}</a>`;
   const mline = m => m.pending ? `${who(m.ids[0], m.names[0])} vs. ${who(m.ids[1], m.names[1])} <span class="muted">— not wrestled yet</span>` : m.draw ? `${who(m.ids[0], m.names[0])} drew with ${who(m.ids[1], m.names[1])}`
     : `${who(m.w, m.names[m.ids.indexOf(m.w)])} def. ${who(m.ids.find(i => i !== m.w), m.names[m.ids.findIndex(i => i !== m.w)])}${m.method ? ` <span class="muted">by ${esc(m.method)}</span>` : ''}`;
+  // the knockout stage: one row per match, winner on the left with a face each side
+  const brow = (m, stage) => {
+    if (!m) return '';
+    const [a, b] = m.w ? [m.w, m.ids.find(i => i !== m.w)] : m.ids;
+    const nmOf = id => m.names[m.ids.indexOf(id)];
+    const res = m.pending ? 'vs.' : m.draw ? 'drew' : 'def.';
+    return `<div class="ccb ${stage === 'Final' ? 'final' : ''}">
+      <div class="ccb-stage">${stage}</div>
+      <div class="ccb-m">
+        <a class="ccb-p ${m.w === a ? 'won' : ''}" href="#/w/${esc(a)}">${avatar(a, 'mini', false)}<span>${esc(ccName(a, nmOf(a)))}</span></a>
+        <span class="ccb-res">${res}</span>
+        <a class="ccb-p" href="#/w/${esc(b)}">${avatar(b, 'mini', false)}<span>${esc(ccName(b, nmOf(b)))}</span></a>
+      </div>
+      ${m.method ? `<div class="ccb-how">${esc(m.method.replace(/^./, c => c.toUpperCase()))}</div>` : m.pending ? '<div class="ccb-how">Not wrestled yet</div>' : ''}
+    </div>`;
+  };
+  const knockout = `${brow(y.final, 'Final')}${y.semis.map(m => brow(m, 'Semifinal')).join('')}`;
   const summary = y.winner
-    ? `<div class="card ccwin"><div class="faceset">${avatar(y.winner, 'face', false)}</div><div class="grow"><div class="kicker">${y.year} winner</div><h3>${who(y.winner)}</h3>
-        <div class="small">Final: ${mline(y.final)}</div>${y.semis.map(m => `<div class="small muted">Semifinal: ${mline(m)}</div>`).join('')}</div></div>`
-    : `<div class="card"><div class="kicker">${y.year} · in progress</div>${y.final ? `<div class="small">Final: ${mline(y.final)}</div>` : ''}${y.semis.length ? y.semis.map(m => `<div class="small muted">Semifinal: ${mline(m)}</div>`).join('') : '<div class="small muted">League stage. The top of each league goes through.</div>'}</div>`;
+    ? `<div class="card ccwin">
+        <div class="ccwin-top">${avatar(y.winner, 'face', false)}<div><div class="kicker">🏆 ${y.year} winner</div><h2>${who(y.winner)}</h2>
+          <div class="muted small">Continental Classic champion</div></div></div>
+        <div class="ccbracket">${knockout}</div></div>`
+    : `<div class="card ccwin"><div class="kicker">${y.year} · in progress</div>
+        ${knockout ? `<div class="ccbracket">${knockout}</div>` : '<div class="small muted">League stage. The top of each league goes through.</div>'}</div>`;
   const leagues = y.leagues.map(lg => {
     const col = LEAGUE_COLOR(lg.name);
     const pos = new Map((lg.order || []).map((id, i) => [id, i]));
