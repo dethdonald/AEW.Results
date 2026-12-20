@@ -1,0 +1,7 @@
+{
+  "_note": "Shows with no separate logo file: the logo is cut out of the poster. box = [left, top, right, bottom] as fractions of the image.",
+  "Grand Slam": {"url": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Grand_Slam_2024.jpg?width=500", "box": [0.13, 0.08, 0.87, 0.93]},
+  "Redemption": {"url": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Redemption_(2026)_poster.jpg?width=500", "box": [0.03, 0.57, 0.97, 0.75]},
+  "Summer Blockbuster": {"url": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_Summer_Blockbuster_promotional_poster.jpg?width=500", "box": [0.02, 0.05, 0.5, 0.48]},
+  "September to Remember": {"url": "https://en.wikipedia.org/wiki/Special:FilePath/AEW_September_to_Remember.jpg?width=500", "box": [0.0, 0.61, 0.52, 0.94]}
+}

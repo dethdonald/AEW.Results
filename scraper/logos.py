@@ -167,3 +167,47 @@ def wiki_logo_candidates(session, api, series: str) -> list[str]:
                 if u not in urls:
                     urls.append(u)
     return urls
+
+
+def crop_logo(data: bytes, box: list[float]) -> Image.Image:
+    """Cut a logo out of a poster. Transparent if the cut-out has a plain background, otherwise
+    kept as a badge with rounded corners."""
+    im = Image.open(io.BytesIO(data)).convert("RGBA")
+    w, h = im.size
+    im = im.crop((round(box[0] * w), round(box[1] * h), round(box[2] * w), round(box[3] * h)))
+    cleared = _clear_background(im)
+    if cleared is not None and cleared is not im:
+        bbox = cleared.getchannel("A").point(lambda a: 255 if a > 24 else 0).getbbox()
+        im = cleared.crop(bbox) if bbox else im
+    else:
+        from PIL import ImageDraw
+        mask = Image.new("L", im.size, 0)
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, im.width - 1, im.height - 1), radius=max(4, min(im.size) // 10), fill=255)
+        im.putalpha(mask)
+    scale = min(HEIGHT / im.height, MAX_W / im.width)
+    return im.resize((max(1, round(im.width * scale)), max(1, round(im.height * scale))), Image.LANCZOS)
+
+
+def process_crops(session, crops: dict, done: dict) -> dict:
+    OUT.mkdir(parents=True, exist_ok=True)
+    out = {}
+    for key, c in crops.items():
+        if key.startswith("_"):
+            continue
+        src = f"{c['url']}#crop={','.join(map(str, c['box']))}"
+        prev = done.get(key) or {}
+        if prev.get("src") == src and prev.get("file") and (OUT.parent.parent / prev["file"]).exists():
+            out[key] = prev
+            continue
+        try:
+            r = session.get(c["url"], timeout=30)
+            r.raise_for_status()
+            logo = crop_logo(r.content, c["box"])
+        except Exception as e:
+            print("crop failed:", key, e)
+            out[key] = {"src": src, "file": None, "v": VERSION}
+            continue
+        name = slugify(key)
+        logo.save(OUT / f"{name}.png", optimize=False)
+        out[key] = {"src": src, "file": f"img/logos/{name}.png", "v": VERSION, "cropped": True}
+    return out
