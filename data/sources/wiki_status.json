@@ -1,15 +1,21 @@
 {
- "Arn Anderson": {
-  "retired": "2000-05-16"
+ "AJ Styles": {
+  "retired": "2026-01-31"
  },
  "Andy Williams (guitarist)": {
   "died": "2026-09-05"
  },
+ "Bubba Ray Dudley": {
+  "retired": "2025-10-12"
+ },
+ "Arn Anderson": {
+  "retired": "2000-05-16"
+ },
  "Christopher Daniels": {
   "retired": "2025-01-18"
  },
- "Cima (wrestler)": {
-  "retired": "2027"
+ "B. J. Whitmer": {
+  "retired": "2017"
  },
  "Awesome Kong": {
   "retired": "2023"
@@ -29,14 +35,17 @@
  "FTW Championship": {
   "retired": "2024-09-25"
  },
- "Hiroshi Tanahashi": {
-  "retired": "2026-01-04"
+ "Cima (wrestler)": {
+  "retired": "2027"
+ },
+ "Donovan Morgan": {
+  "retired": "2006-06-30"
  },
  "Excalibur (wrestler)": {
   "retired": "2007"
  },
- "IWGP United States Heavyweight Championship": {
-  "retired": "2023-12-11"
+ "Jamie Noble": {
+  "retired": "2022-12-11"
  },
  "Jake Roberts": {
   "retired": "2018"
@@ -44,11 +53,26 @@
  "Jerry Lynn": {
   "retired": "2013-03-23"
  },
- "Kevin Von Erich": {
-  "retired": "2017-07-17"
+ "Homicide (wrestler)": {
+  "retired": "2025-03-20"
+ },
+ "Hiroshi Tanahashi": {
+  "retired": "2026-01-04"
+ },
+ "Jay Briscoe": {
+  "died": "2023-01-17"
  },
  "Jimmy Havoc": {
   "retired": "2021"
+ },
+ "IWGP United States Heavyweight Championship": {
+  "retired": "2023-12-11"
+ },
+ "Kevin Von Erich": {
+  "retired": "2017-07-17"
+ },
+ "Madison Rayne": {
+  "retired": "2026-01-01"
  },
  "Mick Foley": {
   "retired": "2012-01-29"
@@ -56,8 +80,11 @@
  "Mercedes Martinez": {
   "retired": "2026-08-27"
  },
- "Madison Rayne": {
-  "retired": "2026-01-01"
+ "Pac (wrestler)": {
+  "died": "2026-09-27"
+ },
+ "Michael Elgin": {
+  "retired": "2024-02-05"
  },
  "Ric Flair": {
   "retired": "2022-07-31"
@@ -65,8 +92,12 @@
  "Rico Constantino": {
   "retired": "2012"
  },
- "Pac (wrestler)": {
-  "died": "2026-09-27"
+ "Sabu (wrestler)": {
+  "died": "2025-05-11",
+  "retired": "2025-04-18"
+ },
+ "Ricky Reyes": {
+  "retired": "2023-03-17"
  },
  "Ruby Soho (wrestler)": {
   "retired": "2025"
@@ -80,11 +111,22 @@
  "Taz (wrestler)": {
   "retired": "2006-06-11"
  },
- "Sabu (wrestler)": {
-  "died": "2025-05-11",
-  "retired": "2025-04-18"
+ "Tony Mamaluke": {
+  "retired": "2018"
+ },
+ "Tony DeVito": {
+  "retired": "2025-12-27"
+ },
+ "Takeshi Morishima": {
+  "retired": "2015"
+ },
+ "T. K. O'Ryan": {
+  "retired": "2019-12-05"
  },
  "William Regal": {
   "retired": "2013"
+ },
+ "Trent Acid": {
+  "died": "2010-06-18"
  }
 }
