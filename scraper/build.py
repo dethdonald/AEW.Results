@@ -163,6 +163,29 @@ def title_of_match(m: dict) -> str | None:
     return None
 
 
+def check_reigns_against_results(titles: dict, events: list[dict], names: dict) -> list[str]:
+    """A reign that starts at a title match whose recorded winner is someone else (Wikipedia's champions
+    list updated early or wrongly, or a moderator call): the match result wins."""
+    fixed = []
+    won = defaultdict(list)  # (title, date) -> winning sides
+    for e in events:
+        for m in e["matches"]:
+            name = title_of_match(m)
+            if name and m["res"] == "W" and not m.get("inferred") and m["ids"] and m["ids"][0]:
+                won[(name, e["date"])].append((m["ids"][0], m["sides"][0]))
+    for name, reigns in titles.items():
+        for r in reigns:
+            if r.get("vacant") or not r.get("ids"):
+                continue
+            hits = won.get((name, r["date"]))
+            if hits and not any(set(r["ids"]) & set(ids) for ids, _ in hits):
+                ids, label = hits[-1]
+                fixed.append(f"{name} {r['date']}: {r['label']} -> {label}")
+                r["ids"], r["label"] = list(ids), re.sub(r"\s*\(c\)", "", label)
+                r["checked"] = "result"
+    return fixed
+
+
 def build_title_timelines(titles: dict, events: list[dict]) -> dict:
     """Per championship: every reign (Wikipedia) and every title match (results): who held it going in,
     who challenged, and whether it changed hands."""
@@ -372,6 +395,8 @@ def build_all():
     today = datetime.now(ET).date().isoformat()
     events, upcoming_cards, names, titles, announced = collect_events(today)
     moderation.apply(_load(ROOT / "docs" / "data" / "overrides.json", {}), events, upcoming_cards)
+    for line in check_reigns_against_results(titles, events, names):
+        print("title reign corrected from match result:", line)
     events.sort(key=lambda e: (e["date"], e["id"]))
     attach_posters(events)
     attach_posters(upcoming_cards)

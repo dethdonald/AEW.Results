@@ -317,3 +317,12 @@ def test_announced_card_from_results_article():
     (c,) = aew_parse.card_announcements(art, finder, {})
     assert c["date"] == "2027-01-01" and len(c["matches"]) == 3
     assert c["matches"][0]["ids"] == [["kyle-fletcher"], ["mjf"]] and c["matches"][0]["res"] == "U"
+
+
+def test_reign_follows_match_result():
+    from scraper.build import check_reigns_against_results
+    titles = {"AEW World Title": [{"label": "{kyle-fletcher}", "ids": ["kyle-fletcher"], "date": "2026-12-19", "vacant": False}]}
+    events = [{"date": "2026-12-19", "matches": [{"type": "AEW World Championship Ladder Match", "title": "AEW World Title", "res": "W",
+                                                  "sides": ["{mjf}", "{kyle-fletcher}"], "ids": [["mjf"], ["kyle-fletcher"]]}]}]
+    assert check_reigns_against_results(titles, events, {})
+    assert titles["AEW World Title"][0]["ids"] == ["mjf"]

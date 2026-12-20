@@ -376,6 +376,8 @@ def parse_title_history(text: str, slug_of, names: dict) -> list[dict]:
         get = lambda k: str(tpl.get(k).value) if tpl.has(k) else ""
         champ = _champion_wikitext(re.sub(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>", "", get("champion"), flags=re.S))
         d = _date_of(get("date"))
+        if not champ and re.match(r"(?i)\s*(vacated|vacant|deactivated)", get("type")):
+            champ = get("type").strip().capitalize()  # "| type = vacated" rows name no champion
         if not champ or not d:
             continue
         _CUR["teams"] = []
