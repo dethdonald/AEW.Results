@@ -37,10 +37,18 @@ const badge = id => {
 const pct = r => { const t = r[0] + r[1]; return t ? Math.round(100 * r[0] / t) : 0; };
 
 async function boot() {
-  const [index, w, up, roster, portraits, teams, status, feuds] = await Promise.all([j('data/index.json'), j('data/wrestlers.json'), tryJ('data/upcoming.json'), tryJ('data/roster.json'), tryJ('data/portraits.json'), tryJ('data/teams.json'), tryJ('data/status.json'), tryJ('data/feuds.json')]);
+  const [index, w, up, roster, portraits, teams, status, feuds, shows] = await Promise.all([j('data/index.json'), j('data/wrestlers.json'), tryJ('data/upcoming.json'), tryJ('data/roster.json'), tryJ('data/portraits.json'), tryJ('data/teams.json'), tryJ('data/status.json'), tryJ('data/feuds.json'), tryJ('data/shows.json')]);
   D.teams = teams || {};
   D.status = status || {};
   D.feuds = feuds || { wrestlers: [], teams: [] };
+  D.shows = shows || {};
+  // each weekly show's colours, sampled from its own artwork on AEW.com
+  const css = Object.entries(D.shows).map(([k, v]) => {
+    const [a, b] = v.colors || [];
+    return a ? `.chip.${k}{color:${a};border-color:${a}66}.titlecard.cat-${k}{border-color:${a}99;background:radial-gradient(120% 140% at 0% 0%, ${a}55 0%, #16161a 60%)}
+      .chips a.on.show-${k}{background:${a};border-color:${a};color:#111}.row .bar-${k}{background:${a}}` : '';
+  }).join('');
+  document.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`);
   window.D_teams = D.teams;
   D.index = index; D.w = w; D.up = up || { shows: [] };
   D.roster = Array.isArray(roster) ? { active: roster, former: [] } : (roster || { active: [], former: [] });
@@ -71,6 +79,7 @@ function route() {
   document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
   const view = { titles: titlesView, title: titleView, '': home, feuds: feudsView, shows, e: eventView, upcoming, roster, w: wrestler, t: teamView, h2h, search }[parts[0]] || home;
   clearInterval(D.timer);
+  $app.style.removeProperty('--accent');
   Promise.resolve(view(parts.slice(1), q)).catch(err => { $app.innerHTML = `<div class="empty">Couldn't load that.<br><span class="small">${esc(err.message)}</span></div>`; });
   window.scrollTo(0, 0);
 }
@@ -319,7 +328,8 @@ function home() {
   }
   html += `<h2>Latest results</h2>`;
   html += recent.map(e => `<a class="card" href="#/e/${e.id}">
-      ${e.p ? `<img class="thumb" src="${esc(e.p)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : logoImg(e.lg, 'cardlogo')}
+      ${e.p ? `<img class="thumb" src="${esc(e.p)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`
+        : D.shows[e.c]?.bg ? `<div class="thumb showthumb" style="background-image:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.55)),url('${esc(D.shows[e.c].bg)}')">${logoImg(D.shows[e.c].logo, 'thumblogo')}</div>` : logoImg(e.lg, 'cardlogo')}
       <div class="kicker">${fmtDate(e.d, { weekday: 1 })} ${chip(e.c)}</div>
       <h3 style="margin-top:4px">${esc(e.n)}</h3>
       ${e.me ? `<div class="muted small ellipsis">Main event: ${esc(e.me)}</div>` : ''}</a>`).join('') || '<div class="empty">No results yet — the first data run is still going.</div>';
@@ -338,7 +348,7 @@ function shows(_, q) {
   const link = (yy, cc) => `#/shows?y=${yy}&c=${encodeURIComponent(cc)}`;
   $app.innerHTML = `<h1>Results</h1>
     <div class="chips">${D.index.years.map(yy => `<a href="${link(yy, c)}" class="${yy === y ? 'on' : ''}">${yy}</a>`).join('')}</div>
-    <div class="chips">${CATS.map(cc => `<a href="${link(y, cc)}" class="${cc === c ? 'on' : ''}">${cc}</a>`).join('')}</div>
+    <div class="chips">${CATS.map(cc => `<a href="${link(y, cc)}" class="${cc === c ? 'on' : ''} show-${cc}">${cc}</a>`).join('')}</div>
     <div class="card">${list.map(e => `<a class="row" href="#/e/${e.id}">${dateBox(e.d)}<div class="grow">
       <div class="ellipsis">${esc(e.n)}</div><div class="muted small ellipsis">${chip(e.c)} ${esc(e.l || '')}</div></div>${logoImg(e.lg, 'rowlogo')}</a>`).join('') || '<div class="empty">No shows here.</div>'}</div>`;
 }
@@ -368,6 +378,8 @@ function matchHtml(m) {
 
 async function eventView([id]) {
   const e = await getEvent(id);
+  const acc = e?.accent || D.shows[e?.cat]?.colors?.[0];
+  if (acc) $app.style.setProperty('--accent', acc);
   if (!e) { $app.innerHTML = '<div class="empty">Show not found.</div>'; return; }
   $app.innerHTML = `${header(e)}
     ${e.upcoming ? `<h2>Announced card</h2>` : `<h2>Results</h2>`}
@@ -379,7 +391,7 @@ async function eventView([id]) {
 function header(e) {
   const meta = `<div class="kicker">${fmtDate(e.date, { weekday: 1 })} ${chip(e.cat)}</div>
     <h1>${esc(e.name)}</h1><div class="muted small">${esc([e.venue, e.loc].filter(Boolean).join(' · '))}</div>`;
-  if (!e.poster) return `<div class="titlecard cat-${esc(e.cat)}">${logoImg(e.logo, 'tc-logo')}<div class="tc-name">${esc(e.name.replace(/^AEW /, ''))}</div>
+  if (!e.poster) return `<div class="titlecard cat-${esc(e.cat)}${e.banner ? ' has-banner' : ''}" ${e.banner ? `style="background-image:linear-gradient(180deg, rgba(11,11,13,.25), rgba(11,11,13,.92)), url('${esc(e.banner)}')"` : ''}>${logoImg(e.logo, 'tc-logo')}<div class="tc-name">${esc(e.name.replace(/^AEW /, ''))}</div>
     <div class="tc-sub">${fmtDate(e.date, { weekday: 1 })} ${chip(e.cat)}</div><div class="tc-sub">${esc([e.venue, e.loc].filter(Boolean).join(' · '))}</div></div>`;
   if (e.poster) return `<div class="card hero"><img src="${esc(e.poster)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><div class="body">${meta}</div></div>`;
   return `<div class="titlecard cat-${esc(e.cat)}">${logoImg(e.logo, 'tc-logo')}<div class="tc-name">${esc(e.name.replace(/^AEW /, ''))}</div>

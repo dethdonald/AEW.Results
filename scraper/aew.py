@@ -212,3 +212,32 @@ def parse_aew_show_art(html: str) -> dict[str, str]:
                 small = [p.split()[0] for p in srcset.split(",") if p.strip().endswith(("768w", "992w"))]
                 out[title] = small[0] if small else src
     return out
+
+
+SHOW_PAGES = {"Dynamite": "/aew-dynamite", "Collision": "/aew-collision", "Rampage": "/aew-rampage"}
+
+
+def parse_aew_show_page(html: str, show: str) -> dict:
+    """A show's page (/aew-dynamite ...): its logo and background artwork, from the Nuxt data."""
+    import json
+    soup = BeautifulSoup(html, "lxml")
+    tag = soup.find("script", id="__NUXT_DATA__")
+    if not tag:
+        return {}
+    try:
+        raw = json.loads(tag.string or "")
+    except ValueError:
+        return {}
+    out = {}
+    for v in raw:
+        if isinstance(v, dict) and {"alt", "src"} <= v.keys():
+            alt = _devalue(raw, v["alt"]) or ""
+            img = _devalue(raw, v["src"]) and {"src": _devalue(raw, v["src"]),
+                                               "srcset": _devalue(raw, v["srcset"]) if "srcset" in v else None}
+            if not isinstance(alt, str) or not img:
+                continue
+            if "logo" not in out and re.search(r"(?i)logo", alt) and show.lower() in alt.lower():
+                out["logo"] = _pick(img, 600)
+            elif "bg" not in out and re.search(r"(?i)show page background", alt):
+                out["bg"] = _pick(img, 1200)
+    return out

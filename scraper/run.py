@@ -153,6 +153,38 @@ def update_aew_archive(s, listed: list[dict]):
     log(f"aew archive: {sum(1 for v in arch.values() if v)} event pages")
 
 
+def update_show_branding(s):
+    """Each weekly show's logo + background from its page on AEW.com, and accent colours taken from
+    that artwork (and from PPV posters), so pages can match the show's look."""
+    from . import colors
+    shows = load(SRC / "aew_show_pages.json", {})
+    for show, path in aew.SHOW_PAGES.items():
+        r = s.get(aew.AEW_BASE + path, timeout=60)
+        time.sleep(1)
+        if r.ok:
+            got = aew.parse_aew_show_page(r.text, show)
+            if got:
+                shows[show] = got
+    pal = load(SRC / "art_colors.json", {})
+    urls = [v for sh in shows.values() for v in (sh.get("bg"), sh.get("logo")) if v]
+    urls += [a["poster"] for a in load(SRC / "aew_event_archive.json", {}).values() if a and a.get("poster")]
+    for u in urls:
+        if u in pal:
+            continue
+        try:
+            img = s.get(u, timeout=60)
+            time.sleep(0.5)
+            if img.ok:
+                pal[u] = colors.accents(img.content)
+        except Exception as e:
+            log("colour sample failed:", u[:80], e)
+    for show, sh in shows.items():
+        sh["colors"] = (pal.get(sh.get("bg")) or []) + [c for c in pal.get(sh.get("logo"), []) if c not in (pal.get(sh.get("bg")) or [])]
+    save(SRC / "aew_show_pages.json", shows)
+    save(SRC / "art_colors.json", pal)
+    log("show branding: " + ", ".join(f"{k} {v.get('colors')}" for k, v in shows.items()))
+
+
 def update_aew(s):
     try:
         evs = aew.parse_aew_events(s.get(aew.AEW_BASE + "/events", timeout=60).text)
@@ -172,6 +204,7 @@ def update_aew(s):
         art = aew.parse_aew_show_art(s.get(aew.AEW_BASE + "/shows", timeout=60).text)
         if art:
             save(SRC / "aew_show_art.json", art)
+        update_show_branding(s)
     except Exception as e:
         log("AEW site fetch failed:", e)
 

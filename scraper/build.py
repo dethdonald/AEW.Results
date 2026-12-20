@@ -258,7 +258,21 @@ def attach_logos(events: list[dict]):
     """Show logo: AEW's own show art for Dynamite/Collision, otherwise a free logo from Wikimedia Commons."""
     art = _load(SRC / "aew_show_art.json", {})
     commons = _load(SRC / "logos_commons.json", {})
+    shows = _load(SRC / "aew_show_pages.json", {})
+    pal = _load(SRC / "art_colors.json", {})
     for e in events:
+        sh = shows.get(e["cat"]) or next((shows[k] for k in shows if k in e.get("name", "")), None)
+        if sh:  # weekly show: its own logo, banner and colours
+            if sh.get("logo"):
+                e["logo"] = sh["logo"]
+            if sh.get("bg"):
+                e["banner"] = sh["bg"]
+            if sh.get("colors"):
+                e["accent"] = sh["colors"][0]
+        if e.get("poster") and pal.get(e["poster"]):
+            e["accent"] = pal[e["poster"]][0]
+        if e.get("logo"):
+            continue
         key = e["cat"] if e["cat"] in wiki.SHOW_ARTICLES else re.sub(r"^AEW\s+|\s+\d{4}(:.*)?$", "", e["name"])
         logo = art.get(f"AEW {key}") if key in ("Dynamite", "Collision") else None
         logo = logo or commons.get(key)
@@ -290,7 +304,7 @@ def build_all():
     # ---- index of shows
     index = [{"id": e["id"], "n": e["name"], "d": e["date"], "c": e["cat"], "t": e.get("type"),
               "v": e.get("venue"), "l": e.get("loc"), "k": len(e["matches"]),
-              "me": match_line(e["matches"][-1], names) if e["matches"] else None, "p": e.get("poster"), "lg": e.get("logo")}
+              "me": match_line(e["matches"][-1], names) if e["matches"] else None, "p": e.get("poster"), "lg": e.get("logo"), "ac": e.get("accent")}
              for e in reversed(events)]
 
     # ---- wrestler records
@@ -415,6 +429,8 @@ def build_all():
                                         "reigns": sorted(rs, key=lambda x: x["date"], reverse=True)})
     for k, v in names.items():
         wrestlers.setdefault(k, [v, 0, 0, 0, None, None])
+    _save(DATA / "shows.json", {k: {x: v.get(x) for x in ("logo", "bg", "colors")}
+                                for k, v in _load(SRC / "aew_show_pages.json", {}).items()})
     _save(DATA / "titles.json", titles)
     _save(DATA / "title_timelines.json", build_title_timelines(titles, events))
 
