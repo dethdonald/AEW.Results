@@ -1,6 +1,6 @@
 # Elite Archive — what's saved
 
-*This page rebuilds itself every time the data updates. Last rebuilt **Dec 20, 2026 3:09 PM EST** · results data from **Dec 20, 2026 3:08 PM EST**.*
+*This page rebuilds itself every time the data updates. Last rebuilt **Dec 20, 2026 3:10 PM EST** · results data from **Dec 20, 2026 3:10 PM EST**.*
 
 **Open the app:** https://dethdonald.github.io/AEW.Results/
 
@@ -143,8 +143,8 @@ Counts only results that are known (auto-read ones included).
 | 3 | Matt Jackson | 53–36–0 | Darby Allin | 29 |
 | 4 | Darby Allin | 50–22–1 | Andrade El Idolo | 29 |
 | 5 | Orange Cassidy | 45–45–0 | Megan Bayne | 28 |
-| 6 | Adam Page | 42–27–0 | Matt Jackson | 28 |
-| 7 | Kyle Fletcher | 42–22–0 | Nick Jackson | 28 |
+| 6 | Kyle Fletcher | 42–22–0 | Matt Jackson | 28 |
+| 7 | Adam Page | 42–27–0 | Nick Jackson | 28 |
 | 8 | Kevin Knight | 38–30–0 | Orange Cassidy | 26 |
 | 9 | Claudio Castagnoli | 38–31–2 | Mike Bailey | 23 |
 | 10 | Will Ospreay | 37–13–0 | Tommaso Ciampa | 23 |
@@ -447,6 +447,7 @@ Automatic data updates: **55** in the last 7 days (latest Dec 20, 2026 2:42 PM E
 
 | Date | Change |
 |---|---|
+| Dec 20, 2026 | Use the supplied logos for Summer Blockbuster, September to Remember, Revolution and Redemption (data/logos/) |
 | Dec 20, 2026 | Add ARCHIVE.md: a readable guide to everything saved, rebuilt with every data update |
 | Dec 20, 2026 | Names: a lone first name no longer swallows a different wrestler (Cody Chhun/Devine aren't Cody Rhodes); possessive team prefixes; alias merges |
 | Dec 20, 2026 | World title 2022: Moxley's interim reign runs alongside Punk's; unification credited as a win over Punk; Penta name fix |
@@ -486,5 +487,4 @@ Automatic data updates: **55** in the last 7 days (latest Dec 20, 2026 2:42 PM E
 | Dec 19, 2026 | Continental Classic standings on show pages; CC logo; vacant title graphic; bigger PPV logos |
 | Dec 19, 2026 | Logos on upcoming PPV cards; Forbidden Door series name |
 | Dec 19, 2026 | PPV series logos from Wikipedia, reused for every year of the series |
-| Dec 19, 2026 | Live updates every 15 minutes during shows, following AEW's schedule |
 
