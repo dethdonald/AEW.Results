@@ -429,6 +429,47 @@ def parse_article(art: dict, names: Names, people: dict) -> dict | None:
     matches = unique
     if not matches:
         return None
+    venue, loc = location_of(blocks)
     return {"id": f"{d}-{slugify(name)}", "name": name, "date": d, "type": "TV-Show" if cat not in ("PPV", "Special") else (
-        "Pay Per View" if cat == "PPV" else None), "cat": cat, "venue": None, "loc": None, "matches": matches,
+        "Pay Per View" if cat == "PPV" else None), "cat": cat, "venue": venue, "loc": loc, "matches": matches,
         "src": "aew", "aew_url": art.get("url")}
+
+
+# ---------------------------------------------------------------- where the show was
+
+_VENUE = r"([A-Z0-9][\w.'’&–-]*(?:\s+(?:[A-Z0-9–-][\w.'’&–-]*|of|at|on|the|de|del|–|-)){0,8})"
+_PLACE = r"([A-Z][\w.'’-]*(?:\s[A-Z][\w.'’-]*){0,3},\s*(?:[A-Z]{2}\b|[A-Z][a-z]+(?:\s[A-Z][a-z]+)?))"
+LOC_PATTERNS = [
+    re.compile(r"(?:from|at|inside|in)\s+(?:the\s+)?(?:historic\s+|legendary\s+|iconic\s+|sold[- ]out\s+|famed\s+)?" + _VENUE + r"\s+in\s+" + _PLACE),
+]
+CITY_ONLY = [
+    re.compile(r"(?:live from|from|in)\s+" + _PLACE + r"(?=[\s!.,]| on )"),
+    re.compile(r"Recap Tonight (?:for|from)\s+([A-Z][\w.'’-]*(?:\s[A-Z][\w.'’-]*){0,2})(?=\s*¦|$)"),
+]
+AT_VENUE = re.compile(r"\bat the\s+" + _VENUE)
+NOT_VENUE = re.compile(r"(?i)^(aew|tbs|tnt|max|hbo|the network|double or nothing|all in|all out|full gear|revolution|"
+                       r"forbidden door|worlds end|wrestledream|dynasty|grand slam|collision|dynamite|rampage)\b")
+
+
+def location_of(blocks: list[list[str]]) -> tuple[str | None, str | None]:
+    """(venue, city) from the opening lines of a recap, e.g. 'broadcast live from the 1stBank Center in Broomfield, CO!'"""
+    text = " ¦ ".join(x for _, x in blocks[:10])  # keep block boundaries so a capture can't run into the next line
+    for pat in LOC_PATTERNS:
+        for m in pat.finditer(text):
+            venue, place = clean(m.group(1)), clean(m.group(2))
+            if not NOT_VENUE.search(venue) and len(venue) > 3:
+                return venue, place
+    city = None
+    for pat in CITY_ONLY:
+        m = pat.search(text)
+        if m and not NOT_VENUE.search(m.group(1)):
+            city = clean(m.group(1))
+            break
+    if city and re.search(r"\.\s|¦", city):
+        city = None
+    v = AT_VENUE.search(text)
+    venue = clean(v.group(1)) if v and not NOT_VENUE.search(v.group(1)) else None
+    if venue and not re.search(r"(?i)arena|center|centre|coliseum|garden|stadium|hall|ballroom|theat|pavilion|dome|"
+                                r"field|auditorium|place|forum|amphitheat|fieldhouse|building|club|park|colosseum", venue):
+        venue = None
+    return venue, city

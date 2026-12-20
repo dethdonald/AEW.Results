@@ -119,6 +119,23 @@ async function titlesView() {
   }).join('');
 }
 
+// one colour per champion, the same for every reign they have
+const CHAMP_COLORS = ['#e8b931', '#4fa3ff', '#ff6b6b', '#3ecf8e', '#c084fc', '#ff9f43', '#2dd4bf', '#f472b6', '#a3e635', '#60a5fa', '#fb7185', '#facc15', '#34d399', '#818cf8'];
+function champColors(reigns) {
+  const map = {}; let k = 0, prev = null;
+  for (const r of reigns) {
+    if (r.vacant) continue;
+    const key = (r.ids || []).slice().sort().join('+') || r.label;
+    if (!(key in map)) {
+      let c = CHAMP_COLORS[k++ % CHAMP_COLORS.length];
+      if (c === prev) c = CHAMP_COLORS[k++ % CHAMP_COLORS.length];
+      map[key] = c;
+    }
+    prev = map[key];
+  }
+  return r => r && !r.vacant ? map[(r.ids || []).slice().sort().join('+') || r.label] : '#555';
+}
+
 const RES = { retained: ['retained', 'Retained'], new: ['new', 'New champion'], won: ['new', 'Won vacant title'], auto: ['auto', 'Result auto-read'], draw: ['draw', 'Draw'], unknown: ['auto', 'Result not recorded'] };
 
 function defenseLine(m, r) {
@@ -159,30 +176,37 @@ async function titleView([key]) {
   });
   const laneH = 64, markTop = laneH + 34, H = markTop + Math.max(1, rows.length) * 34 + 10;
 
+  const colorOf = champColors(reigns);
+  const reignAt = (d, champ) => reigns.find(r => !r.vacant && champ.some(id => r.ids.includes(id)) && r.date <= d && d <= r.end2);
   const blocks = reigns.map((r, i) => {
     const l = x(r.date), w = Math.max(3, daysBetween(r.date, r.end2) * PX);
     const href = r.ids.length === 1 ? `#/w/${r.ids[0]}` : '';
-    return `<div class="reign ${r.vacant ? 'vacant' : i % 2 ? 'b' : 'a'}" style="left:${l}px;width:${w}px" ${href ? `onclick="location.hash='${href}'"` : ''}
+    const col = colorOf(r);
+    return `<div class="reign ${r.vacant ? 'vacant' : ''}" style="left:${l}px;width:${w}px;${r.vacant ? '' : `--c:${col}`}" ${href ? `onclick="location.hash='${href}'"` : ''}
       title="${esc(plain(r.label))}: ${esc(fmtDate(r.date))} – ${r.end ? esc(fmtDate(r.end)) : 'now'}">
       ${w > 46 && !r.vacant ? `<div class="rf">${holderFaces(r)}</div>` : ''}${w > 70 ? `<div class="rn">${esc(plain(r.label).replace(/\s*\(.*\)$/, ''))}</div>` : ''}</div>`;
   }).join('');
   const dots = marks.map(m => {
-    const who = (m.res === 'new' || m.res === 'won' ? m.winner : m.chall.flat())[0];
+    const changed = m.res === 'new' || m.res === 'won';
+    const who = (changed ? m.winner : m.chall.flat())[0];
+    // ring = colour of the champion involved: the one who defended, or for a title change the new champion
+    const ring = changed ? colorOf(reigns.find(r => !r.vacant && m.winner.some(id => r.ids.includes(id)) && r.date === m.date) || reignAt(m.date, m.winner))
+      : colorOf(reignAt(m.date, m.champ));
     const tip = `${m.sides.map(plain).join(' vs. ')} · ${m.event} · ${RES[m.res][1]}`;
-    return `<a class="tmark ${RES[m.res][0]}" style="left:${m.mx - 13}px;top:${markTop + m.row * 34}px" href="#/e/${m.e}" title="${esc(tip)}">
-      ${who ? avatar(who, 'mini', false) : '<span class="mini"><span>?</span></span>'}</a>`;
+    return `<a class="tmark ${RES[m.res][0]}" style="left:${m.mx - 13}px;top:${markTop + m.row * 34}px;--c:${ring || '#777'}" href="#/e/${m.e}" title="${esc(tip)}">
+      ${who ? avatar(who, 'mini', false) : '<span class="mini"><span>?</span></span>'}${changed ? '<span class="star">★</span>' : ''}</a>`;
   }).join('');
   const axis = years.map(y => `<div class="ytick" style="left:${x(y + '-01-01')}px">${y}</div>`).join('');
 
   // reign list (newest first) with each reign's title matches
   const list = reigns.slice().reverse().map(r => {
     const ms = t.matches.filter(m => m.date >= r.date && (r.end ? m.date <= r.end : true) && (r.vacant || m.champ.some(id => r.ids.includes(id)) || m.winner.some(id => r.ids.includes(id))));
-    return `<div class="card reigncard ${r.vacant ? 'vacant' : ''}"><div class="row" style="border:0;padding:0 0 6px">
+    return `<div class="card reigncard ${r.vacant ? 'vacant' : ''}" style="${r.vacant ? '' : `--c:${colorOf(r)}`}"><div class="row" style="border:0;padding:0 0 6px">
       <div class="faceset">${r.vacant ? '' : holderFaces(r)}</div><div class="grow">
       <div><b>${r.vacant ? esc(r.label) : label(r.label)}</b>${r.end ? '' : ' <span class="chip on-roster">Current</span>'}</div>
-      <div class="muted small">${fmtDate(r.date)} – ${r.end ? fmtDate(r.end) : 'now'} · ${daysBetween(r.date, r.end2)} days${r.event ? ' · ' + esc(r.event) : ''}</div></div>
+      <div class="muted small">${fmtDate(r.date)} – ${r.end ? fmtDate(r.end) : 'now'} · ${daysBetween(r.date, r.end2)} day${daysBetween(r.date, r.end2) === 1 ? '' : 's'}${r.event ? ' · ' + esc(r.event) : ''}</div></div>
       ${r.n && !r.vacant ? `<span class="muted small">#${esc(r.n)}</span>` : ''}</div>
-      ${ms.map(m => `<a class="row defense" href="#/e/${m.e}"><span class="dot ${RES[m.res][0]}"></span><div class="grow">
+      ${ms.map(m => `<a class="row defense" href="#/e/${m.e}"><span class="dot ${RES[m.res][0]}">${m.res === 'new' || m.res === 'won' ? '★' : m.res === 'retained' ? '✓' : ''}</span><div class="grow">
         <div class="small">${defenseLine(m, r)}</div>
         <div class="muted small">${fmtDate(m.date)} · ${esc(m.event)} · ${RES[m.res][1]}</div></div></a>`).join('') || '<div class="muted small">No title matches on record.</div>'}</div>`;
   }).join('');
@@ -193,7 +217,7 @@ async function titleView([key]) {
       <div class="stat"><b>${longest ? daysBetween(longest.date, longest.end2) : 0}</b><span>Longest (days)</span></div><div class="stat"><b>${mostK ? mostK[1] : 0}</b><span>Most reigns</span></div></div>
     <div class="muted small">Longest: ${longest ? label(longest.label) : '—'} · Most reigns: ${mostK ? label(mostK[0]) : '—'}</div>
     <h2>Timeline</h2>
-    <div class="legend small"><span class="dot retained"></span>retained <span class="dot new"></span>new champion <span class="dot auto"></span>auto-read / unknown</div>
+    <div class="legend small">Each champion has their own colour. Under the reigns, every title match shows the challenger, ringed in the colour of the champion they faced. <span class="star inline">★</span> = new champion (their face is shown). Dashed = result not confirmed.</div>
     <div class="tl" id="tl"><div class="tl-in" style="width:${W}px;height:${H}px">${axis}${blocks}${dots}</div></div>
     <div class="muted small">Scroll sideways through the title's history. Top: each reign. Below: every title match, showing the challenger. Tap one to open it.</div>
     <h2>Reigns</h2>${list}`;
@@ -356,17 +380,47 @@ function home() {
   $app.innerHTML = html;
 }
 
+const REGIONS = { AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware',
+  DC: 'Washington DC', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky',
+  LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana',
+  NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota',
+  OH: 'Ohio', OK: 'Oklahoma', OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee',
+  TX: 'Texas', UT: 'Utah', VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming',
+  ON: 'Ontario', QC: 'Quebec', BC: 'British Columbia', AB: 'Alberta', MB: 'Manitoba', SK: 'Saskatchewan', NS: 'Nova Scotia', NB: 'New Brunswick' };
+const ABBR = Object.fromEntries(Object.entries(REGIONS).map(([k, v]) => [v.toLowerCase(), k]));
+// "Philadelphia, PA" also matches "Pennsylvania", and "Chicago, Illinois" also matches "IL"
+function placeText(e) {
+  const raw = [e.v, e.l].filter(Boolean).join(' ');
+  const extra = [];
+  for (const m of raw.matchAll(/,\s*([A-Z]{2})\b/g)) if (REGIONS[m[1]]) extra.push(REGIONS[m[1]]);
+  for (const [full, ab] of Object.entries(ABBR)) if (raw.toLowerCase().includes(full)) extra.push(ab);
+  return (raw + ' ' + extra.join(' ')).toLowerCase();
+}
+function locMatch(e, q) {
+  const hay = placeText(e);
+  return q.toLowerCase().split(/[\s,]+/).filter(Boolean).every(w => w.length === 2 ? new RegExp(`\\b${w}\\b`).test(hay) : hay.includes(w));
+}
+
 function shows(_, q) {
   const y = q.y || D.index.years[0];
   const c = q.c || 'All';
   const keep = e => c === 'All' || (c === 'Other' ? !['PPV', 'Dynamite', 'Collision', 'Rampage', 'Special'].includes(e.c) : e.c === c);
-  const list = D.index.events.filter(e => e.d.startsWith(y) && keep(e));
-  const link = (yy, cc) => `#/shows?y=${yy}&c=${encodeURIComponent(cc)}`;
+  const lq = (q.loc || '').trim();
+  const list = D.index.events.filter(e => (lq ? locMatch(e, lq) : e.d.startsWith(y)) && keep(e));
+  const link = (yy, cc) => `#/shows?y=${yy}&c=${encodeURIComponent(cc)}${lq ? '&loc=' + encodeURIComponent(lq) : ''}`;
+  const places = lq ? [...new Set(list.map(e => e.v).filter(Boolean))].slice(0, 5) : [];
   $app.innerHTML = `<h1>Results</h1>
-    <div class="chips">${D.index.years.map(yy => `<a href="${link(yy, c)}" class="${yy === y ? 'on' : ''}">${yy}</a>`).join('')}</div>
+    <form id="locf" class="locsearch"><input class="search" id="locq" placeholder="Search a city, venue or state…" value="${esc(lq)}" enterkeyhint="search">
+      ${lq ? `<a class="btn" href="#/shows?y=${y}&c=${encodeURIComponent(c)}">Clear</a>` : ''}</form>
+    ${lq ? `<div class="muted small">${list.length} show${list.length === 1 ? '' : 's'} matching “${esc(lq)}”${places.length ? ' · venues: ' + places.map(esc).join(', ') : ''}</div>` : `<div class="chips">${D.index.years.map(yy => `<a href="${link(yy, c)}" class="${yy === y ? 'on' : ''}">${yy}</a>`).join('')}</div>`}
     <div class="chips">${CATS.map(cc => `<a href="${link(y, cc)}" class="${cc === c ? 'on' : ''} show-${cc}">${cc}</a>`).join('')}</div>
-    <div class="card">${list.map(e => `<a class="row" href="#/e/${e.id}">${dateBox(e.d)}<div class="grow">
-      <div class="ellipsis">${esc(e.n)}</div><div class="muted small ellipsis">${chip(e.c)} ${esc(e.l || '')}</div></div>${logoImg(e.lg, 'rowlogo')}</a>`).join('') || '<div class="empty">No shows here.</div>'}</div>`;
+    <div class="card">${list.slice(0, 400).map(e => `<a class="row" href="#/e/${e.id}">${dateBox(e.d)}<div class="grow">
+      <div class="ellipsis">${esc(e.n)}</div><div class="muted small ellipsis">${chip(e.c)} ${esc([lq ? e.v : null, e.l].filter(Boolean).join(', ') || '')}${lq ? ' · ' + e.d.slice(0, 4) : ''}</div></div>${logoImg(e.lg, 'rowlogo')}</a>`).join('') || '<div class="empty">No shows here.</div>'}</div>`;
+  document.getElementById('locf').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const v = document.getElementById('locq').value.trim();
+    location.hash = v ? `#/shows?c=${encodeURIComponent(c)}&loc=${encodeURIComponent(v)}` : `#/shows?y=${y}&c=${encodeURIComponent(c)}`;
+  });
 }
 
 function faces(m) {
@@ -404,11 +458,17 @@ async function eventView([id]) {
     <div class="foot">${sourceLink(e)}</div>`;
 }
 
+function placeLink(e) {
+  const city = (e.loc || '').split(',')[0].trim();
+  const txt = esc([e.venue, e.loc].filter(Boolean).join(' · '));
+  return city ? `<a class="placelink" href="#/shows?loc=${encodeURIComponent(city)}" title="Every show in ${esc(city)}">📍 ${txt}</a>` : txt;
+}
+
 function header(e) {
   const meta = `<div class="kicker">${fmtDate(e.date, { weekday: 1 })} ${chip(e.cat)}</div>
-    <h1>${esc(e.name)}</h1><div class="muted small">${esc([e.venue, e.loc].filter(Boolean).join(' · '))}</div>`;
+    <h1>${esc(e.name)}</h1><div class="muted small">${placeLink(e)}</div>`;
   if (!e.poster) return `<div class="titlecard cat-${esc(e.cat)}${e.banner ? ' has-banner' : ''}" ${e.banner ? `style="background-image:linear-gradient(180deg, rgba(11,11,13,.25), rgba(11,11,13,.92)), url('${esc(e.banner)}')"` : ''}>${logoImg(e.logo, 'tc-logo')}<div class="tc-name">${esc(e.name.replace(/^AEW /, ''))}</div>
-    <div class="tc-sub">${fmtDate(e.date, { weekday: 1 })} ${chip(e.cat)}</div><div class="tc-sub">${esc([e.venue, e.loc].filter(Boolean).join(' · '))}</div></div>`;
+    <div class="tc-sub">${fmtDate(e.date, { weekday: 1 })} ${chip(e.cat)}</div><div class="tc-sub">${placeLink(e)}</div></div>`;
   if (e.poster) return `<div class="card hero"><img src="${esc(e.poster)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><div class="body">${meta}</div></div>`;
   return `<div class="titlecard cat-${esc(e.cat)}">${logoImg(e.logo, 'tc-logo')}<div class="tc-name">${esc(e.name.replace(/^AEW /, ''))}</div>
     <div class="tc-sub">${fmtDate(e.date)}${e.loc ? ' · ' + esc(e.loc) : ''}</div></div>${meta}`;

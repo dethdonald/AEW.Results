@@ -205,3 +205,12 @@ def test_aew_article_headings_and_prose():
     assert ms[1]["ids"] == [["jon-moxley"], ["mike-bailey"]] and "Continental Classic" in ms[1]["type"]
     assert ms[2]["ids"][0] == ["toni-storm"] and ms[2]["inferred"]
     assert ms[3]["ids"][0] == ["cm-punk"] and ms[3]["title"] == "AEW World Title" and ms[3].get("tc")
+
+
+def test_recap_locations():
+    from scraper.aew_parse import location_of
+    assert location_of([["b", "Tonight’s episode of AEW DYNAMITE was broadcast live from the UW – Milwaukee Panther Arena in Milwaukee, WI!"]]) \
+        == ("UW – Milwaukee Panther Arena", "Milwaukee, WI")
+    assert location_of([["p", "Tonight’s episode was broadcast live from the 1stBank Center in Broomfield, CO!"]]) == ("1stBank Center", "Broomfield, CO")
+    assert location_of([["p", "The LIVE 3-HOUR SPECIAL AEW Dynamite and Collision from Portland, Maine, on TBS was great!"]])[1] == "Portland, Maine"
+    assert location_of([["p", "Nothing about places here."]]) == (None, None)
