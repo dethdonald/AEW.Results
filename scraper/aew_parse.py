@@ -17,10 +17,10 @@ MONTHS = {m: i for i, m in enumerate(
 WEEKLY = [("dynamite", "Dynamite"), ("collision", "Collision"), ("rampage", "Rampage"),
           ("battle of the belts", "Battle of the Belts")]
 PPV_NAMES = ["Double or Nothing", "All Out", "Full Gear", "Revolution", "All In", "Forbidden Door", "WrestleDream",
-             "Worlds End", "Dynasty", "Grand Slam", "Fight for the Fallen", "Fyter Fest", "Blood & Guts",
+             "Worlds End", "Dynasty", "Redemption", "Wrestle Dynasty", "Grand Slam", "Fight for the Fallen", "Fyter Fest", "Blood & Guts",
              "Winter Is Coming", "Holiday Bash", "New Year's Smash", "Beach Break", "Battle of the Belts"]
 PPV_ONLY = {"Double or Nothing", "All Out", "Full Gear", "Revolution", "All In", "Forbidden Door", "WrestleDream",
-            "Worlds End", "Dynasty"}
+            "Worlds End", "Dynasty", "Redemption", "Wrestle Dynasty"}
 
 HEAD_TAGS = {"h2", "h3", "h4", "h5", "b"}
 WIN_WORDS = re.compile(
@@ -57,6 +57,7 @@ def title_date(title: str, published: str) -> str | None:
 def show_of(title: str) -> tuple[str, str]:
     """-> (event name, category)"""
     t = re.sub(r"(?i)\s*(?:[-–—:,]\s*)?(?:full\s+)?results?\b.*$", "", title).strip(" :-–—")
+    t = re.sub(r"(?i)\s*(?:[-–—:,]\s*)?(?:show\s+)?recap\b.*$", "", t).strip(" :-–—,")  # "Show Recap, Match Results"
     t = re.sub(r"(?i)^aew\s*:?\s+", "", t)
     low = t.lower()
     weekly = [label for key, label in WEEKLY if key in low]

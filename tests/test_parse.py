@@ -276,3 +276,9 @@ def test_series_logo_names():
     assert wiki.series_name("AEW x NJPW Forbidden Door") == "Forbidden Door"
     assert wiki._infobox_file('{{Infobox\n| image = <div style="x">[[File:All In logo.png|250px]]</div>\n}}') == "All_In_logo.png"
     assert wiki._infobox_file("{{Infobox\n| image = AEW Full Gear logo.png\n| caption = x\n}}") == "AEW_Full_Gear_logo.png"
+
+
+def test_show_names_from_recap_titles():
+    from scraper.aew_parse import show_of
+    assert show_of("A Tribute to PAC: Show Recap, Match Results") == ("AEW A Tribute to PAC", "Special")
+    assert show_of("AEW Redemption Results: July 26, 2026 – Kenny Omega Retains")[1] == "PPV"

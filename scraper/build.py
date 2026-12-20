@@ -5,7 +5,7 @@ import json
 import re
 import shutil
 from collections import Counter, defaultdict
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -81,6 +81,15 @@ def collect_events(today: str):
     aew_people: dict[str, str] = {}
     wiki_dates = {(e["date"], e["cat"]) for e in wevents if e["matches"]}
     aew_events = []
+    wiki_series = {(e["date"], wiki.series_name(e["name"]).lower()) for e in wevents if e["matches"]}
+    # recaps that don't say which weekly show they were ("A Tribute to PAC: Show Recap"): the same
+    # night's preview article usually does ("AEW Dynamite Preview: A Tribute to PAC")
+    previews = {}
+    for a_ in _load(SRC / "aew_articles_index.json", {}).values():
+        if re.search(r"(?i)\bpreview\b", a_["title"]):
+            nm, c_ = aew_parse.show_of(re.sub(r"(?i)\s*preview\b.*?(?=:|$)", "", a_["title"]))
+            if c_ not in ("Special", "PPV"):
+                previews.setdefault(a_["date"], []).append((a_["title"].lower(), nm, c_))
     for path in sorted((SRC / "aew_articles").glob("*.json")):
         art = json.loads(path.read_text(encoding="utf-8"))
         ev = aew_parse.parse_article(art, finder, aew_people)
@@ -88,6 +97,16 @@ def collect_events(today: str):
             continue
         if ev["cat"] == "PPV" and any(d == ev["date"] for d, _ in wiki_dates):
             continue  # Wikipedia's PPV tables are more detailed
+        if (ev["date"], wiki.series_name(ev["name"]).lower()) in wiki_series:
+            continue  # the same show is already in from Wikipedia
+        if ev["cat"] == "Special":
+            key = re.sub(r"^aew\s+", "", ev["name"].lower())
+            hit = next((p_ for d_ in (ev["date"], (date.fromisoformat(ev["date"]) - timedelta(days=1)).isoformat())
+                        for p_ in previews.get(d_, []) if key and key in p_[0]), None)
+            if hit:
+                ev["cat"] = hit[2]
+                ev["name"] = f"AEW {hit[2]}: {ev['name'][4:] if ev['name'].startswith('AEW ') else ev['name']}"
+                ev["id"] = f"{ev['date']}-{slugify(ev['name'])}"
         aew_events.append(ev)
     for k, v in aew_people.items():
         names.setdefault(k, v)
