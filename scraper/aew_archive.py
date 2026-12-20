@@ -45,7 +45,9 @@ def list_articles(session, known: dict, log=print) -> dict:
             k = str(a["id"])
             if k not in out:
                 new += 1
-            out[k] = {"title": clean(a["title"]), "date": (a.get("published_at") or "")[:10], "url": a["permalink"]}
+            out[k] = {**out.get(k, {}), "title": clean(a["title"]), "date": (a.get("published_at") or "")[:10],
+                      "url": a["permalink"], "at": a.get("published_at") or "",
+                      "desc": clean(a.get("short_description") or a.get("meta_description") or "")}
         last = j.get("meta", {}).get("last_page", page)
         log(f"aew articles page {page}/{last}: {new} new")
         if page >= last or (known and new == 0):
@@ -115,3 +117,26 @@ def fetch_missing(session, index: dict, log=print, limit: int | None = None) -> 
         if n % 25 == 0:
             log(f"  fetched {n}/{len(todo)}")
     return len(todo)
+
+
+def add_news_images(session, index: dict, n: int = 15, log=print) -> int:
+    """The newest articles' lead photos (for the home page's news strip): og:image, else the first figure."""
+    newest = sorted(index.items(), key=lambda kv: (kv[1].get("at") or kv[1].get("date") or "", int(kv[0])), reverse=True)[:n]
+    got = 0
+    for k, a in newest:
+        if a.get("img") is not None:
+            continue
+        try:
+            html = _get(session, a["url"]).text
+        except Exception as e:  # a missing photo shouldn't stop the update
+            log("news image failed:", a["url"], e)
+            continue
+        soup = BeautifulSoup(html, "lxml")
+        meta = soup.select_one('meta[property="og:image"], meta[name="twitter:image"]')
+        img = meta.get("content") if meta else None
+        if not img:
+            fig = soup.select_one(".single-page figure img, main figure img")
+            img = fig and (fig.get("src") or fig.get("data-src"))
+        a["img"] = img or ""
+        got += 1
+    return got

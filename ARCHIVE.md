@@ -1,6 +1,6 @@
 # Elite Archive — what's saved
 
-*This page rebuilds itself every time the data updates. Last rebuilt **Dec 20, 2026 3:12 PM EST** · results data from **Dec 20, 2026 3:12 PM EST**.*
+*This page rebuilds itself every time the data updates. Last rebuilt **Dec 20, 2026 4:06 PM EST** · results data from **Dec 20, 2026 4:06 PM EST**.*
 
 **Open the app:** https://dethdonald.github.io/AEW.Results/
 
@@ -443,10 +443,12 @@ Matches where the recap never clearly says who won. These can be set in moderato
 
 ## Change log
 
-Automatic data updates: **56** in the last 7 days (latest Dec 20, 2026 3:10 PM EST).
+Automatic data updates: **57** in the last 7 days (latest Dec 20, 2026 3:12 PM EST).
 
 | Date | Change |
 |---|---|
+| Dec 20, 2026 | Zero Hour shown inside its PPV's page (own section, old links redirect); X post falls back cleanly when X won't show it; no title badge on matches for a future title shot |
+| Dec 20, 2026 | Landing page: next show, its announced matches, AEW's latest X post, coming up, latest results, then hot feuds |
 | Dec 20, 2026 | Use the supplied logos for Summer Blockbuster, September to Remember, Revolution and Redemption (data/logos/) |
 | Dec 20, 2026 | Add ARCHIVE.md: a readable guide to everything saved, rebuilt with every data update |
 | Dec 20, 2026 | Names: a lone first name no longer swallows a different wrestler (Cody Chhun/Devine aren't Cody Rhodes); possessive team prefixes; alias merges |
@@ -485,6 +487,4 @@ Automatic data updates: **56** in the last 7 days (latest Dec 20, 2026 3:10 PM E
 | Dec 19, 2026 | Logos: accept transparent artwork, save the cleaned files, retry rejected ones |
 | Dec 19, 2026 | Clean, transparent, same-size show logos; reject posters |
 | Dec 19, 2026 | Continental Classic standings on show pages; CC logo; vacant title graphic; bigger PPV logos |
-| Dec 19, 2026 | Logos on upcoming PPV cards; Forbidden Door series name |
-| Dec 19, 2026 | PPV series logos from Wikipedia, reused for every year of the series |
 

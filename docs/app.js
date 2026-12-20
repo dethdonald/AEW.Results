@@ -471,10 +471,9 @@ function home() {
   if (modToken() && liveShows().length) {
     html += `<div class="card modcall"><div class="kicker">Moderator</div>${liveShows().map(x => `<a class="btn gold" href="#/e/${esc(x.id)}?edit=1">✎ ${esc(x.name)}</a>`).join('')}</div>`;
   }
-  // AEW's latest post on X (X's own embed; a plain link if it can't load)
-  html += `<h2>Latest from @AEW</h2><div class="card xpost" id="xpost">
-      <a class="twitter-timeline" data-theme="dark" data-chrome="noheader nofooter noborders transparent" data-tweet-limit="1" data-dnt="true" href="https://twitter.com/AEW?ref_src=twsrc%5Etfw">Loading @AEW's latest post…</a>
-      <a class="btn" href="https://x.com/AEW" target="_blank" rel="noopener">Open @AEW on X</a></div>`;
+  // latest news from AEW.com, three at a time
+  html += `<div class="newshead"><h2>Latest news</h2><div class="newsnav"><button class="btn" id="newsprev" aria-label="Previous news">‹</button><button class="btn" id="newsnext" aria-label="Next news">Next ›</button></div></div>
+    <div class="newsstrip" id="newsstrip"><div class="muted small">Loading AEW news…</div></div>`;
   if (up.length > 1) {
     html += `<h2>Coming up</h2><div class="card">` + up.slice(1, 6).map(s => `<a class="row" href="#/upcoming">${dateBox(s.date)}<div class="grow"><div class="ellipsis">${esc(showTitle(s))}</div><div class="muted small ellipsis">${esc(s.aew?.[0]?.city || s.cards[0]?.loc || '')}</div></div></a>`).join('') + `<a class="row muted small" href="#/upcoming">Full schedule →</a></div>`;
   }
@@ -491,25 +490,26 @@ function home() {
   }
   html += footer();
   $app.innerHTML = html;
-  loadXEmbed();
+  loadNews();
 }
 
-function loadXEmbed() {
-  const box = document.getElementById('xpost');
+async function loadNews() {
+  const box = document.getElementById('newsstrip');
   if (!box) return;
-  const done = () => { const f = box.querySelector('iframe'); if (f && f.getBoundingClientRect().height >= 80) box.classList.add('loaded'); };
-  const run = () => window.twttr?.widgets?.load(box).then(done).catch(() => {});
-  if (window.twttr?.widgets) run();
-  else if (!document.getElementById('x-widgets')) {
-    const sc = document.createElement('script');
-    sc.id = 'x-widgets'; sc.async = true; sc.src = 'https://platform.twitter.com/widgets.js';
-    sc.onload = () => window.twttr?.ready ? window.twttr.ready(run) : run();
-    document.head.appendChild(sc);
-  } else setTimeout(run, 800);
-  setTimeout(() => {
-    const f = box.querySelector('iframe');
-    if (!f || f.getBoundingClientRect().height < 80) box.classList.add('failed');  // X shows nothing to signed-out visitors
-  }, 8000);
+  const news = D.news ||= await tryJ('data/news.json');
+  if (!news?.length) { box.innerHTML = `<a class="btn" href="https://www.allelitewrestling.com/news" target="_blank" rel="noopener">AEW news on AEW.com</a>`; return; }
+  box.innerHTML = news.map(n => `<a class="newscard" href="${esc(n.u)}" target="_blank" rel="noopener" title="${esc(n.s || n.t)}">
+      <div class="newsimg">${n.img ? `<img src="${esc(n.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>
+      <div class="newsdate">${fmtDate(n.d)}</div><div class="newstitle">${esc(n.t)}</div></a>`).join('')
+    + `<a class="newscard more" href="https://www.allelitewrestling.com/news" target="_blank" rel="noopener"><div class="newstitle">All news on AEW.com →</div></a>`;
+  const step = dir => {
+    const card = box.querySelector('.newscard');
+    const w = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(box).columnGap || 10) : box.clientWidth / 3;
+    const atEnd = box.scrollLeft + box.clientWidth >= box.scrollWidth - 4;
+    box.scrollTo({ left: dir > 0 && atEnd ? 0 : box.scrollLeft + dir * w, behavior: 'smooth' });  // Next wraps back to the start
+  };
+  document.getElementById('newsnext').onclick = () => step(1);
+  document.getElementById('newsprev').onclick = () => step(-1);
 }
 
 const REGIONS = { AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware',

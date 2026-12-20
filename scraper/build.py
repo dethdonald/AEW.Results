@@ -1087,6 +1087,12 @@ def build_all():
             del status[k]
     _save(DATA / "status.json", {k: v for k, v in status.items() if k in wrestlers})
 
+    # ---- latest AEW.com news for the home page strip
+    art = _load(SRC / "aew_articles_index.json", {})
+    newest = sorted(art.items(), key=lambda kv: (kv[1].get("at") or kv[1].get("date") or "", int(kv[0])), reverse=True)[:15]
+    _save(DATA / "news.json", [{"t": a["title"], "d": a.get("date"), "u": a["url"], "img": a.get("img") or "",
+                                "s": a.get("desc") or ""} for _, a in newest])
+
     # ---- the readable guide to all of it (ARCHIVE.md)
     try:
         from . import report

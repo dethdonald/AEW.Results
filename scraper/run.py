@@ -296,6 +296,10 @@ def update_aew(s):
 def update_aew_articles(s):
     """AEW's official results articles: the article list, then any results article we don't have yet."""
     index = aew_archive.list_articles(s, load(aew_archive.INDEX, {}), log=log)
+    try:
+        aew_archive.add_news_images(s, index, log=log)
+    except Exception as e:
+        log("news images failed:", e)
     save(aew_archive.INDEX, index, compact=True)
     n = aew_archive.fetch_missing(s, index, log=log)
     log(f"aew articles: {sum(aew_archive.is_results(a) for a in index.values())} results articles, {n} newly fetched")
