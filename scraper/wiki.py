@@ -643,10 +643,23 @@ def _cc_match_line(line: str, slug_of) -> dict | None:
     if len(people) < 2:
         return None
     a, b = people[0], people[1]
-    draw = bool(re.search(r"(?i)\bdraw\b|time limit", line)) and "defeated" not in line
+    won = "defeated" in line
+    draw = not won and bool(re.search(r"(?i)\bdraw\b|time limit", line))
     method = re.search(r"defeated .*? by (.+?)(?:\{\{|<ref|$)", _strip(line.replace("[[", "").replace("]]", "")))
-    return {"w": None if draw else slug_of(*a), "ids": [slug_of(*a), slug_of(*b)], "names": [a[1], b[1]], "draw": draw,
-            "method": method.group(1).strip().rstrip(".") if method and not draw else None}
+    out = {"w": slug_of(*a) if won else None, "ids": [slug_of(*a), slug_of(*b)], "names": [a[1], b[1]], "draw": draw,
+           "method": method.group(1).strip().rstrip(".") if method and won else None}
+    if not won and not draw:
+        out["pending"] = True  # announced, not wrestled yet
+    return out
+
+
+def _plain(c: str) -> str:
+    return clean(mwp.parse(_strip(c)).strip_code())
+
+
+def _link_id(c: str, slug_of) -> str | None:
+    m = re.search(r"\[\[([^|\]]+)(?:\|([^\]]+))?\]\]", c)
+    return slug_of(m.group(1).strip(), (m.group(2) or m.group(1)).strip()) if m else None
 
 
 def parse_continental_classic(text: str, slug_of) -> dict | None:
@@ -690,19 +703,20 @@ def parse_continental_classic(text: str, slug_of) -> dict | None:
     for row in grid:
         heads = [c for k, c in row if k == "!"]
         if heads and "league" in heads[0].lower() and len(heads) > 2:
-            name = _strip(heads[0])
-            cur = {"cols": [_strip(h) for h in heads[1:]], "rows": []}
+            name = _plain(heads[0])
+            cur = {"cols": [_plain(h) for h in heads[1:]], "col_ids": [_link_id(h, slug_of) for h in heads[1:]], "rows": []}
             by_league[name] = cur
             continue
         if cur is None or not row or row[0][0] != "!":
             continue
-        short = _strip(row[0][1])
+        short = _plain(row[0][1])
+        short_id = _link_id(row[0][1], slug_of)
         cells = []
         for k, c in row[1:]:
             t = re.search(r"\((\d{1,2}:\d{2})\)", c)
-            who = _strip(re.split(r"<br\s*/?>", c)[0]) if not re.search(r"\{\{\s*n/?a", c, re.I) else "—"
+            who = _plain(re.split(r"<br\s*/?>", c)[0]) if not re.search(r"\{\{\s*n/?a", c, re.I) else "—"
             cells.append({"who": who, "t": t.group(1) if t else None})
-        cur["rows"].append({"short": short, "cells": cells})
+        cur["rows"].append({"short": short, "id": short_id, "cells": cells})
 
     def match_short(short: str, pool: list[dict]) -> dict | None:
         s = ascii_fold(short).lower().strip()
@@ -718,13 +732,14 @@ def parse_continental_classic(text: str, slug_of) -> dict | None:
         if not g:
             continue
         pool = lg["rows"]
-        cols = [match_short(c, pool) or match_short(c, everyone) for c in g["cols"]]
+        by_id = {p["id"]: p for p in everyone}
+        cols = [by_id.get(i) or match_short(c, pool) or match_short(c, everyone) for c, i in zip(g["cols"], g["col_ids"])]
         lg["cols"] = [p["id"] if p else None for p in cols]
         lg["short"] = g["cols"]
         lg["grid"] = []
         lg["order"] = []
         for r in g["rows"]:
-            me = match_short(r["short"], pool) or match_short(r["short"], everyone)
+            me = by_id.get(r["id"]) or match_short(r["short"], pool) or match_short(r["short"], everyone)
             line = []
             for ci, cell in enumerate(r["cells"][:len(cols)]):
                 who, opp = cell["who"], cols[ci]
@@ -744,11 +759,11 @@ def parse_continental_classic(text: str, slug_of) -> dict | None:
                 me["rec"] = [sum(1 for c in line if c and c["r"] == x) for x in ("W", "L", "D")]
 
     # semifinals and final from the match list
-    stages = {"silver": "semi", "orange": "final"}
+    stages = {"silver": "semi", "orange": "final", "gold": "final"}
     out_stages = {"semi": [], "final": []}
     lines = text.split("\n")
     for i, line in enumerate(lines):
-        m = re.search(r"background:\s*(silver|orange)\b", line)
+        m = re.search(r"background:\s*(silver|orange|gold)\b", line)
         if not m or "|+" in line or "Legend" in line:
             continue
         nxt = next((l for l in lines[i + 1:i + 3] if "[[" in l and ("defeated" in l or " vs" in l or "draw" in l.lower())), None)
