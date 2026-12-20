@@ -816,14 +816,15 @@ async function ccView(_, q) {
   const yrs = cc.years.map(x => x.year).sort();
   const allRows = cc.all.slice(0, 60).map(a => `<tr><th><a href="#/w/${esc(a.id)}">${avatar(a.id, 'mini', false)}<span>${esc(ccName(a.id, a.name))}</span></a></th>
       ${yrs.map(yy => `<td class="${a.years[yy] == null ? 'none' : ''}${cc.years.find(x => x.year === yy)?.winner === a.id ? ' won' : ''}">${a.years[yy] ?? '·'}</td>`).join('')}
-      <td class="ptscol">${a.total}</td><td class="small">${a.wins ? '🏆'.repeat(a.wins) : a.best && a.best !== 'League' ? esc(a.best) : ''}</td></tr>`).join('');
+      <td class="ptscol">${a.total}</td><td class="small">${a.wins ? '🏆'.repeat(a.wins) : { Final: 'F', Semifinal: 'SF', Qualified: 'Q' }[a.best] || ''}</td></tr>`).join('');
   $app.innerHTML = `${cc.logo ? `<div class="cchead"><img src="${esc(cc.logo)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div>` : ''}<h1>Continental Classic</h1>
     <div class="chips">${cc.years.map(x => `<a href="#/cc?y=${x.year}" class="${x.year === y.year ? 'on' : ''}">${x.year}</a>`).join('')}</div>
     ${summary}
     <div class="muted small">Round robin in two leagues: 3 points for a win, 1 for a draw. Grid reads across: the row wrestler's result against each column. <span class="cckey W">W</span> win <span class="cckey L">L</span> loss <span class="cckey D">D</span> draw (20-minute time limit).</div>
     ${leagues}
     <h2>Points over the years</h2>
-    <div class="ccgrid ccall"><table><tr><th>Wrestler</th>${yrs.map(yy => `<th>${yy}</th>`).join('')}<th>Total</th><th>Best</th></tr>${allRows}</table></div>
+    <div class="ccgrid ccall"><table><tr><th>Wrestler</th>${yrs.map(yy => `<th>${yy}</th>`).join('')}<th>Tot</th><th>Best</th></tr>${allRows}</table></div>
+    <div class="muted small">Best: 🏆 won · F reached the final · SF semifinal · Q qualified from the league</div>
     <div class="foot"><a href="https://en.wikipedia.org/wiki/${encodeURIComponent(y.page.replace(/ /g, '_'))}" target="_blank" rel="noopener">${esc(y.page)} on Wikipedia</a></div>`;
 }
 

@@ -263,3 +263,29 @@ body.noscroll { overflow: hidden; }
 .cclogo { width: 64px; height: 44px; object-fit: contain; flex: none; }
 .cchead { text-align: center; margin: 6px 0 -4px; }
 .cchead img { max-width: 220px; max-height: 90px; object-fit: contain; }
+
+/* Continental Classic grids fit the screen: fixed layout, compact cells */
+.ccgrid { overflow: visible; }
+.ccgrid table { width: 100%; table-layout: fixed; border-spacing: 2px; }
+.ccgrid th, .ccgrid td { padding: 0; }
+.ccgrid th .mini { width: 24px; height: 24px; border-width: 1px; }
+.ccgrid th .mini span { font-size: 9px; }
+.ccgrid th div { font-size: 9px; max-width: none; line-height: 1.2; margin-top: 2px; }
+.ccgrid th.corner { width: 13%; font-size: 11px; text-align: left; }
+.ccgrid th.rowh { position: static; background: none; text-align: center; white-space: normal; }
+.ccgrid th.rowh .mini { margin: 0 auto; display: flex; }
+.ccgrid th.rowh span:not(.mini span) { display: block; font-size: 9px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 2px; }
+.ccgrid td { min-width: 0; height: 38px; border-radius: 6px; }
+.ccgrid td b { font-size: 12px; line-height: 1.1; }
+.ccgrid td small { display: block; font-size: 8.5px; letter-spacing: -.2px; }
+.ccgrid td.ptscol, .ccgrid th:last-child { width: 9%; }
+.ccgrid td.ptscol { font-size: 13px; }
+/* points over the years */
+.ccall table { table-layout: fixed; }
+.ccall th:first-child { width: 36%; position: static; background: none; }
+.ccall th:first-child a { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.ccall th:first-child a span:last-child { font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ccall th:first-child .mini { width: 22px; height: 22px; flex: none; }
+.ccall td { height: 30px; font-size: 13px; min-width: 0; }
+.ccall td.small { font-size: 11px; }
+.ccall th { font-size: 10px; }
