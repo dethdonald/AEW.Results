@@ -132,11 +132,22 @@ async function titlesView() {
 const CHAMP_COLORS = ['#e8b931', '#4fa3ff', '#ff6b6b', '#3ecf8e', '#c084fc', '#ff9f43', '#2dd4bf', '#f472b6', '#a3e635', '#60a5fa', '#fb7185', '#facc15', '#34d399', '#818cf8'];
 // wrestlers' own colours, matched to their gear and entrances (c = colour, pat = a CSS pattern class)
 const WRESTLER_STYLE = {
-  'kyle-fletcher': { c: '#ff4fa3' },
-  'will-ospreay': { c: '#2ecc71' },
-  'maxwell-jacob-friedman': { c: '#c8a16e', pat: 'tanplaid' },
-  'jon-moxley': { c: '#c0141c', pat: 'bloody' },
+  'kyle-fletcher': { c: '#ff4fa3' }, 'will-ospreay': { c: '#2ecc71' }, 'orange-cassidy': { c: '#ff8c1a' }, 'willow-nightingale': { c: '#ffd43b' },
+  'maxwell-jacob-friedman': { c: '#c8a16e', pat: 'mjf' }, 'jon-moxley': { c: '#c0141c', pat: 'moxley', drip: true },
+  'darby-allin': { c: '#e6e6e6', pat: 'darby' }, 'kazuchika-okada': { c: '#e6b93a', pat: 'okada' }, 'mercedes-mone': { c: '#d4af37', pat: 'mercedes' },
+  'swerve-strickland': { c: '#8f4fd1', pat: 'swerve' }, 'queen-aminata': { c: '#e2b93b', pat: 'aminata' }, 'ilja-dragunov': { c: '#a31515', pat: 'dragunov' },
+  'kenny-omega': { c: '#2b7bff', pat: 'omega' }, 'adam-page': { c: '#d01c35', pat: 'hangman' }, 'toni-storm': { c: '#bdbdbd', pat: 'toni' },
+  'samoa-joe': { c: '#c0141c', pat: 'samoajoe' }, 'kris-statlander': { c: '#b57cff', pat: 'statlander' }, 'thunder-rosa': { c: '#f5a623', pat: 'rosa' },
+  'thekla': { c: '#39ff6a', pat: 'thekla' }, 'rey-fenix': { c: '#ff6a1a', pat: 'fenix' }, 'chris-jericho': { c: '#e8c96a', pat: 'jericho' },
+  'cm-punk': { c: '#dddddd', pat: 'punk' }, 'britt-baker': { c: '#9fe3cf', pat: 'britt' }, 'jade-cargill': { c: '#d4af37', pat: 'jade' },
+  'julia-hart': { c: '#9b59ff', pat: 'julia' }, 'jamie-hayter': { c: '#e0a526', pat: 'hayter' }, 'kevin-knight': { c: '#5ec8ff', pat: 'knight' },
+  'wardlow': { c: '#9aa0a6', pat: 'wardlow' }, 'hikaru-shida': { c: '#c0141c', pat: 'shida' }, 'sammy-guevara': { c: '#e0242a', pat: 'sammy' },
+  'konosuke-takeshita': { c: '#d42a33', pat: 'takeshita' }, 'eddie-kingston': { c: '#a8402e', pat: 'kingston' }, 'christian-cage': { c: '#c9cbd1', pat: 'christian' },
+  'edge': { c: '#c0141c', pat: 'copeland' }, 'cody-rhodes': { c: '#c8102e', pat: 'cody' },
 };
+const wxClass = st => st?.pat ? `wx wx-${st.pat}` : '';
+const DRIPS = '<i class="drip d1"></i><i class="drip d2"></i><i class="drip d3"></i><i class="drip d4"></i>';
+const wxBand = id => { const st = WRESTLER_STYLE[id]; return st ? `<div class="wxband wx ${st.pat ? 'wx-' + st.pat : ''}" style="--c:${st.c}">${st.drip ? DRIPS : ''}</div><div class="wxshade"></div>` : ''; };
 const styleOf = r => r && !r.vacant ? (r.ids || []).map(id => WRESTLER_STYLE[id]).find(Boolean) : null;
 function champColors(reigns) {
   const map = {}; let k = 0, prev = null;
@@ -201,10 +212,10 @@ async function titleView([key]) {
   const blocks = reigns.map((r, i) => {
     const l = x(r.date), w = Math.max(3, daysBetween(r.date, r.end2) * PX);
     const href = r.ids.length === 1 ? `#/w/${r.ids[0]}` : '';
-    const col = colorOf(r), pat = styleOf(r)?.pat;
- return `<div class="reign ${r.vacant ? 'vacant' : ''} ${pat || ''}" style="left:${l}px;width:${w}px;${r.vacant ? '' : `--c:${col}`}" ${href ? `onclick="location.hash='${href}'"` : ''}
+    const col = colorOf(r), st = styleOf(r), pat = st?.pat;
+ return `<div class="reign ${r.vacant ? 'vacant' : ''} ${wxClass(st)}" style="left:${l}px;width:${w}px;${r.vacant ? '' : `--c:${col}`}" ${href ? `onclick="location.hash='${href}'"` : ''}
       title="${esc(plain(r.label))}: ${esc(fmtDate(r.date))} – ${r.end ? esc(fmtDate(r.end)) : 'now'}">
-      ${pat === 'bloody' ? '<i class="drip d1"></i><i class="drip d2"></i><i class="drip d3"></i><i class="drip d4"></i>' : ''}
+      ${st?.drip ? DRIPS : ''}
       ${w > 46 ? `<div class="rf">${r.vacant ? vacantFace() : holderFaces(r)}</div>` : ''}${w > 70 ? `<div class="rn">${esc(plain(r.label).replace(/\s*\(.*\)$/, ''))}</div>` : ''}</div>`;
   }).join('');
   const dots = marks.map(m => {
@@ -222,7 +233,7 @@ async function titleView([key]) {
   // reign list (newest first) with each reign's title matches
   const list = reigns.slice().reverse().map(r => {
     const ms = t.matches.filter(m => m.date >= r.date && (r.end ? m.date <= r.end : true) && (r.vacant || m.champ.some(id => r.ids.includes(id)) || m.winner.some(id => r.ids.includes(id))));
- return `<div class="card reigncard ${r.vacant ? 'vacant' : ''} ${styleOf(r)?.pat ? 'stripe-' + styleOf(r).pat : ''}" style="${r.vacant ? '' : `--c:${colorOf(r)}`}"><div class="row" style="border:0;padding:0 0 6px">
+ return `<div class="card reigncard ${r.vacant ? 'vacant' : ''} ${styleOf(r)?.pat === 'mjf' ? 'stripe-tanplaid' : styleOf(r)?.pat === 'moxley' ? 'stripe-bloody' : ''}" style="${r.vacant ? '' : `--c:${colorOf(r)}`}"><div class="row" style="border:0;padding:0 0 6px">
       <div class="faceset">${r.vacant ? vacantFace() : holderFaces(r)}</div><div class="grow">
       <div><b>${r.vacant ? esc(r.label) : label(r.label)}</b>${r.end ? '' : ' <span class="chip on-roster">Current</span>'}</div>
       <div class="muted small">${fmtDate(r.date)} – ${r.end ? fmtDate(r.end) : 'now'} · ${daysBetween(r.date, r.end2)} day${daysBetween(r.date, r.end2) === 1 ? '' : 's'}${r.event ? ' · ' + esc(r.event) : ''}</div></div>
@@ -692,7 +703,7 @@ async function wrestler([id, sub], q = {}) {
   const legacy = st.died ? `<span class="chip rip">R.I.P.</span> <span class="muted small">Passed away ${st.died.length > 4 ? fmtDate(st.died) : st.died}</span><br>`
     : st.retired ? `<span class="chip retired">Retired</span> <span class="muted small">${st.retired.length > 4 ? fmtDate(st.retired) : st.retired}</span><br>` : '';
   const status = legacy + (st.died ? '' : mem ? `<span class="chip on-roster">Active roster${mem.role && !['Men', 'Women', 'Wrestlers'].includes(mem.role) ? ' · ' + esc(mem.role.replace(/s$/, '')) : ''}</span>` : `<span class="chip">Inactive</span>${last ? ` <span class="muted small">last AEW match ${fmtDate(last)}</span>` : ''}`);
-  let html = `<div class="profile">${img}<div><h1>${esc(nm)}</h1>${mem?.sub ? `<div class="kicker">${esc(mem.sub)}</div>` : ''}<div style="margin:4px 0">${status}</div>
+  let html = `<div class="profile ${WRESTLER_STYLE[id] ? 'haswx' : ''}">${wxBand(id)}${img}<div><h1>${esc(nm)}</h1>${mem?.sub ? `<div class="kicker">${esc(mem.sub)}</div>` : ''}<div style="margin:4px 0">${status}</div>
       <div class="muted small">${a[0] + a[1] ? pct(a) + '% win rate' : (w.managed ? 'Manager' : '')}</div></div></div>
     ${profTabs(id, 'profile')}
     ${(w.music || []).find(t => t.kind === 'entrance') ? (t => `<div class="card themeline"><div class="row theme"><div class="tnote">🎵</div><div class="grow"><div class="kicker">Entrance theme</div><b>${esc(t.song)}</b>${t.team ? ` <span class="muted small">with ${esc(t.team)}</span>` : ''}</div><button class="btn gold" onclick="D.playTheme(this,'${esc(t.yt)}')">▶ Play</button></div><a class="small" href="#/w/${esc(id)}/timeline?s=themes">All themes</a></div>`)((w.music || []).find(t => t.kind === 'entrance')) : ''}
@@ -814,7 +825,7 @@ async function wrestlerTimeline(id, q = {}) {
   const [w, cc] = await Promise.all([wdetail(id), D.cc ||= tryJ('data/cc.json')]);
   D.cc = await cc;
   const nm = name(id);
-  const head = `<div class="profile mini-profile">${avatar(id, 'face', false)}<div><h1>${esc(nm)}</h1><div class="muted small">Everything in AEW, left to right · scroll sideways</div></div></div>${profTabs(id, 'timeline')}`;
+  const head = `<div class="profile mini-profile ${WRESTLER_STYLE[id] ? 'haswx' : ''}">${wxBand(id)}${avatar(id, 'face', false)}<div><h1>${esc(nm)}</h1><div class="muted small">Everything in AEW, left to right · scroll sideways</div></div></div>${profTabs(id, 'timeline')}`;
   if (!w?.tl?.length) { $app.innerHTML = head + '<div class="empty">No AEW matches on record yet.</div>'; return; }
   const tl = w.tl, today = todayIso();
   const active = !!D.member[id];
@@ -863,7 +874,8 @@ async function wrestlerTimeline(id, q = {}) {
   const rs = (w.reigns || []).map(r => ({ ...r, x0: X(r.date), x1: Math.max(X(r.end || today), X(r.date) + 8) }));
   if (rs.length) {
     const rows = packRows(rs, 2);
-    lane('Titles', 8 + rows * 30, rs.map(r => `<a class="tbar title" href="#/title/${tkey(r.title)}" style="left:${r.x0}px;width:${r.x1 - r.x0}px;top:${4 + r.row * 30}px;--c:${TITLE_HUES[r.title] || '#e8b931'}" title="${esc(`${r.title} · ${fmtDate(r.date)} – ${r.end ? fmtDate(r.end) : 'now'}${r.with ? ' · ' + plain(r.with) : ''}`)}"><span>★ ${esc(shortTitle(r.title))}${r.n ? ` <small>#${esc(r.n)}</small>` : ''}</span></a>`).join(''));
+    const me = WRESTLER_STYLE[id];
+    lane('Titles', 8 + rows * 30, rs.map(r => `<a class="tbar title ${wxClass(me)}" href="#/title/${tkey(r.title)}" style="left:${r.x0}px;width:${r.x1 - r.x0}px;top:${4 + r.row * 30}px;--c:${me?.c || TITLE_HUES[r.title] || '#e8b931'}" title="${esc(`${r.title} · ${fmtDate(r.date)} – ${r.end ? fmtDate(r.end) : 'now'}${r.with ? ' · ' + plain(r.with) : ''}`)}"><span>★ ${esc(shortTitle(r.title))}${r.n ? ` <small>#${esc(r.n)}</small>` : ''}</span></a>`).join(''));
   }
 
   // matches
