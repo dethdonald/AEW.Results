@@ -461,12 +461,22 @@ function home() {
       ${a?.start_utc ? `<div class="countdown" id="cd">${countdown(a.start_utc)}</div>` : ''}</div></a>`;
     if (a?.start_utc) D.timer = setInterval(() => { const el = document.getElementById('cd'); if (el) el.textContent = countdown(a.start_utc); }, 30e3);
   }
+  // what's announced for the next show, right under it
+  if (next) {
+    const cardsHtml = next.cards.filter(c => !c.done).map(c => D.ov.events[c.id] ? applyOv({ ...c, date: next.date }, D.ov.events[c.id]) : c)
+      .filter(c => (c.matches || []).length).map(c => (next.cards.length > 1 ? `<div class="kicker">${esc(c.name)}</div>` : '') + c.matches.map(matchHtml).join('')).join('')
+      || (next.aew || []).filter(x => x.card?.length).map(x => ((next.aew || []).length > 1 ? `<div class="kicker">${esc(x.name)}</div>` : '') + x.card.map(matchHtml).join('')).join('');
+    html += `<h2>Announced for ${esc(showTitle(next).replace(/^AEW /, ''))}</h2><div class="card">${cardsHtml || '<div class="muted small">No matches announced yet.</div>'}</div>`;
+  }
   if (modToken() && liveShows().length) {
     html += `<div class="card modcall"><div class="kicker">Moderator</div>${liveShows().map(x => `<a class="btn gold" href="#/e/${esc(x.id)}?edit=1">✎ ${esc(x.name)}</a>`).join('')}</div>`;
   }
-  if (D.feuds.wrestlers.length) {
-    html += `<h2>Hot feuds</h2>` + D.feuds.wrestlers.slice(0, 3).map(f => feudCard(f, false)).join('')
-      + (D.feuds.teams[0] ? feudCard(D.feuds.teams[0], true) : '') + `<a class="btn" href="#/feuds">All feuds</a>`;
+  // AEW's latest post on X (X's own embed; a plain link if it can't load)
+  html += `<h2>Latest from @AEW</h2><div class="card xpost" id="xpost">
+      <a class="twitter-timeline" data-theme="dark" data-chrome="noheader nofooter noborders transparent" data-tweet-limit="1" data-dnt="true" href="https://twitter.com/AEW?ref_src=twsrc%5Etfw">Loading @AEW's latest post…</a>
+      <a class="btn" href="https://x.com/AEW" target="_blank" rel="noopener">Open @AEW on X</a></div>`;
+  if (up.length > 1) {
+    html += `<h2>Coming up</h2><div class="card">` + up.slice(1, 6).map(s => `<a class="row" href="#/upcoming">${dateBox(s.date)}<div class="grow"><div class="ellipsis">${esc(showTitle(s))}</div><div class="muted small ellipsis">${esc(s.aew?.[0]?.city || s.cards[0]?.loc || '')}</div></div></a>`).join('') + `<a class="row muted small" href="#/upcoming">Full schedule →</a></div>`;
   }
   html += `<h2>Latest results</h2>`;
   html += recent.map(e => `<a class="card" href="#/e/${e.id}">
@@ -475,11 +485,28 @@ function home() {
       <div class="kicker">${fmtDate(e.d, { weekday: 1 })} ${chip(e.c)}</div>
       <h3 style="margin-top:4px">${esc(e.n)}</h3>
       ${e.me ? `<div class="muted small ellipsis">Main event: ${esc(e.me)}</div>` : ''}</a>`).join('') || '<div class="empty">No results yet — the first data run is still going.</div>';
-  if (up.length > 1) {
-    html += `<h2>Coming up</h2><div class="card">` + up.slice(1, 6).map(s => `<a class="row" href="#/upcoming">${dateBox(s.date)}<div class="grow"><div class="ellipsis">${esc(showTitle(s))}</div><div class="muted small ellipsis">${esc(s.aew?.[0]?.city || s.cards[0]?.loc || '')}</div></div></a>`).join('') + `</div>`;
+  if (D.feuds.wrestlers.length) {
+    html += `<h2>Hot feuds</h2>` + D.feuds.wrestlers.slice(0, 3).map(f => feudCard(f, false)).join('')
+      + (D.feuds.teams[0] ? feudCard(D.feuds.teams[0], true) : '') + `<a class="btn" href="#/feuds">All feuds</a>`;
   }
   html += footer();
   $app.innerHTML = html;
+  loadXEmbed();
+}
+
+function loadXEmbed() {
+  const box = document.getElementById('xpost');
+  if (!box) return;
+  const done = () => box.querySelector('iframe') && box.classList.add('loaded');
+  const run = () => window.twttr?.widgets?.load(box).then(done).catch(() => {});
+  if (window.twttr?.widgets) run();
+  else if (!document.getElementById('x-widgets')) {
+    const sc = document.createElement('script');
+    sc.id = 'x-widgets'; sc.async = true; sc.src = 'https://platform.twitter.com/widgets.js';
+    sc.onload = () => window.twttr?.ready ? window.twttr.ready(run) : run();
+    document.head.appendChild(sc);
+  } else setTimeout(run, 800);
+  setTimeout(() => { if (!box.querySelector('iframe')) box.classList.add('failed'); }, 10000);
 }
 
 const REGIONS = { AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware',

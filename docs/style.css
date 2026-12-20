@@ -484,3 +484,10 @@ details.card summary { cursor: pointer; color: var(--muted); font-size: 14px; pa
 .wx.wx-t-newlevel { background: linear-gradient(180deg, #f2c230 0 33%, #2a9d4a 33% 66%, #c8102e 66% 100%); border-color: #f2c230; }
 .wx.wx-t-keith { background: linear-gradient(180deg, #7d45c2, #3a1a66 65%, #b8901f 100%); border-color: #c9a227; }
 .wx.wx-t-harley .rn, .wx.wx-t-jetspeed .rn { color: #fff; }
+/* landing page: AEW's latest post on X */
+.xpost { min-height: 64px; }
+.xpost .twitter-timeline:not(iframe) { display: block; color: var(--muted, #999); font-size: 14px; margin-bottom: 8px; }
+.xpost iframe { width: 100% !important; max-width: 100% !important; color-scheme: normal; }
+.xpost.loaded > .btn { margin-top: 8px; }
+.xpost.failed .twitter-timeline { display: none; }
+.xpost.failed::before { content: "X didn't load the post here (it can block embeds or need you to be signed in)."; display: block; color: var(--muted, #999); font-size: 13px; margin-bottom: 8px; }
