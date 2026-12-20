@@ -82,9 +82,9 @@ function route() {
   const [path, qs] = h.split('?');
   const parts = path.split('/');
   const q = Object.fromEntries(new URLSearchParams(qs || ''));
-  const tab = { mod: 'home', titles: 'titles', title: 'titles', '': 'home', feuds: 'home', shows: 'shows', e: 'shows', upcoming: 'upcoming', roster: 'roster', w: 'roster', t: 'roster', h2h: 'roster', search: 'roster' }[parts[0]] || 'home';
+  const tab = { cc: 'titles', mod: 'home', titles: 'titles', title: 'titles', '': 'home', feuds: 'home', shows: 'shows', e: 'shows', upcoming: 'upcoming', roster: 'roster', w: 'roster', t: 'roster', h2h: 'roster', search: 'roster' }[parts[0]] || 'home';
   document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
-  const view = { mod: modView, titles: titlesView, title: titleView, '': home, feuds: feudsView, shows, e: eventView, upcoming, roster, w: wrestler, t: teamView, h2h, search }[parts[0]] || home;
+  const view = { cc: ccView, mod: modView, titles: titlesView, title: titleView, '': home, feuds: feudsView, shows, e: eventView, upcoming, roster, w: wrestler, t: teamView, h2h, search }[parts[0]] || home;
   clearInterval(D.timer);
   $app.style.removeProperty('--accent');
   Promise.resolve(view(parts.slice(1), q)).catch(err => { $app.innerHTML = `<div class="empty">Couldn't load that.<br><span class="small">${esc(err.message)}</span></div>`; });
@@ -117,7 +117,7 @@ const holderFaces = (r, cls = 'mini') => (r?.ids || []).slice(0, 3).map(id => av
 
 async function titlesView() {
   const tl = await timelines();
-  $app.innerHTML = `<h1>Championships</h1>` + Object.values(tl).map(t => {
+  $app.innerHTML = `<h1>Championships</h1><a class="card titlecard-row cclink" href="#/cc"><div class="ccicon">CC</div><div class="grow"><div class="kicker">Tournament</div><div>Continental Classic</div><div class="muted small">Points and head-to-head grid for every year</div></div></a>` + Object.values(tl).map(t => {
     const c = t.current;
     return `<a class="card titlecard-row" href="#/title/${tkey(t.name)}"><div class="faceset">${c ? holderFaces(c) : '<span class="mini"><span>—</span></span>'}</div>
       <div class="grow"><div class="kicker">${esc(t.name.replace(/^AEW /, ''))}</div>
@@ -716,6 +716,60 @@ function sourceLink(e) {
 function footer() {
   const u = D.index.updated ? new Date(D.index.updated).toLocaleString() : '';
   return `<div class="foot">Results from <a href="https://www.allelitewrestling.com/news" target="_blank" rel="noopener">AEW.com</a> &amp; <a href="https://en.wikipedia.org/wiki/List_of_All_Elite_Wrestling_pay-per-view_events" target="_blank" rel="noopener">Wikipedia</a> · schedule &amp; photos from <a href="https://www.allelitewrestling.com" target="_blank" rel="noopener">AEW</a><br>Updated ${esc(u)} · <a href="#/mod">${modToken() ? 'Moderator ✓' : 'Moderator'}</a></div>`;
+}
+
+// ------------------------------------------------------------------ Continental Classic
+
+const LEAGUE_COLOR = n => /gold/i.test(n) ? '#e8b931' : /blue/i.test(n) ? '#4fa3ff' : '#9aa0a6';
+const ccName = (id, fallback) => D.w[id]?.[0] || fallback || id;
+async function ccView(_, q) {
+  const cc = await tryJ('data/cc.json');
+  if (!cc?.years?.length) { $app.innerHTML = '<h1>Continental Classic</h1><div class="empty">The tournament data arrives with the next update.</div>'; return; }
+  const yr = +q.y || cc.years[0].year;
+  const y = cc.years.find(x => x.year === yr) || cc.years[0];
+  const who = (id, n) => `<a href="#/w/${esc(id)}">${esc(ccName(id, n))}</a>`;
+  const mline = m => m.draw ? `${who(m.ids[0], m.names[0])} drew with ${who(m.ids[1], m.names[1])}`
+    : `${who(m.w, m.names[m.ids.indexOf(m.w)])} def. ${who(m.ids.find(i => i !== m.w), m.names[m.ids.findIndex(i => i !== m.w)])}${m.method ? ` <span class="muted">by ${esc(m.method)}</span>` : ''}`;
+  const summary = y.winner
+    ? `<div class="card ccwin"><div class="faceset">${avatar(y.winner, 'face', false)}</div><div class="grow"><div class="kicker">${y.year} winner</div><h3>${who(y.winner)}</h3>
+        <div class="small">Final: ${mline(y.final)}</div>${y.semis.map(m => `<div class="small muted">Semifinal: ${mline(m)}</div>`).join('')}</div></div>`
+    : `<div class="card"><div class="kicker">${y.year} · in progress</div>${y.semis.length ? y.semis.map(m => `<div class="small">Semifinal: ${mline(m)}</div>`).join('') : '<div class="small muted">League stage. The top of each league goes through.</div>'}</div>`;
+  const leagues = y.leagues.map(lg => {
+    const col = LEAGUE_COLOR(lg.name);
+    const pos = new Map((lg.order || []).map((id, i) => [id, i]));
+    const standings = lg.rows.map((r, i) => `<a class="row ccrow ${r.q ? 'q' : ''}" href="#/w/${esc(r.id)}" style="--lc:${col}">
+        <div class="ccpos">${i + 1}</div>${avatar(r.id, 'mini', false)}<div class="grow"><div class="ellipsis">${esc(ccName(r.id, r.name))}${r.c ? ' <span class="muted small">(c)</span>' : ''}${r.out ? ' <span class="muted small">(injured)</span>' : ''}</div>
+        <div class="muted small">${r.rec ? `${r.rec[0]}W ${r.rec[1]}L${r.rec[2] ? ` ${r.rec[2]}D` : ''}` : ''}${r.finish && r.finish !== 'League' ? ` · ${r.finish === 'Winner' ? '🏆 Winner' : r.finish === 'Qualified' ? 'Qualified' : 'Reached ' + r.finish.toLowerCase()}` : ''}</div></div>
+        <div class="ccpts">${r.pts ?? '–'}<small>pts</small></div></a>`).join('');
+    let grid = '';
+    if (lg.grid?.length) {
+      const head = `<tr><th class="corner" style="color:${col}">${esc(lg.name.replace(/ League/i, ''))}</th>${lg.cols.map((id, i) => `<th>${id ? avatar(id, 'mini', false) : ''}<div>${esc(lg.short[i])}</div></th>`).join('')}<th>Pts</th></tr>`;
+      const body = lg.grid.map((line, ri) => {
+        const me = lg.order[ri], row = lg.rows.find(r => r.id === me);
+        return `<tr><th class="rowh">${me ? avatar(me, 'mini', false) : ''}<span>${esc(lg.short[lg.cols.indexOf(me)] || ccName(me))}</span></th>${line.map((c, ci) => {
+          if (!c) return '<td class="self"></td>';
+          if (!c.r) return '<td class="tbd" title="Not wrestled yet">·</td>';
+          const opp = ccName(lg.cols[ci]);
+          const lab = c.r === 'W' ? 'W' : c.r === 'L' ? 'L' : 'D';
+          return `<td class="${lab}" title="${esc(`${ccName(me)} ${c.r === 'W' ? 'beat' : c.r === 'L' ? 'lost to' : 'drew with'} ${opp}${c.t ? ' (' + c.t + ')' : ''}`)}"><b>${lab}</b>${c.t ? `<small>${esc(c.t)}</small>` : ''}</td>`;
+        }).join('')}<td class="ptscol">${row?.pts ?? ''}</td></tr>`;
+      }).join('');
+      grid = `<div class="ccgrid"><table>${head}${body}</table></div>`;
+    }
+    return `<h2 style="color:${col}">${esc(lg.name)}</h2><div class="card">${standings}</div>${grid}`;
+  }).join('');
+  const yrs = cc.years.map(x => x.year).sort();
+  const allRows = cc.all.slice(0, 60).map(a => `<tr><th><a href="#/w/${esc(a.id)}">${avatar(a.id, 'mini', false)}<span>${esc(ccName(a.id, a.name))}</span></a></th>
+      ${yrs.map(yy => `<td class="${a.years[yy] == null ? 'none' : ''}${cc.years.find(x => x.year === yy)?.winner === a.id ? ' won' : ''}">${a.years[yy] ?? '·'}</td>`).join('')}
+      <td class="ptscol">${a.total}</td><td class="small">${a.wins ? '🏆'.repeat(a.wins) : a.best && a.best !== 'League' ? esc(a.best) : ''}</td></tr>`).join('');
+  $app.innerHTML = `<h1>Continental Classic</h1>
+    <div class="chips">${cc.years.map(x => `<a href="#/cc?y=${x.year}" class="${x.year === y.year ? 'on' : ''}">${x.year}</a>`).join('')}</div>
+    ${summary}
+    <div class="muted small">Round robin in two leagues: 3 points for a win, 1 for a draw. Grid reads across: the row wrestler's result against each column. <span class="cckey W">W</span> win <span class="cckey L">L</span> loss <span class="cckey D">D</span> draw (20-minute time limit).</div>
+    ${leagues}
+    <h2>Points over the years</h2>
+    <div class="ccgrid ccall"><table><tr><th>Wrestler</th>${yrs.map(yy => `<th>${yy}</th>`).join('')}<th>Total</th><th>Best</th></tr>${allRows}</table></div>
+    <div class="foot"><a href="https://en.wikipedia.org/wiki/${encodeURIComponent(y.page.replace(/ /g, '_'))}" target="_blank" rel="noopener">${esc(y.page)} on Wikipedia</a></div>`;
 }
 
 // ------------------------------------------------------------------ moderator mode

@@ -10,7 +10,7 @@ from datetime import date
 
 import mwparserfromhell as mwp
 
-from .common import clean, join_names, norm_name, slugify, strip_nick
+from .common import ascii_fold, clean, join_names, norm_name, slugify, strip_nick
 
 API = "https://en.wikipedia.org/w/api.php"
 LIST_PAGE = "List of All Elite Wrestling pay-per-view events"
@@ -531,4 +531,230 @@ def people_status(session, titles: list[str]) -> dict[str, dict]:
                         st[key] = d
             if st:
                 out[p["title"]] = st
+    return out
+
+
+# ---------------------------------------------------------------- Continental Classic
+# Each year's article has a "Participants" table (points per league, {{sho}} = qualified) and a
+# "Tournament overview" grid (row wrestler vs column wrestler; the cell names the winner, or Draw).
+
+CC_MAIN = "AEW Continental Classic"
+
+
+def cc_pages(first: int, last: int) -> list[str]:
+    return [f"{y} Continental Classic" for y in range(first, last + 1)]
+
+
+def _depth0_split(s: str, sep: str) -> list[str]:
+    out, depth, cur, i = [], 0, "", 0
+    while i < len(s):
+        two = s[i:i + 2]
+        if two in ("[[", "{{"):
+            depth += 1; cur += two; i += 2; continue
+        if two in ("]]", "}}"):
+            depth = max(0, depth - 1); cur += two; i += 2; continue
+        if depth == 0 and s.startswith(sep, i):
+            out.append(cur); cur = ""; i += len(sep); continue
+        cur += s[i]; i += 1
+    out.append(cur)
+    return out
+
+
+def _cells(line: str) -> list[tuple[str, str]]:
+    """'! style=x | A !! B' -> [('!', 'A'), ('!', 'B')]: (kind, content without attributes)."""
+    kind, body = line[0], line[1:]
+    out = []
+    for cell in _depth0_split(body, "!!" if kind == "!" else "||"):
+        parts = _depth0_split(cell, "|")
+        content = parts[-1] if len(parts) > 1 and re.search(r"(style|scope|colspan|rowspan|align|class)\s*=", parts[0]) else cell
+        out.append((kind, content.strip()))
+    return out
+
+
+def _table(text: str, caption: str) -> list[list[tuple[str, str]]] | None:
+    """Rows of the wikitable whose caption contains `caption`; each row is a list of (kind, content) cells."""
+    for m in re.finditer(r"\{\|", text):
+        end = text.find("\n|}", m.start())
+        body = text[m.start():end if end > 0 else None]
+        cap = re.search(r"^\|\+\s*(.*)$", body, re.M)
+        if not cap or caption.lower() not in cap.group(1).lower():
+            continue
+        rows, cur = [], []
+        for line in body.split("\n")[1:]:
+            line = line.strip()
+            if line.startswith("|-"):
+                if cur:
+                    rows.append(cur)
+                cur = []
+            elif line.startswith("|+") or not line:
+                continue
+            elif line[0] in "!|":
+                cur.extend(_cells(line))
+            elif cur:  # a cell continued on the next line
+                k, c = cur[-1]
+                cur[-1] = (k, c + " " + line)
+        if cur:
+            rows.append(cur)
+        return rows
+    return None
+
+
+def _cc_person(content: str) -> tuple[str | None, str, bool, bool]:
+    """(article title, shown name, incumbent champion?, replaced?) from a participants cell."""
+    champ = bool(re.search(r"\{\{\s*small\s*\|\s*\(c\)\s*\}\}|\(c\)", content))
+    replaced = bool(re.search(r"<s>|\{\{\s*(strike|s)\s*\|", content, re.I))
+    content = re.sub(r"\{\{\s*[Ee]fn(-lg)?\b.*", "", content)  # footnotes run to the end of the cell
+    content = re.sub(r"<ref.*", "", content)
+    link = re.search(r"\[\[([^|\]]+)(?:\|([^\]]+))?\]\]", content)
+    if link:
+        return link.group(1).strip(), (link.group(2) or link.group(1)).strip(), champ, replaced
+    sn = re.search(r"\{\{\s*sortname\s*\|([^|}]*)\|([^|}]*)(?:\|([^}]*))?\}\}", content, re.I)
+    if sn:
+        first, last = sn.group(1).strip(), sn.group(2).strip()
+        extra = sn.group(3) or ""
+        dab = re.search(r"dab\s*=\s*([^|}]+)", extra)
+        shown = f"{first} {last}".strip()
+        return (f"{shown} ({dab.group(1).strip()})" if dab else shown), shown, champ, replaced
+    shown = _strip(content).replace("(c)", "").strip()
+    return None, shown, champ, replaced
+
+
+def _cc_points(content: str) -> tuple[int | None, bool]:
+    q = bool(re.search(r"\{\{\s*sho\b", content, re.I))
+    nums = re.findall(r"(?<![\w:.-])(\d{1,2})(?![\w:.%-])", re.sub(r"style\s*=[^|}]*", "", content))
+    return (int(nums[-1]) if nums else None), q
+
+
+def cc_link_targets(text: str) -> set[str]:
+    rows = _table(text, "Participants") or []
+    out = set()
+    for row in rows:
+        for kind, c in row:
+            if kind == "!":
+                t, _, _, _ = _cc_person(c)
+                if t:
+                    out.add(t)
+    return out | link_targets(text)
+
+
+def _cc_match_line(line: str, slug_of) -> dict | None:
+    links = [(m.group(1).strip(), (m.group(2) or m.group(1)).strip()) for m in re.finditer(r"\[\[([^|\]]+)(?:\|([^\]]+))?\]\]", line)]
+    people = [(t, s) for t, s in links if not re.search(r"(?i)pinfall|submission|disqualification|count-?out|knockout|stoppage|draw|time limit", t)]
+    if len(people) < 2:
+        return None
+    a, b = people[0], people[1]
+    draw = bool(re.search(r"(?i)\bdraw\b|time limit", line)) and "defeated" not in line
+    method = re.search(r"defeated .*? by (.+?)(?:\{\{|<ref|$)", _strip(line.replace("[[", "").replace("]]", "")))
+    return {"w": None if draw else slug_of(*a), "ids": [slug_of(*a), slug_of(*b)], "names": [a[1], b[1]], "draw": draw,
+            "method": method.group(1).strip().rstrip(".") if method and not draw else None}
+
+
+def parse_continental_classic(text: str, slug_of) -> dict | None:
+    rows = _table(text, "Participants")
+    if not rows:
+        return None
+    leagues, people = [], {}
+    head = next((r for r in rows if any("league" in c.lower() for _, c in r)), None)
+    if not head:
+        return None
+    for _, c in head:
+        if "league" in c.lower():
+            leagues.append({"name": _strip(c), "rows": []})
+    for row in rows:
+        if row is head:
+            continue
+        pairs, i = [], 0
+        while i < len(row):
+            if row[i][0] == "!" and i + 1 < len(row) and row[i + 1][0] == "|":
+                pairs.append((row[i][1], row[i + 1][1])); i += 2
+            else:
+                i += 1
+        for li, (who, pts) in enumerate(pairs[:len(leagues)]):
+            title, shown, champ, replaced = _cc_person(who)
+            if not shown or shown.lower().startswith("(c)"):
+                continue
+            wid = slug_of(title, shown) if title else slugify(shown)
+            p, q = _cc_points(pts)
+            r = {"id": wid, "name": shown, "pts": p, "q": q}
+            if champ:
+                r["c"] = True
+            if replaced:
+                r["out"] = True
+            leagues[li]["rows"].append(r)
+            people[wid] = r
+
+    # the head-to-head grid
+    grid = _table(text, "Tournament overview") or []
+    cur = None
+    by_league = {}
+    for row in grid:
+        heads = [c for k, c in row if k == "!"]
+        if heads and "league" in heads[0].lower() and len(heads) > 2:
+            name = _strip(heads[0])
+            cur = {"cols": [_strip(h) for h in heads[1:]], "rows": []}
+            by_league[name] = cur
+            continue
+        if cur is None or not row or row[0][0] != "!":
+            continue
+        short = _strip(row[0][1])
+        cells = []
+        for k, c in row[1:]:
+            t = re.search(r"\((\d{1,2}:\d{2})\)", c)
+            who = _strip(re.split(r"<br\s*/?>", c)[0]) if not re.search(r"\{\{\s*n/?a", c, re.I) else "—"
+            cells.append({"who": who, "t": t.group(1) if t else None})
+        cur["rows"].append({"short": short, "cells": cells})
+
+    def match_short(short: str, pool: list[dict]) -> dict | None:
+        s = ascii_fold(short).lower().strip()
+        if not s:
+            return None
+        hits = [p for p in pool if s in ascii_fold(p["name"]).lower().split() or s == ascii_fold(p["name"]).lower()]
+        hits = hits or [p for p in pool if s in ascii_fold(p["name"]).lower()]
+        return hits[0] if len(hits) == 1 else (next((p for p in hits if ascii_fold(p["name"]).lower().endswith(s)), hits[0]) if hits else None)
+
+    everyone = list(people.values())
+    for lg in leagues:
+        g = next((v for k, v in by_league.items() if k.split()[0].lower() == lg["name"].split()[0].lower()), None)
+        if not g:
+            continue
+        pool = lg["rows"]
+        cols = [match_short(c, pool) or match_short(c, everyone) for c in g["cols"]]
+        lg["cols"] = [p["id"] if p else None for p in cols]
+        lg["short"] = g["cols"]
+        lg["grid"] = []
+        lg["order"] = []
+        for r in g["rows"]:
+            me = match_short(r["short"], pool) or match_short(r["short"], everyone)
+            line = []
+            for ci, cell in enumerate(r["cells"][:len(cols)]):
+                who, opp = cell["who"], cols[ci]
+                if who == "—" or not opp or not me or opp is me:
+                    line.append(None); continue
+                if not who:
+                    line.append({"r": None}); continue  # not wrestled yet
+                if who.lower().startswith("draw") or who.lower() in ("time limit draw", "no contest"):
+                    res = "D"
+                else:
+                    w = match_short(who, [me, opp])
+                    res = "W" if w is me else "L" if w is opp else None
+                line.append({"r": res, "t": cell["t"]})
+            lg["order"].append(me["id"] if me else None)
+            lg["grid"].append(line)
+            if me:
+                me["rec"] = [sum(1 for c in line if c and c["r"] == x) for x in ("W", "L", "D")]
+
+    # semifinals and final from the match list
+    stages = {"silver": "semi", "orange": "final"}
+    out_stages = {"semi": [], "final": []}
+    lines = text.split("\n")
+    for i, line in enumerate(lines):
+        m = re.search(r"background:\s*(silver|orange)\b", line)
+        if not m or "|+" in line or "Legend" in line:
+            continue
+        nxt = next((l for l in lines[i + 1:i + 3] if "[[" in l and ("defeated" in l or " vs" in l or "draw" in l.lower())), None)
+        if nxt and (mm := _cc_match_line(nxt, slug_of)):
+            out_stages[stages[m.group(1)]].append(mm)
+    out = {"leagues": leagues, "semis": out_stages["semi"], "final": out_stages["final"][0] if out_stages["final"] else None}
+    if out["final"] and out["final"]["w"]:
+        out["winner"] = out["final"]["w"]
     return out

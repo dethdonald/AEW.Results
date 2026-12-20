@@ -241,3 +241,17 @@ def test_moderation_matches_renamed_show_and_draw():
     mod.apply(ov, events, [])
     assert len(events) == 1 and ev["matches"][0]["res"] == "D" and ev["matches"][0]["method"] == "No contest"
     assert "inferred" not in ev["matches"][0]
+
+
+def test_continental_classic_grid():
+    from scraper import wiki
+    from scraper.common import slugify
+    cc = wiki.parse_continental_classic((FX / "wiki_cc_2025.txt").read_text(encoding="utf-8"), lambda t, s: slugify(t))
+    blue, gold = cc["leagues"]
+    assert blue["name"] == "Blue League" and len(blue["rows"]) == 6 and len(gold["rows"]) == 6
+    assert blue["rows"][0] == {"id": "konosuke-takeshita", "name": "Konosuke Takeshita", "pts": 13, "q": True, "rec": [4, 0, 1]}
+    assert gold["rows"][1]["c"] and gold["rows"][5]["name"] == "Mike Bailey" and gold["rows"][3]["name"] == "Pac"
+    assert blue["cols"][2] == "mascara-dorada-ii"
+    cas = blue["grid"][1]
+    assert [c["r"] if c else "-" for c in cas] == ["W", "-", "L", "W", "L", "D"]
+    assert cc["winner"] == "kyle-fletcher" and len(cc["semis"]) == 1 and cc["final"]["method"] == "pinfall"

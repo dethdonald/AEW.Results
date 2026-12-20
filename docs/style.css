@@ -225,3 +225,33 @@ body.noscroll { overflow: hidden; }
 .addm .btn { margin: 0; }
 .modcall .btn { display: block; margin: 8px 0 0; }
 .chip.modok { color: #7fe3a0; border-color: #2f6b3c; }
+
+/* Continental Classic */
+.cclink .ccicon { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #111; background: linear-gradient(135deg, #4fa3ff, #e8b931); flex: none; }
+.ccwin { display: flex; gap: 12px; align-items: center; border-color: var(--gold-dim); }
+.ccwin h3 { margin: 2px 0 4px; }
+.ccrow { border-left: 3px solid transparent; padding-left: 8px; }
+.ccrow.q { border-left-color: var(--lc); background: linear-gradient(90deg, color-mix(in srgb, var(--lc) 14%, transparent), transparent 60%); }
+.ccpos { width: 18px; color: var(--muted); font-size: 13px; text-align: center; }
+.ccpts { font-size: 22px; font-weight: 800; text-align: right; min-width: 44px; }
+.ccpts small { display: block; font-size: 10px; color: var(--muted); font-weight: 400; margin-top: -3px; }
+.ccgrid { overflow-x: auto; margin: 10px 0 4px; -webkit-overflow-scrolling: touch; }
+.ccgrid table { border-collapse: separate; border-spacing: 3px; font-size: 12px; }
+.ccgrid th { font-weight: 600; color: var(--muted); text-align: center; padding: 2px; }
+.ccgrid th div { font-size: 11px; max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ccgrid th.rowh, .ccall th:first-child { position: sticky; left: 0; background: var(--bg); z-index: 1; text-align: left; white-space: nowrap; }
+.ccgrid th.rowh .mini, .ccall th .mini { vertical-align: middle; margin-right: 4px; }
+.ccall th a { color: var(--text); }
+.ccgrid td { min-width: 50px; height: 44px; text-align: center; border-radius: 8px; background: #17171b; }
+.ccgrid td b { display: block; font-size: 14px; }
+.ccgrid td small { color: inherit; opacity: .8; font-size: 10px; }
+.ccgrid td.W, .cckey.W { background: #183a24; color: #7fe3a0; }
+.ccgrid td.L, .cckey.L { background: #3a1a1a; color: #ff9b9b; }
+.ccgrid td.D, .cckey.D { background: #3a3218; color: #f3d37a; }
+.ccgrid td.self { background: repeating-linear-gradient(45deg, #1a1a1e, #1a1a1e 4px, #121215 4px, #121215 8px); }
+.ccgrid td.tbd { color: var(--muted); border: 1px dashed #333; background: transparent; }
+.ccgrid td.ptscol { font-weight: 800; font-size: 15px; color: var(--text); background: transparent; }
+.cckey { display: inline-block; padding: 0 6px; border-radius: 4px; font-weight: 700; }
+.ccall td { height: 34px; min-width: 42px; font-weight: 700; font-size: 14px; }
+.ccall td.none { color: #444; font-weight: 400; }
+.ccall td.won { background: #3a3218; color: var(--gold); }

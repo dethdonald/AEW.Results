@@ -293,6 +293,50 @@ def build_all():
     attach_logos(events)
     attach_logos(upcoming_cards)
 
+    # ---- Continental Classic: points and head-to-head grid per year (Wikipedia)
+    cc_pages = _load(SRC / "wiki_cc_pages.json", {})
+    if cc_pages:
+        overrides_n = _load(ROOT / "data" / "name_overrides.json", {})
+        people_n = _load(SRC / "wiki_people.json", {})
+        slug_cc = wiki.make_slug_of(names, overrides_n, people_n)
+        years = []
+        for page, text in sorted(cc_pages.items()):
+            ym = re.match(r"(\d{4}) Continental Classic", page)
+            if not ym:
+                continue
+            try:
+                t = wiki.parse_continental_classic(text, slug_cc)
+            except Exception as err:  # one odd page shouldn't stop the build
+                print("continental classic parse failed:", page, err)
+                t = None
+            if t and any(lg["rows"] for lg in t["leagues"]):
+                years.append({"year": int(ym.group(1)), "page": page, **t})
+        allt = {}
+        for y in years:
+            finish = {}
+            for sm in y["semis"]:
+                for i in sm["ids"]:
+                    finish[i] = "Semifinal"
+            if y.get("final"):
+                for i in y["final"]["ids"]:
+                    finish[i] = "Final"
+            if y.get("winner"):
+                finish[y["winner"]] = "Winner"
+            for lg in y["leagues"]:
+                for r in lg["rows"]:
+                    a = allt.setdefault(r["id"], {"id": r["id"], "name": r["name"], "years": {}, "total": 0, "rec": [0, 0, 0], "wins": 0, "best": None})
+                    a["years"][y["year"]] = r["pts"]
+                    a["total"] += r["pts"] or 0
+                    a["rec"] = [x + z for x, z in zip(a["rec"], r.get("rec") or [0, 0, 0])]
+                    f = finish.get(r["id"]) or ("League" if not r.get("q") else "Qualified")
+                    r["finish"] = f
+                    rank = ["League", "Qualified", "Semifinal", "Final", "Winner"]
+                    if a["best"] is None or rank.index(f) > rank.index(a["best"]):
+                        a["best"] = f
+                    a["wins"] += f == "Winner"
+        _save(DATA / "cc.json", {"years": sorted(years, key=lambda y: -y["year"]),
+                                 "all": sorted(allt.values(), key=lambda a: (-a["total"], a["name"]))})
+
     # ---- per-year event files
     by_year = defaultdict(dict)
     for e in events:

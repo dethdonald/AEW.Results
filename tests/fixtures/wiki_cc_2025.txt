@@ -1,0 +1,86 @@
+== Matches ==
+{| class="wikitable sortable" style="width: 100%"
+|+Tournament matches
+! scope="col" |Dates
+! colspan="2" scope="col" |Matches
+|-
+| style="background: silver; text-align: center; font-weight: bold" |SF
+| [[Kyle Fletcher]] defeated [[Jon Moxley]] by [[Pinfall (professional wrestling)|pinfall]]
+|18:00
+|-
+| style="background: orange; text-align: center; font-weight: bold" |F
+| [[Kyle Fletcher]] defeated [[Konosuke Takeshita]] by pinfall
+|30:00
+|}
+== Leagues ==
+{| class="wikitable sortable" style="margin: 1em auto; text-align: center"
+|+Participants
+! colspan="2" style="width:50%" style="background: skyblue" | Blue League
+! colspan="2" style="width:50%" style="background: palegoldenrod" |Gold League
+|-
+! style="background: powderblue" | {{sortname|Konosuke|Takeshita}}
+| {{sho|13}}
+! style="background: lemonchiffon" | {{sortname|Kyle|Fletcher}}{{efn|name=Kyle|Fletcher won the Gold League due to his head-to-head victory against Okada.}}
+| {{sho|9}}
+|-
+! style="background: powderblue" | {{sortname|Jon|Moxley}}
+| {{sho|9}}
+! style="background: lemonchiffon" | {{sortname|Kazuchika|Okada}} {{small|(c)}}
+| {{sho|9}}
+|-
+! style="background: powderblue" | {{sortname|Claudio|Castagnoli}}
+| 7 
+! style="background: lemonchiffon" | {{sortname|Kevin|Knight}}
+| 7
+|-
+! style="background: powderblue" | {{sortname|Orange|Cassidy}}
+| 6 
+! style="background: lemonchiffon" | [[Pac (wrestler)|Pac]]
+| 7
+|-
+! style="background: powderblue" | {{sortname|Máscara|Dorada II}}
+| 6 
+! style="background: lemonchiffon" | {{sortname|Jack|Perry}}{{efn|name=Allin|[[Darby Allin]] sustained an injury.}}
+| 6
+|-
+! style="background: powderblue" | {{sortname|Roderick|Strong}}
+| 3
+! style="background: lemonchiffon" |{{sortname|Mike|Bailey|dab=wrestler}}
+| 6
+|-
+! colspan="4" style="font-size: 85%" | (c) – the incumbent champion at the beginning of the tournament
+|}
+{| class="wikitable" style="margin: 1em auto"
+|+Tournament overview
+! style="background: skyblue" |Blue League
+! style="background: powderblue" |Cassidy
+! style="background: powderblue" |Castagnoli
+! style="background: powderblue" |Dorada
+! style="background: powderblue" |Moxley
+! style="background: powderblue" |Strong
+! style="background: powderblue" |Takeshita
+|- align="center"
+! style="background: powderblue" |Cassidy
+|{{n/a}}
+|Castagnoli<br>{{small|(12:28)}}
+|Cassidy<br>{{small|(11:12)}}
+|Moxley<br>{{small|(17:03)}}
+|Cassidy<br>{{small|(13:23)}}
+|Takeshita<br>{{small|(15:26)}}
+|- align="center"
+! style="background: powderblue" |Castagnoli
+|Castagnoli<br>{{small|(12:28)}}
+|{{n/a}}
+|Dorada<br>{{small|(12:00)}}
+|Castagnoli<br>{{small|(15:08)}}
+|Strong<br>{{small|(3:22)}}
+|Draw<br>{{small|(20:00)}}
+|- align="center"
+! style="background: powderblue" |Takeshita
+|Takeshita<br>{{small|(15:26)}}
+|Draw<br>{{small|(20:00)}}
+|Takeshita<br>{{small|(11:40)}}
+|Takeshita<br>{{small|(17:29)}}
+|Takeshita<br>{{small|(13:15)}}
+|{{n/a}}
+|}
