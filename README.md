@@ -58,4 +58,4 @@ records, feuds and title histories. Moderator calls win over every scraped sourc
 
 ## Brand
 
-The logo is vector, drawn by `scripts/make_logo.py` (lettering converted to outlines) into `docs/img/brand/`: `logo.svg` for dark backgrounds, `logo-light.svg` for light ones, `mark.svg` (EA monogram), `wordmark.svg` (header) and `icon.svg` plus PNG app icons.
+The master logo is `docs/img/brand/source/Elite_Archive.svg`. `scripts/brand_from_svg.py` turns its lettering into outlines (Archivo Black) and writes the versions in `docs/img/brand/`: `logo.svg` (dark backgrounds: gold E and ELITE, white A, ARCHIVE and frame), `logo-light.svg` (light backgrounds), `logo-mono-white.svg` / `logo-mono-black.svg` (one colour), `mark.svg` (EA monogram), `wordmark.svg` (site header) and `icon.svg` plus PNG app icons.

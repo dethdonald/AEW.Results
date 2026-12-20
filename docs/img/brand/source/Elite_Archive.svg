@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 664 494" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g id="Artboard1" transform="matrix(1,0,0,1,-1482.483995,-2188.825078)">
+        <rect x="1482.484" y="2188.825" width="663.803" height="493.032" style="fill:none;"/>
+        <g transform="matrix(1,0,0,1,283.862215,1.879207)">
+            <path d="M1569.604,2467.016L1602.369,2467.016L1627.158,2527.612L1546.332,2527.612L1534.061,2559.563L1456.388,2559.563L1560.503,2296.796L1624.955,2296.796L1729.621,2559.563L1653.049,2559.563L1592.453,2407.522L1569.604,2467.016Z"/>
+        </g>
+        <g transform="matrix(1,0,0,1,-88.121306,1.879207)">
+            <path d="M1815.697,2559.563L1684.449,2559.563L1684.449,2296.796L1921.325,2296.796L1897.188,2356.842L1762.122,2356.842L1761.571,2496.763L1840.942,2496.763L1815.697,2559.563ZM1856.664,2457.651L1773.691,2457.651L1773.691,2397.055L1880.56,2397.055L1880.56,2398.205L1856.664,2457.651Z"/>
+        </g>
+        <g transform="matrix(1.069702,0,0,1.069702,-41.598661,-152.833667)">
+            <g transform="matrix(1.1,0,0,1,-160.746711,0)">
+                <g transform="matrix(66.906914,0,0,66.906914,1830.534761,2267.049116)">
+                </g>
+                <text x="1607.467px" y="2267.049px" style="font-family:'Archivo-Black', 'Archivo Black', sans-serif;font-size:66.907px;">E<tspan x="1657.647px 1704.148px 1732.048px 1782.228px " y="2267.049px 2267.049px 2267.049px 2267.049px ">LITE</tspan></text>
+            </g>
+        </g>
+        <g transform="matrix(1.069702,0,0,1.069702,-112.832747,207.437625)">
+            <g transform="matrix(1.1,0,0,1,-160.746711,0)">
+                <g transform="matrix(66.906914,0,0,66.906914,1955.893989,2267.049116)">
+                </g>
+                <text x="1607.467px" y="2267.049px" style="font-family:'Archivo-Black', 'Archivo Black', sans-serif;font-size:66.907px;">A<tspan x="1661.394px 1714.226px 1768.153px 1825.76px 1853.66px 1907.587px " y="2267.049px 2267.049px 2267.049px 2267.049px 2267.049px 2267.049px ">RCHIVE</tspan></text>
+            </g>
+        </g>
+        <g transform="matrix(1.962281,0,0,1,-1741.022001,0.825078)">
+            <path d="M1701.254,2596.789L1675.504,2596.789L1675.504,2256.2L1739.995,2256.2L1739.995,2271.408L1683.254,2271.408L1683.254,2581.58L1701.254,2581.58L1701.254,2596.789ZM1918.285,2581.58L1936.284,2581.58L1936.284,2271.408L1879.544,2271.408L1879.544,2256.2L1944.035,2256.2L1944.035,2596.789L1918.285,2596.789L1918.285,2581.58Z"/>
+        </g>
+    </g>
+</svg>

@@ -1,3 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Elite Archive"><defs><linearGradient id="gold" x1="0" y1="0" x2="0.35" y2="1">
   <stop offset="0" stop-color="#f8e08e"/><stop offset=".45" stop-color="#d9a93c"/><stop offset="1" stop-color="#a5741c"/>
-</linearGradient></defs><rect width="512" height="512" rx="96" fill="#0b0b0d"/><g transform="translate(256 256) scale(.62) translate(-492.5 -305)"><path d="M200.0 170.0 L493.0 170.0 L466.3 230.0 L280.0 230.0 L280.0 280.0 L392.1 280.0 L367.7 335.0 L280.0 335.0 L280.0 385.0 L397.4 385.0 L373.0 440.0 L200.0 440.0 Z" fill="url(#gold)"/><path d="M395.0 440.0 L515.0 170.0 L615.0 170.0 L785.0 440.0 L690.0 440.0 L655.4 385.0 L514.4 385.0 L490.0 440.0 Z M539.0 330.0 L572.7 254.0 L621.0 330.0 Z" fill="#ffffff" fill-rule="evenodd"/></g></svg>
+</linearGradient></defs><rect width="512" height="512" rx="96" fill="#0b0b0d"/><g transform="translate(256 262) scale(.82) translate(-322.5 -241.5)"><g transform="matrix(1,0,0,1,-1482.483995,-2188.825078)"><g transform="matrix(1,0,0,1,-88.121306,1.879207)">
+            <path fill="url(#gold)" d="M1815.697,2559.563L1684.449,2559.563L1684.449,2296.796L1921.325,2296.796L1897.188,2356.842L1762.122,2356.842L1761.571,2496.763L1840.942,2496.763L1815.697,2559.563ZM1856.664,2457.651L1773.691,2457.651L1773.691,2397.055L1880.56,2397.055L1880.56,2398.205L1856.664,2457.651Z"/>
+        </g><g transform="matrix(1,0,0,1,283.862215,1.879207)">
+            <path fill="#ffffff" d="M1569.604,2467.016L1602.369,2467.016L1627.158,2527.612L1546.332,2527.612L1534.061,2559.563L1456.388,2559.563L1560.503,2296.796L1624.955,2296.796L1729.621,2559.563L1653.049,2559.563L1592.453,2407.522L1569.604,2467.016Z"/>
+        </g></g></g></svg>
