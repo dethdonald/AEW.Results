@@ -67,6 +67,14 @@ def collect_events(today: str):
         name = wiki.title_name(page)
         if reigns and not any(r == reigns for r in titles.values()):
             titles[name] = reigns
+    # ROH champions: labelled when they're on AEW shows, but no ROH title pages here
+    ROH_CURRENT.clear()
+    for page in wiki.ROH_TITLE_PAGES:
+        text = pages.get(page)
+        reigns = wiki.parse_title_history(text, slug_of, names) if text else []
+        cur = reigns[-1] if reigns else None
+        if cur and not cur.get("vacant") and not cur.get("end") and cur.get("ids"):
+            ROH_CURRENT[wiki.champion_label(page)] = cur["ids"]
 
     # ---- AEW's own results articles (every TV show since Oct 2019)
     known = {n: k for k, n in names.items()}
@@ -187,6 +195,9 @@ def check_reigns_against_results(titles: dict, events: list[dict], names: dict) 
                 r["ids"], r["label"] = list(ids), re.sub(r"\s*\(c\)", "", label)
                 r["checked"] = "result"
     return fixed
+
+
+ROH_CURRENT: dict[str, list[str]] = {}
 
 
 def build_title_timelines(titles: dict, events: list[dict]) -> dict:
@@ -625,7 +636,8 @@ def build_all():
     _save(DATA / "shows.json", {k: {x: v.get(x) for x in ("logo", "bg", "colors")}
                                 for k, v in _load(SRC / "aew_show_pages.json", {}).items()})
     _save(DATA / "titles.json", titles)
-    _save(DATA / "title_timelines.json", build_title_timelines(titles, events))
+    title_tl = build_title_timelines(titles, events)
+    _save(DATA / "title_timelines.json", title_tl)
 
     # ---- upcoming schedule (AEW dates + Wikipedia PPV cards)
     arch_by_url = {a["url"]: a for a in _load(SRC / "aew_event_archive.json", {}).values() if a}
@@ -833,12 +845,29 @@ def build_all():
         if a_.get("wid"):
             music_names.setdefault(a_["wid"], a_["name"])
     music = aewmusic.match(aewmusic.load_videos(_load(SRC / "aew_music_feed.json", [])), music_names, teams_out)
+    # current champions: every AEW title, plus ROH titles for anyone on AEW TV/PPV lately or on the roster
+    champs = defaultdict(list)
+    for t in title_tl.values():
+        if t.get("current"):
+            for wid in t["current"]["ids"]:
+                champs[wid].append(re.sub(r"Title$", "Champion", t["name"]))
+    lately = (date.fromisoformat(today) - timedelta(days=120)).isoformat()
+    on_tv = {a["wid"] for a in active if a.get("wid")} | {wid for wid, r in rec.items() if (r.get("last") or "") >= lately}
+    for label, ids in ROH_CURRENT.items():
+        for wid in ids:
+            if wid in on_tv:
+                champs[wid].append(label)
+    for a in active:
+        if a.get("wid") and champs.get(a["wid"]):
+            a["champ"] = champs[a["wid"]]
     for wid in list(rec):
         pth = wdir / f"{wid}.json"
         if pth.exists():
             d = json.loads(pth.read_text(encoding="utf-8"))
             d["rivals"] = w_rivals.get(wid, [])[:6]
             d["feuds"] = [f for f in w_feuds if wid in f["A"] or wid in f["B"]][:4]
+            if champs.get(wid):
+                d["champ"] = champs[wid]
             if music.get(wid):
                 d["music"] = [{k: v for k, v in x.items() if k != "rank"} | {"order": x["rank"]} for x in music[wid]]
             _save(pth, d)

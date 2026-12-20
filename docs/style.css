@@ -415,3 +415,8 @@ details.card summary { cursor: pointer; color: var(--muted); font-size: 14px; pa
 .profile.haswx > :not(.wxband):not(.wxshade), .mini-profile.haswx > :not(.wxband):not(.wxshade) { position: relative; z-index: 2; }
 .wxband { position: absolute; inset: 0; z-index: 0; border: 0 !important; }
 .wxshade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(11,11,13,.92) 0 30%, rgba(11,11,13,.55) 65%, rgba(11,11,13,.25)); }
+.champtag { display: inline-block; margin: 3px 4px 0 0; padding: 1px 6px; border-radius: 6px; font-size: 10px; font-weight: 700; letter-spacing: .3px; text-transform: uppercase; color: #111; background: var(--gold); line-height: 1.5; }
+.champtag.roh { background: #b5121b; color: #fff; }
+.champtag.roh::before { content: "ROH "; opacity: .75; }
+.champtag.big { font-size: 11px; padding: 2px 8px; }
+.cap .champtag { display: block; width: fit-content; }

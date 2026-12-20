@@ -371,7 +371,7 @@ def parse_title_history(text: str, slug_of, names: dict) -> list[dict]:
     code = mwp.parse(text)
     reigns = []
     for tpl in code.filter_templates():
-        if str(tpl.name).strip().lower() != "pwtitlereign":
+        if str(tpl.name).strip().lower() not in ("pwtitlereign", "professional wrestling title history middle"):
             continue
         get = lambda k: str(tpl.get(k).value) if tpl.has(k) else ""
         champ = _champion_wikitext(re.sub(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>", "", get("champion"), flags=re.S))
@@ -393,10 +393,28 @@ def parse_title_history(text: str, slug_of, names: dict) -> list[dict]:
             "reign": _strip(get("reign")) or None, "date": d,
             "event": clean(_LINK.sub(lambda m: m.group(2) or m.group(1), ev).replace("''", "")) or None,
             "notes": clean(_LINK.sub(lambda m: m.group(2) or m.group(1), _strip(get("notes"))).replace("''", ""))[:300] or None,
+            # "days = {{age in days|July 12, 2025|December 27, 2025}}": a reign with a known end date
+            "_end": (lambda ds: ds[1] if len(ds) > 1 else None)([_date_of(x) for x in re.findall(r"[A-Z][a-z]+ \d{1,2}, \d{4}", get("days"))]),
         })
     for a, b in zip(reigns, reigns[1:]):
         a["end"] = b["date"]
+    if reigns and reigns[-1].get("_end"):  # the last reign ended with no successor: title inactive
+        reigns[-1]["end"] = reigns[-1]["_end"]
+    for r in reigns:
+        r.pop("_end", None)
     return reigns
+
+
+ROH_TITLE_PAGES = [
+    "List of ROH World Champions", "List of ROH Women's World Champions", "List of ROH World Tag Team Champions",
+    "List of ROH World Six-Man Tag Team Champions", "List of ROH Pure Champions", "List of ROH World Television Champions",
+    "List of ROH Women's Pure Champions",
+]
+
+
+def champion_label(page: str) -> str:
+    """"List of ROH World Six-Man Tag Team Champions" -> "ROH World Six-Man Tag Team Champion"."""
+    return re.sub(r"(?:Champions|Championship)$", "Champion", re.sub(r"^List of ", "", page)).strip()
 
 
 def title_name(page: str) -> str:

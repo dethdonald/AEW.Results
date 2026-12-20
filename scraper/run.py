@@ -118,7 +118,7 @@ def update_wikipedia(s):
         update_logo_files(s, logos)
     except Exception as e:
         log("series logo lookup failed:", e)
-    titles = wiki.wikitext(s, wiki.TITLE_PAGES)
+    titles = wiki.wikitext(s, wiki.TITLE_PAGES + wiki.ROH_TITLE_PAGES)
     save(SRC / "wiki_title_pages.json", titles, compact=True)
     log(f"wikipedia: {len(titles)} title histories")
     cc = wiki.wikitext(s, [wiki.CC_MAIN] + wiki.cc_pages(2023, today.year + 1))

@@ -625,7 +625,7 @@ function roster(_, q) {
         const ext = !x.wid && !x.team;
         return `<a class="tile" href="${esc(href)}" ${ext ? 'target="_blank" rel="noopener"' : ''}>
           ${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;noimg&quot;>${initials(x.name)}</div>'">` : `<div class="noimg">${initials(x.name)}</div>`}
-          <div class="cap">${esc(x.name)}${x.wid ? badge(x.wid) : ''}${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</div></a>`;
+          <div class="cap">${esc(x.name)}${x.wid ? badge(x.wid) : ''}${x.champ ? champTags(x.champ) : x.sub ? `<small>${esc(x.sub)}</small>` : ''}</div></a>`;
       }).join('') || '<div class="empty">Nobody here.</div>';
     } else {
       const want = (r, id) => role === 'Retired' ? D.status[id]?.retired && !D.status[id]?.died : role === 'R.I.P.' ? !!D.status[id]?.died
@@ -683,6 +683,7 @@ function recBlock(r) {
   return `<div class="bar"><i class="w" style="width:${100 * r[0] / t}%"></i><i class="l" style="width:${100 * r[1] / t}%"></i><i class="d" style="width:${100 * r[2] / t}%"></i></div>`;
 }
 
+const champTags = (list, big) => list.map(c => `<span class="champtag${c.startsWith('ROH') ? ' roh' : ''}${big ? ' big' : ''}">${c.startsWith('ROH') ? esc(c.replace(/^ROH /, '')) : '★ ' + esc(c.replace(/^AEW /, ''))}</span>`).join('');
 const profTabs = (id, on) => `<div class="chips subtabs"><a href="#/w/${esc(id)}" class="${on === 'profile' ? 'on' : ''}">Profile</a><a href="#/w/${esc(id)}/timeline" class="${on === 'timeline' ? 'on' : ''}">Timeline</a></div>`;
 
 async function wrestler([id, sub], q = {}) {
@@ -703,7 +704,8 @@ async function wrestler([id, sub], q = {}) {
   const legacy = st.died ? `<span class="chip rip">R.I.P.</span> <span class="muted small">Passed away ${st.died.length > 4 ? fmtDate(st.died) : st.died}</span><br>`
     : st.retired ? `<span class="chip retired">Retired</span> <span class="muted small">${st.retired.length > 4 ? fmtDate(st.retired) : st.retired}</span><br>` : '';
   const status = legacy + (st.died ? '' : mem ? `<span class="chip on-roster">Active roster${mem.role && !['Men', 'Women', 'Wrestlers'].includes(mem.role) ? ' · ' + esc(mem.role.replace(/s$/, '')) : ''}</span>` : `<span class="chip">Inactive</span>${last ? ` <span class="muted small">last AEW match ${fmtDate(last)}</span>` : ''}`);
-  let html = `<div class="profile ${WRESTLER_STYLE[id] ? 'haswx' : ''}">${wxBand(id)}${img}<div><h1>${esc(nm)}</h1>${mem?.sub ? `<div class="kicker">${esc(mem.sub)}</div>` : ''}<div style="margin:4px 0">${status}</div>
+  const champ = w.champ || mem?.champ;
+  let html = `<div class="profile ${WRESTLER_STYLE[id] ? 'haswx' : ''}">${wxBand(id)}${img}<div><h1>${esc(nm)}</h1>${champ ? `<div>${champTags(champ, true)}</div>` : mem?.sub ? `<div class="kicker">${esc(mem.sub)}</div>` : ''}<div style="margin:4px 0">${status}</div>
       <div class="muted small">${a[0] + a[1] ? pct(a) + '% win rate' : (w.managed ? 'Manager' : '')}</div></div></div>
     ${profTabs(id, 'profile')}
     ${(w.music || []).find(t => t.kind === 'entrance') ? (t => `<div class="card themeline"><div class="row theme"><div class="tnote">🎵</div><div class="grow"><div class="kicker">Entrance theme</div><b>${esc(t.song)}</b>${t.team ? ` <span class="muted small">with ${esc(t.team)}</span>` : ''}</div><button class="btn gold" onclick="D.playTheme(this,'${esc(t.yt)}')">▶ Play</button></div><a class="small" href="#/w/${esc(id)}/timeline?s=themes">All themes</a></div>`)((w.music || []).find(t => t.kind === 'entrance')) : ''}
