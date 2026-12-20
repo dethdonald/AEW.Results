@@ -1,6 +1,6 @@
 # Elite Archive — what's saved
 
-*This page rebuilds itself every time the data updates. Last rebuilt **Dec 20, 2026 4:06 PM EST** · results data from **Dec 20, 2026 4:06 PM EST**.*
+*This page rebuilds itself every time the data updates. Last rebuilt **Dec 20, 2026 4:09 PM EST** · results data from **Dec 20, 2026 4:08 PM EST**.*
 
 **Open the app:** https://dethdonald.github.io/AEW.Results/
 
@@ -143,10 +143,10 @@ Counts only results that are known (auto-read ones included).
 | 3 | Matt Jackson | 53–36–0 | Darby Allin | 29 |
 | 4 | Darby Allin | 50–22–1 | Andrade El Idolo | 29 |
 | 5 | Orange Cassidy | 45–45–0 | Megan Bayne | 28 |
-| 6 | Adam Page | 42–27–0 | Matt Jackson | 28 |
-| 7 | Kyle Fletcher | 42–22–0 | Nick Jackson | 28 |
-| 8 | Kevin Knight | 38–30–0 | Orange Cassidy | 26 |
-| 9 | Claudio Castagnoli | 38–31–2 | Mike Bailey | 23 |
+| 6 | Kyle Fletcher | 42–22–0 | Matt Jackson | 28 |
+| 7 | Adam Page | 42–27–0 | Nick Jackson | 28 |
+| 8 | Claudio Castagnoli | 38–31–2 | Orange Cassidy | 26 |
+| 9 | Kevin Knight | 38–30–0 | Mike Bailey | 23 |
 | 10 | Will Ospreay | 37–13–0 | Tommaso Ciampa | 23 |
 
 ## Title histories
@@ -447,6 +447,7 @@ Automatic data updates: **57** in the last 7 days (latest Dec 20, 2026 3:12 PM E
 
 | Date | Change |
 |---|---|
+| Dec 20, 2026 | Home: Latest news strip from AEW.com (three across, Next/back buttons) replaces the X box |
 | Dec 20, 2026 | Zero Hour shown inside its PPV's page (own section, old links redirect); X post falls back cleanly when X won't show it; no title badge on matches for a future title shot |
 | Dec 20, 2026 | Landing page: next show, its announced matches, AEW's latest X post, coming up, latest results, then hot feuds |
 | Dec 20, 2026 | Use the supplied logos for Summer Blockbuster, September to Remember, Revolution and Redemption (data/logos/) |
@@ -486,5 +487,4 @@ Automatic data updates: **57** in the last 7 days (latest Dec 20, 2026 3:12 PM E
 | Dec 19, 2026 | Use cleaned logos for weekly shows too |
 | Dec 19, 2026 | Logos: accept transparent artwork, save the cleaned files, retry rejected ones |
 | Dec 19, 2026 | Clean, transparent, same-size show logos; reject posters |
-| Dec 19, 2026 | Continental Classic standings on show pages; CC logo; vacant title graphic; bigger PPV logos |
 
