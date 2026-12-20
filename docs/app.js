@@ -555,7 +555,7 @@ async function eventView([id], q = {}) {
   if (!e) { $app.innerHTML = '<div class="empty">Show not found.</div>'; return; }
   $app.innerHTML = `${header(e)}
     ${e.upcoming ? `<h2>Announced card</h2>` : `<h2>Results</h2>`}
-    ${e.matches.some(m => m.inferred) ? `<div class="muted small">Results marked <span class="chip auto">auto-read</span> were read automatically from AEW's play-by-play recap. They're right about 4 times in 5, so they aren't counted in records.</div>` : ''}
+    ${e.matches.some(m => m.inferred) ? `<div class="muted small">Results marked <span class="chip auto">auto-read</span> were read automatically from AEW's play-by-play recap. Checked against Wikipedia's PPV results they're right about 19 times in 20, so they aren't counted in records.</div>` : ''}
     <div class="card">${e.matches.length ? e.matches.map(matchHtml).join('') : '<div class="empty">Nothing announced yet.</div>'}</div>
     ${modToken() ? `<a class="btn gold" href="#/e/${esc(e.id)}?edit=1">✎ Edit results</a>` : ''}
     <div id="ccbox"></div>

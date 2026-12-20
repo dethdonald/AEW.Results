@@ -90,7 +90,7 @@ def show_of(title: str) -> tuple[str, str]:
 # ---------------------------------------------------------------- names
 
 def _tokens(s: str) -> list[str]:
-    return re.findall(r"[a-z0-9]+", ascii_fold(s).lower().replace("’", "'").replace("'", ""))
+    return re.findall(r"[a-z0-9]+", ascii_fold(re.sub(r"[—–…]", " ", s)).lower().replace("’", "'").replace("'", ""))
 
 
 class Names:
@@ -127,6 +127,7 @@ class Names:
 
 def _strip_decor(s: str) -> str:
     s = re.sub(r"[“\"][^”\"]*[”\"]", " ", s)                     # quoted nicknames
+    s = re.sub(r",?\s*D\.M\.D\.?", "", s)                    # Dr. Britt Baker, D.M.D.
     s = re.sub(r"\((?:c|c\.|\d+|[\d.]+ pts?)\)", " ", s, flags=re.I)  # champion / tournament points
     s = re.sub(r"^.*?[’']s\s+(?=[A-Z])", "", s) if re.match(r"^[^,&]*?[’']s\s+[A-Z]", s) else s  # "Death Riders’ X"
     s = re.sub(r"^.*\bChampions?\b\s+(?=[A-Z])", "", s)            # "AEW TNT Champion X"
@@ -136,8 +137,8 @@ def _strip_decor(s: str) -> str:
 
 
 def _split_with(s: str) -> tuple[str, list[str]]:
-    mgr = re.findall(r"\((?:w/|with)\s*([^)]*)\)", s, flags=re.I)
-    s = re.sub(r"\((?:w/|with)\s*[^)]*\)", " ", s, flags=re.I)
+    mgr = re.findall(r"\((?:w/|with|accompanied by|led by)\s*([^)]*)\)", s, flags=re.I)
+    s = re.sub(r"\((?:w/|with|accompanied by|led by)\s*[^)]*\)", " ", s, flags=re.I)
     return clean(s), mgr
 
 
@@ -149,7 +150,7 @@ def _pieces(s: str, names: "Names | None" = None) -> list[str]:
         w = p.split()
         if names and len(w) == 1 and i + 1 < len(parts) and len(parts[i + 1].split()) == 2:
             cand = f"{p} {parts[i + 1].split()[-1]}"
-            if names.find(cand)[0]:  # even if a lone "Matt" is someone's name somewhere
+            if names.find(cand)[0] and _tokens(names.find(cand)[1]) == _tokens(cand):  # an exact name, even if a lone "Matt" is someone's
                 p = cand
         out.append(p)
     return out
@@ -165,6 +166,10 @@ def side(text: str, names: Names, people: dict) -> tuple[str, list[str], list[st
             if sid:
                 mgr_ids.append(sid)
     champ = bool(re.search(r"\(c\.?\)", text, flags=re.I))
+    text = re.sub(r",?\s*D\.M\.D\.?", "", text)
+    if len(re.findall(r"\((?!c\.?\))", text)) >= 2:
+        # several teams on one side: "The Brawling Birds (Alex Windsor and Jamie Hayter), Wrathlander (...) & ..."
+        text = re.sub(r"(?:[A-Z][\w’'.]*\s+){0,4}?[A-Z][\w’'.]*\s*\(([^()]*(?:\band\b|&|,)[^()]*)\)", r"\1", text)
     labels, ids = [], []
     dash = re.match(r"^([^—–(]{2,60}?)\s*[—–]\s*(.+)$", re.sub(r"\((?:c|c\.|\d+)\)", "", text, flags=re.I).strip())
     if dash:  # "The Acclaimed—Anthony Bowens & Max Caster"
@@ -182,7 +187,10 @@ def side(text: str, names: Names, people: dict) -> tuple[str, list[str], list[st
                 ids.append(sid)
         label = f"{tname} ({join_names(members)})"
     else:
-        for p in _pieces(_strip_decor(text), names):
+        pieces = _pieces(_strip_decor(text), names)
+        if len(_pieces(text, names)) > len(pieces):
+            pieces = [_strip_decor(p) for p in _pieces(text, names)]  # a title before the last name ate the list
+        for p in pieces:
             sid, nm = _ident(p, names, people)
             labels.append("{%s}" % sid if sid else nm)
             if sid:
@@ -276,10 +284,15 @@ FINISH = re.compile(
     r"to pin|three[- ]count|1-2-3|for the (?:win|victory|three)|picks? up the (?:win|victory)|"
     r"finished (?:the match|him|her|it|off)|advances?\b|advanced\b|and still\b|and new\b|is the new|are the new|"
     r"retains?\b|retained\b|wins? the match|won the match|winners?\b|victory\b|"
-    r"tapped (?:him|her|them|\w+) out|forced \w+ to tap|made \w+ tap|submitted \w+|submission victory|"
+    r"tapped (?:him|her|them|\w+) out|forced (?:\w+ ){1,3}?to (?:tap|submit)|made (?:\w+ ){1,3}?tap|submitted \w+|submission victory|"
     r"tapped out|taps out|tap out|submitted to|was pinned|got pinned|were pinned|counted out|disqualified|"
-    r"declared the winners?|couldn[’']t answer|could not answer)")
-LOSER_VERB = re.compile(r"(?i)^(tapped out|taps out|tap out|submitted to|was pinned|got pinned|were pinned|counted out|disqualified|couldn[’']t answer|could not answer)$")
+    r"declared the winners?|couldn[’']t answer|could not answer|"
+    r"(?:grabbed|grabs|stole|steals|scored|scoring|made|makes|make|earned|earns|secured|secures|picked up|took|takes|got) the (?:pin(?:fall)?|win|victory|three|fall)|"
+    r"won (?:via|by)|wins? (?:via|by)|by (?:referee|ref) stoppage|(?:referee|ref) stopped the match|"
+    r"pinning (?!attempts?|combinations?|predicament)\w+|picking up the (?:pin(?:fall)?|win|victory)|put (?:\w+ ){1,2}?to sleep|choked (?:\w+ ){1,2}?out|"
+    r"was forced to tap|were forced to tap|was made to tap|passed out|lost consciousness|"
+    r"disqualified|by disqualification|by dq\b|defeated|defeats)")
+LOSER_VERB = re.compile(r"(?i)^(tapped out|taps out|tap out|submitted to|was pinned|got pinned|were pinned|counted out|was forced to tap|were forced to tap|was made to tap|passed out|lost consciousness|couldn[’']t answer|could not answer)$")
 NOT_FINISH = re.compile(r"(?i)near ?fall|two[- ]count|kick(?:ed|s)? out|pin attempt|nearly|almost|attempted|tried|"
                         r"went for|looked for|broke up|break up|but \w+ (?:kicked|got) |rope break|to break")
 
@@ -290,30 +303,38 @@ def _side_keys(side_names: list[list[str]]) -> list[set]:
         toks = set()
         for nm in names:
             toks.update(w for w in _tokens(_strip_decor(nm)) if len(w) > 2 and w not in STOP)
+            # nicknames ("Hangman") and team initials ("BCC" for Blackpool Combat Club)
+            for nick in re.findall(r"[“\"]([^”\"]{2,30})[”\"]", nm):
+                toks.update(w for w in _tokens(nick) if len(w) > 3 and w not in STOP)
+            for team in re.findall(r"((?:[A-Z][\w’']+\s+){1,3}[A-Z][\w’']+)\s*(?:\(|[—–])", nm):
+                ini = "".join(w[0] for w in team.split() if w.lower() != "the").lower()
+                if len(ini) >= 3:
+                    toks.add(ini)
         keys.append(toks)
     common = set.intersection(*keys) if keys else set()
     return [k - common for k in keys]
 
 
-CLAUSE = re.compile(r"(?i)\s*(?:,|;|—|–|\bbut\b|\bhowever\b|\bthen\b|\band\b|\bwhen\b|\bafter\b|\bbefore\b|\buntil\b|\bas\b)\s*")
+CLAUSE = re.compile(r"(?i)\s*(?:,|;|—|–|\bbut\b|\bhowever\b|\bthen\b|\band\b|\bwhen\b|\bafter\b|\bbefore\b|\buntil\b|\bas\b|\bthat\b|\bwhile\b)\s*")
+CHAMP_SUBJ = re.compile(r"(?i)^the (?:champ|champion|champions|titleholders?)\b")
 PRONOUN = re.compile(r"(?i)^(?:he|she|they|the champion|the challenger)\b")
 
 
+POST_MATCH = re.compile(r"(?i)^(?:after the (?:match|bell)|post[- ]match|backstage|later(?: tonight)?|earlier|"
+                        r"meanwhile|elsewhere|up next|coming up|next week|[A-Z][a-z]+ (?:was|were) (?:backstage|shown|seen))")
+
+
 def winner_from_prose(paragraphs: list[str], side_names: list[list[str]]) -> int | None:
-    """Index of the winning side: every finishing sentence votes, the first one counts double."""
-    votes = {}
-    first = True
+    """Index of the winning side. A long match has false finishes on the way, so the last finishing
+    sentence of the match counts (stopping where the write-up moves on to what happened afterwards)."""
+    w = None
     for i in range(len(paragraphs)):
-        w = _first_finish(paragraphs[i:i + 1], side_names, carry=paragraphs[:i])
-        if w is not None:
-            votes[w] = votes.get(w, 0) + (2 if first else 1)
-            first = False
-    if not votes:
-        return None
-    best = sorted(votes.items(), key=lambda kv: -kv[1])
-    if len(best) > 1 and best[0][1] == best[1][1]:
-        return None  # a tie means we can't tell
-    return best[0][0]
+        if i > 0 and POST_MATCH.match(paragraphs[i].strip()):
+            break
+        x = _first_finish(paragraphs[i:i + 1], side_names, carry=paragraphs[:i])
+        if x is not None:
+            w = None if x == -1 else x
+    return w
 
 
 def _first_finish(paragraphs: list[str], side_names: list[list[str]], carry=()) -> int | None:
@@ -326,6 +347,7 @@ def _first_finish(paragraphs: list[str], side_names: list[list[str]], carry=()) 
     keys = _side_keys(side_names)
     if not keys or not all(keys):
         return None
+    champ_side = next((k for k, sn in enumerate(side_names) if any(re.search(r"\(c\.?\)", x) for x in sn)), None)
 
     def mentions(text):
         out = []
@@ -345,16 +367,41 @@ def _first_finish(paragraphs: list[str], side_names: list[list[str]], carry=()) 
                 if NOT_FINISH.search(before[-60:] + " " + fm.group(0)):
                     continue
                 verb = fm.group(1).lower()
+                if verb == "disqualified" and len(keys) == 2:
+                    ma = mentions(sent[fm.end():fm.end() + 60])
+                    mb = mentions(before)
+                    if ma and re.search(r"(?i)\b(?:ref|referee|official)\b", before):
+                        return 1 - ma[0]  # "The ref disqualified Christian"
+                    if mb and re.search(r"(?i)\b(?:was|were|got|been) $", before):
+                        return 1 - mb[-1]  # "Christian was disqualified"
+                    continue
                 if LOSER_VERB.match(verb):
                     mb = mentions(before)
                     if mb and len(keys) == 2:
                         return 1 - mb[-1]
+                    if mb:
+                        return -1  # someone in a multi-way lost: we can't say who won
                     continue
                 clauses = [c for c in CLAUSE.split(before) if c and c.strip()]
-                for c in reversed(clauses):
+                clauses = [c.strip() for c in clauses]
+                for ci in range(len(clauses) - 1, -1, -1):
+                    c = clauses[ci]
+                    if CHAMP_SUBJ.match(c) and champ_side is not None:
+                        return champ_side
+                    if PRONOUN.match(c):
+                        for e_ in reversed(clauses[:ci]):  # "Hobbs stunned the crowd after he hit..."
+                            if e_[:1].isupper():
+                                me = mentions(" ".join(e_.split()[:5]))
+                                if me:
+                                    return me[0]
+                        if prev_subject is not None:
+                            return prev_subject
+                    if c[:1].islower():
+                        continue  # "...countered, blasted Page with the Blade Runner, and pinned Page": no subject here
+                    m = mentions(" ".join(c.split()[:5]))  # the subject opens the clause; later names are objects
+                    if m:
+                        return m[0]
                     m = mentions(c)
-                    if PRONOUN.match(c.strip()) and prev_subject is not None:
-                        return prev_subject
                     if m:
                         return m[0]
                 ma = mentions(sent[fm.end():])  # "And still TNT Champion... Darby Allin!"
@@ -368,6 +415,157 @@ def _first_finish(paragraphs: list[str], side_names: list[list[str]], carry=()) 
     return None
 
 
+def _join_split_heads(blocks):
+    """'Powerhouse Hobbs (c.)' / 'vs.' / '“The Last Real Man” Silas Young!' as three bold lines -> one heading."""
+    out = []
+    i = 0
+    while i < len(blocks):
+        tag, txt = blocks[i]
+        if out and re.fullmatch(r"\s*vs\.?\s*", txt) and i + 1 < len(blocks) \
+                and len(out[-1][1]) < 160 and len(blocks[i + 1][1]) < 160:
+            # also plain lines: 'Roderick Strong (with The Kingdom)' / 'vs.' / '“Hangman” Adam Page!'
+            out[-1] = ["b", f"{out[-1][1].rstrip()} vs. {blocks[i + 1][1].strip()}"]
+            i += 2
+            continue
+        if out and out[-1][0] in HEAD_TAGS and re.match(r"^\s*vs\.?\s+\S", txt) and len(txt) < 160 \
+                and len(out[-1][1]) < 160:
+            out[-1] = ["b", f"{out[-1][1].rstrip()} {txt.strip()}"]  # 'A vs. B' / 'vs. C' / 'vs. D'
+            i += 1
+            continue
+        if tag not in HEAD_TAGS and len(txt) < 400 and PROSE_INTRO.match(txt) and not re.match(r"(?i)(?:it was|then|next was)\b", txt) \
+                and _prose_vs(txt) != txt:
+            tag = "b"  # 'This was followed by A versus B!'
+        elif tag not in HEAD_TAGS and len(txt) < 170 and re.search(r"\s+vs\.?\s+", txt) \
+                and "." not in re.sub(r"\bvs\.|\b(?:Jr|Mr|Dr|St|c)\.|\b[A-Z]\.|\.(?=\w)", "", txt) \
+                and not re.search(r"(?i)\b(?:said|says|will|would|next|tonight|faces?|facing|takes? on|challenge)\b", txt):
+            tag = "b"  # a match line written as a plain paragraph
+        out.append([tag, txt])
+        i += 1
+    return out
+
+
+INTRO = re.compile(r"(?i)^(?:.{0,160}?,\s*)?(?:with|as|this was followed by|it was|it(?:’|')s|this was|was|up next was|next up was|next was|"
+                   r"up next(?:,| it was)?|kicking off(?: tonight(?:’|')s show)?(?:,| was)?|opening the show(?:,| was)?|"
+                   r"in the main event(?:,| it was)?|tonight(?:’|')s main event(?: was)?|then)\s+(?:the\s+)?(?=\S)")
+
+
+PROSE_INTRO = re.compile(
+    r"(?i)^(?:this was followed by|kicking (?:off|things off)[^—:]{0,40}?[—:,]|"
+    r"it was time for (?:the |a |an )?(?P<t1>[^—:]{0,70}?(?:main event|match|bout|contest))(?:\s+with\b|\s*[—:,])|"
+    r"(?:up )?next (?:was|up was) (?:the |a |an )?(?P<t2>[^—:]{0,70}?(?:match|bout|contest))\s+with\b|"
+    r"(?:the|our) (?:next|first|opening|last|final|main) (?:match|contest|bout|event)(?: of the (?:night|evening)| tonight)? (?:was|saw)"
+    r"(?:(?: for)? (?:a|an|the) (?P<t3>[^—:,]{0,60}?(?:match|bout|Championship|Title))\s+with\b)?|"
+    r"(?:the )?main event(?: of the (?:night|evening)| tonight)? was(?: (?:a|an|the) (?P<t4>[^—:,]{0,60}?(?:match|bout))\s+with\b)?|"
+    r"in (?:a|an|the) [^,]{2,40},\s*it was|it was|next was|then)\s*")
+PROSE_SEP = re.compile(r"(?i)\s+(?:defending (?:(?:their|her|his|the) [\w’' ]{0,30}?(?:titles?|championships?|belts?) )?against|"
+                       r"facing|versus|against|taking on|vs\.?)\s+")
+
+
+def _prose_vs(txt: str) -> str:
+    """'The next match of the evening was Dr. Britt Baker, D.M.D. facing Priscilla Kelly!' -> 'A vs. B'
+    (keeping a title: 'AEW TNT Championship match: A vs. B')."""
+    sents = re.split(r"(?<=[!?.])(?<!vs\.)(?<!Jr\.)(?<!Mr\.)(?<!Dr\.)(?<!St\.)(?<!D\.M\.D\.)\s+(?=[“\"A-Z#])", txt.strip())
+    for sent in sents:
+        m = PROSE_INTRO.match(sent)
+        if not m:
+            continue
+        mtype = next((g for g in (m.group("t1"), m.group("t2"), m.group("t3"), m.group("t4")) if g), "") or ""
+        body = sent[m.end():]
+        sp = PROSE_SEP.search(body)
+        if not sp:
+            continue
+        a, b = body[:sp.start()], re.sub(r"[!.]+$", "", body[sp.end():])
+        a = re.sub(r",\s*the [^,]*?(?:Champions?|Champs?)\s*,?", " ", a).strip(" ,")
+        b = re.sub(r"^(?:the\s+)?(?:#\d+\s+ranked\s+)?(?:challengers?|team(?: of)?)\s*,?\s*", "", b).strip(" ,")
+        if len(a) > 160 or len(b) > 160 or not _name_list(re.sub(r"(?i)^the\s+", "", a), 0.3) \
+                or not _name_list(re.sub(r"(?i)^the\s+", "", b), 0.3):
+            continue
+        mtype = "" if re.search(r"(?i)main event|^match$", mtype) else mtype
+        return f"{mtype}: {a} vs. {b}" if mtype else f"{a} vs. {b}"
+    return txt
+
+
+def _intro_head(txt: str) -> str:
+    """'Kicking off tonight’s show, making their debut, it was #FTR—Dax & Cash vs. The Butcher & The Blade!'
+    and 'It was time for a six-man tag team match! A & B vs. C & D!' -> just the match line."""
+    parts = [p for p in re.split(r"(?<=[!?.])(?<!vs\.)(?<!Jr\.)(?<!Mr\.)(?<!Dr\.)(?<!St\.)\s+(?=[“\"A-Z#])", txt) if p.strip()]
+    seg = next((p for p in parts if re.search(r"\s+vs\.?\s+", p)), txt)
+    first_vs = re.search(r"\s+vs\.?\s+", seg).start()
+    m = INTRO.match(seg[:first_vs])
+    if m and m.end() < first_vs:
+        seg = seg[m.end():]
+    return seg.strip()
+
+
+def _clean_side(t: str) -> str:
+    """'Kicking things off tonight—“Mad King” Eddie Kingston' / 'Wardlow was up next' -> the names."""
+    t = t.strip()
+    m = re.match(r"^(.*?)(?:…|—|:)\s*(.+)$", t)
+    if m and not _name_list(m.group(1), 0.3):
+        t = m.group(2)
+    t = re.sub(r"(?i)^(?:followed by|and then|then|and|our (?:opening|first|next) (?:contest|match|bout)(?: tonight)? (?:was|saw))\s+", "", t)
+    t = re.sub(r"(?i),?\s+(?:was|were|is|are)\s+(?:up\s+)?(?:next|our|the|in)\b.*$|\s+ends in\b.*$|,\s+in a (?:rematch|re-match)\b.*$", "", t)
+    t = re.sub(r"\((?:who|the|a|an|currently|#|#?\d+[- ]\d+)[^)]*\)", "", t)
+    t = re.sub(r",?\s*(?:accompanied by|with) [^()]*(?=\))", "", t)  # 'SCU (Kazarian and Sky, accompanied by Daniels)'
+
+    m = re.match(r"^(.*?\b(?:was|saw|it was|it(?:’|')ll be|will be|featured)\s+)(.+)$", t)
+    if m and not _name_list(m.group(1), 0.3):
+        t = m.group(2)  # 'The main event of the evening was Darby Allin'
+    t = re.sub(r"^(?:(?:[#\d]\S*|[a-z][\w’'-]*)\s+){1,4}(?=[“\"A-Z])", "", t)  # 'former champ Thunder Rosa'
+    t = re.sub(r"(?i)\s+in (?:a|an|the)\s+[^,()]*$|\s+followed this\.?$|[.!]+$", "", t)
+    return t.strip(" ,")
+
+
+def _name_list(t: str, tolerance: float = 0.0) -> bool:
+    """Does this look like only names ("The Young Bucks (Matt & Nick Jackson)"), not a sentence?"""
+    t = re.sub(r"\([^()]*\)|[“\"][^”\"]*[”\"]|[’']s\b", " ", t)
+    words = re.findall(r"[^\s,&]+", t)
+    small = {"and", "&", "the", "of", "de", "del", "el", "la", "da", "jr.", "jr", "dr.", "d.m.d.", "x", "team", "vs.", "vs"}
+    lower = [w for w in words if not (w[:1].isupper() or w[:1].isdigit() or w.lower() in small or w[:1] in "#@!")]
+    return bool(words) and len(lower) <= tolerance * len(words)
+
+
+SEP = re.compile(r"\s+(?:vs\.?|versus|against|faced(?: off against)?|took on|(?:were |was )?(?:scheduled )?to (?:face|wrestle|take on)|challenging|battled)\s+(?:the team of\s+)?")
+
+
+def _prose_matches(blocks, names: Names, people: dict) -> list[tuple[str, list[str], list[str]]]:
+    """The first AEW recaps (late 2019) tell each match in a paragraph with no heading:
+    'Brandon Cutler faced “the Chairman” Shawn Spears (accompanied by Tully Blanchard). Spears was...'
+    -> [(match type, [side A, side B], the paragraphs about it)]"""
+    found = []
+    for tag, txt in blocks:
+        if tag != "p":
+            if found:
+                found[-1][2].append(txt)
+            continue
+        first = re.split(r"(?<=[.!?])(?<!vs\.)(?<!Jr\.)(?<!Dr\.)(?<!D\.M\.D\.)\s+(?=[“\"A-Z])", txt, 1)
+        sent, rest = first[0], (first[1] if len(first) > 1 else "")
+        m = SEP.search(sent)
+        if m and not re.match(r"^[“\"]", sent) and not PREVIEW.search(sent):
+            left, right = sent[:m.start()], sent[m.end():]
+            left = re.sub(r"\((?:with|accompanied by|w/)[^)]*\)", "", left)
+            left = re.split(r"(?i):\s+|—|,\s*with\s+|,\s*as\s+(?:the\s+)?|\bwith\s+(?=[A-Z“\"])|\b(?:it was|was|were)\s+(?!out\b)", left)[-1]
+            left = re.sub(r"(?i)^(?:the\s+)?(?:inner circle|elite)['’]s\s+", "", left).strip(" ,")
+            left = re.sub(r"[“\"][^”\"]*[”\"],?", "", left)
+            left = re.sub(r",\s*(?:two|both|the|who)\b.*$|\s+were out next.*$|,?\s+making\b.*$", "", left).strip(" ,")
+            right = re.split(r"(?i),?\s+(?:in (?:a|an|our|the)\b|was up next|were up next|followed|making|for (?:the|a)\b|who\b|"
+                             r"the current|as\b|to (?:open|kick|start)\b|with (?=[A-Z])|accompanied)|(?<!Dr)(?<!Jr)(?<!Mr)(?<!D\.M\.D)\.\s|[.!]$", right)[0]
+            right = re.sub(r",\s*$", "", right)
+            a = side(left, names, people)
+            b = side(right, names, people)
+            if (a[1] or b[1]) and _name_list(left) and _name_list(right) and not set(a[1]) & set(b[1]) \
+                    and len(left) < 160 and len(right) < 160:
+                mtype = ""
+                tm = re.search(r"(?i)((?:AEW|ROH)[^,.]*?(?:Championship|Title)(?: Tournament)?(?: [\w-]+ (?:Round|Final|Finals|Semi-Final))?)", sent)
+                if tm and not re.search(r"(?i)tournament", tm.group(1)):
+                    mtype = tm.group(1) + " Match"
+                found.append([mtype, [left, right], [rest] if rest else []])
+                continue
+        if found:
+            found[-1][2].append(txt)
+    return found
+
+
 def parse_article(art: dict, names: Names, people: dict) -> dict | None:
     title = art.get("title", "")
     d = title_date(title, art.get("date"))
@@ -379,9 +577,9 @@ def parse_article(art: dict, names: Names, people: dict) -> dict | None:
     pending, pending_type, prose = None, "", []
 
     def close():
-        nonlocal pending, prose
+        nonlocal pending, prose, preview
         if pending:
-            mtype, raw_sides, head = pending
+            mtype, raw_sides, head, was_preview = pending
             draw = DRAW.search(head) or next((DRAW.search(p) for p in prose[-2:] if DRAW.search(p)), None)
             if draw:
                 matches.append(_build(mtype, raw_sides, "D", names, people, method=draw.group(1).capitalize()))
@@ -392,25 +590,35 @@ def parse_article(art: dict, names: Names, people: dict) -> dict | None:
                 if w is not None:
                     raw = raw_sides[w:w + 1] + raw_sides[:w] + raw_sides[w + 1:]
                     matches.append(_build(mtype, raw, "W", names, people, inferred=True))
-                else:
+                    preview = False  # it was wrestled tonight: we're back in the results
+                elif was_preview:
+                    pass  # announced for a later show
+                elif prose:  # a heading with nothing after it was a headline, not a match
                     tmp["res"] = "O"
                     tmp["inferred"] = True
                     matches.append(tmp)
         pending, prose = None, []
 
     preview = False
-    for tag, txt in blocks:
+    # newer write-ups head each match "Match: A def. B"; their other "A vs. B" headings are story headlines
+    def_heads = sum(1 for t_, x_ in blocks if t_ in ("h2", "h3", "h4") and " def. " in x_) >= 2
+    for tag, txt in _join_split_heads(blocks):
+        if def_heads and tag in ("h2", "h3", "h4") and " def. " not in txt:
+            close()
+            continue
         is_head = tag in HEAD_TAGS
+        if is_head and " def. " not in txt and not re.search(r"\s+vs\.?\s+", txt):
+            txt = _prose_vs(txt)
+        if is_head and re.search(r"\s+vs\.?\s+", txt) and " def. " not in txt:
+            txt = _intro_head(txt)
         if is_head and PREVIEW.search(txt) and " def. " not in txt:
             close()
-            preview = True
+            preview = True  # "Next week: ..." — matches named from here on must prove they happened
             continue
-        if preview and is_head and not re.search(r"\s+vs\.?\s+|\bdef\.", txt):
-            pass
-        if preview and (re.match(r"^\s*[-•*]", txt) or (is_head and re.search(r"\s+vs\.?\s+", txt))):
+        if preview and re.match(r"^\s*[-•*]", txt):
             continue
         if is_head or " def. " in txt[:200]:
-            if " def. " in txt and len(txt) < 260:
+            if " def. " in txt and (len(txt) < 260 or (tag in ("h2", "h3", "h4") and len(txt) < 700)):
                 close()
                 m = match_from_def(txt, names, people, pending_type)
                 if m:
@@ -423,8 +631,11 @@ def parse_article(art: dict, names: Names, people: dict) -> dict | None:
                 mtype, rest = _type_and_rest(txt.rstrip("!"))
                 rest = re.sub(r"\s*[-–—]\s*(?:time limit draw|no contest).*$", lambda x: x.group(0), rest, flags=re.I)
                 raw_sides = [p for p in re.split(r"\s+vs\.?\s+", re.sub(r"[!]+$", "", rest)) if p.strip()]
+                raw_sides = [_clean_side(x) for x in raw_sides]
+                if not all(_name_list(x, 0.3) for x in raw_sides):
+                    raw_sides = []  # a sentence that happens to contain "vs.", not a match line
                 if len(raw_sides) >= 2:
-                    pending = (mtype or pending_type, raw_sides, txt)
+                    pending = (mtype or pending_type, raw_sides, txt, preview)
                 pending_type = ""
                 continue
             if is_head:
@@ -437,6 +648,23 @@ def parse_article(art: dict, names: Names, people: dict) -> dict | None:
         elif pending:
             prose.append(txt)
     close()
+    if len(matches) < 3 and d < "2020-07-01":
+        have = [set(x for side_ in m_["ids"] for x in side_) for m_ in matches]
+        for mtype, raw_sides, prose_ in _prose_matches(blocks, names, people):
+            tmp = _build(mtype, raw_sides, "U", names, people)
+            if any(set(x for side_ in tmp["ids"] for x in side_) <= h for h in have):
+                continue
+            draw = next((DRAW.search(p_) for p_ in prose_[:3] if DRAW.search(p_)), None)
+            if draw:
+                matches.append(_build(mtype, raw_sides, "D", names, people, method=draw.group(1).capitalize()))
+                continue
+            side_names = [[names.name_of.get(i, i) for i in ids] + [s_] for ids, s_ in zip(tmp["ids"], raw_sides)]
+            w = winner_from_prose(prose_[:4], side_names)
+            if w is not None:
+                matches.append(_build(mtype, raw_sides[w:w + 1] + raw_sides[:w] + raw_sides[w + 1:], "W", names, people, inferred=True))
+            else:
+                tmp["res"], tmp["inferred"] = "O", True
+                matches.append(tmp)
     # the summary list at the top repeats the result headings: keep each match once
     seen, unique = set(), []
     for m in matches:
@@ -444,7 +672,11 @@ def parse_article(art: dict, names: Names, people: dict) -> dict | None:
         if key not in seen:
             seen.add(key)
             unique.append(m)
-    matches = unique
+    def sig(m_):
+        return frozenset(frozenset(x) for x in m_["ids"] if x)
+    decided = {sig(m_) for m_ in unique if m_["res"] in ("W", "D") and sig(m_)}
+    # a write-up that lists the card before recapping it: keep the recap's result, not the bare listing
+    matches = [m_ for m_ in unique if m_["res"] in ("W", "D") or sig(m_) not in decided]
     if not matches:
         return None
     venue, loc = location_of(blocks)

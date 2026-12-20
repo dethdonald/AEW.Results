@@ -145,6 +145,29 @@ def collect_events(today: str):
     return events + past, upcoming, names, titles, announced
 
 
+def expand_team_ids(events: list[dict]):
+    """A team written without its members ("The Young Bucks") becomes the wrestlers, so their records,
+    title reigns and timelines see the match."""
+    tm = _load(ROOT / "data" / "team_members.json", {})
+    for e in events:
+        for m in e["matches"]:
+            for k, side in enumerate(m["ids"]):
+                if not any(i in tm for i in side):
+                    continue
+                new = []
+                for i in side:
+                    for x in tm.get(i, [i]):
+                        if x not in new:
+                            new.append(x)
+                m["ids"][k] = new
+                lab = m["sides"][k]
+                for i in side:
+                    if i in tm:
+                        inner = " & ".join("{%s}" % x for x in tm[i])
+                        lab = lab.replace("{%s}" % i, inner)
+                m["sides"][k] = lab
+
+
 def drop_preview_leftovers(events: list[dict]):
     """A results article that ends with a plug for the next show ("Next week on Dynamite: ...") leaves
     matches with no winner. If the same pairing is on a show within the next 8 days, it was a preview."""
@@ -568,6 +591,7 @@ def build_all():
     now = datetime.now(timezone.utc).isoformat(timespec="minutes")
     today = datetime.now(ET).date().isoformat()
     events, upcoming_cards, names, titles, announced = collect_events(today)
+    expand_team_ids(events)
     drop_preview_leftovers(events)
     moderation.apply(_load(ROOT / "docs" / "data" / "overrides.json", {}), events, upcoming_cards)
     for line in check_reigns_against_results(titles, events, names):
