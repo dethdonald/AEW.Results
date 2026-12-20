@@ -376,7 +376,9 @@ def build_all():
                     if a["best"] is None or rank.index(f) > rank.index(a["best"]):
                         a["best"] = f
                     a["wins"] += f == "Winner"
-        _save(DATA / "cc.json", {"years": sorted(years, key=lambda y: -y["year"]),
+        logo_file = wiki._infobox_file(cc_pages.get(wiki.CC_MAIN, ""))
+        _save(DATA / "cc.json", {"logo": f"https://en.wikipedia.org/wiki/Special:FilePath/{logo_file}?width=400" if logo_file else None,
+                                 "years": sorted(years, key=lambda y: -y["year"]),
                                  "all": sorted(allt.values(), key=lambda a: (-a["total"], a["name"]))})
 
     # ---- per-year event files

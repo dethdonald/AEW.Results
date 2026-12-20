@@ -113,13 +113,15 @@ const tkey = n => n.toLowerCase().replace(/^aew\s+/, '').replace(/[^a-z0-9]+/g, 
 async function timelines() { return D.tl ||= j('data/title_timelines.json'); }
 const daysBetween = (a, b) => Math.max(1, Math.round((new Date(b) - new Date(a)) / 864e5));
 const todayIso = () => new Date().toLocaleDateString('en-CA');
+const vacantFace = (cls = 'mini') => `<span class="${cls} vacantface" title="Vacant"><span>?</span></span>`;
 const holderFaces = (r, cls = 'mini') => (r?.ids || []).slice(0, 3).map(id => avatar(id, cls, false)).join('');
 
 async function titlesView() {
-  const tl = await timelines();
-  $app.innerHTML = `<h1>Championships</h1><a class="card titlecard-row cclink" href="#/cc"><div class="ccicon">CC</div><div class="grow"><div class="kicker">Tournament</div><div>Continental Classic</div><div class="muted small">Points and head-to-head grid for every year</div></div></a>` + Object.values(tl).map(t => {
+  const [tl, cc] = await Promise.all([timelines(), D.cc ||= tryJ('data/cc.json')]);
+  D.cc = cc;
+  $app.innerHTML = `<h1>Championships</h1><a class="card titlecard-row cclink" href="#/cc">${cc?.logo ? `<img class="cclogo" src="${esc(cc.logo)}" alt="Continental Classic" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=ccicon>C²</div>'">` : '<div class="ccicon">C²</div>'}<div class="grow"><div class="kicker">Tournament</div><div>Continental Classic</div><div class="muted small">Points and head-to-head grid for every year</div></div></a>` + Object.values(tl).map(t => {
     const c = t.current;
-    return `<a class="card titlecard-row" href="#/title/${tkey(t.name)}"><div class="faceset">${c ? holderFaces(c) : '<span class="mini"><span>—</span></span>'}</div>
+    return `<a class="card titlecard-row" href="#/title/${tkey(t.name)}"><div class="faceset">${c ? holderFaces(c) : vacantFace()}</div>
       <div class="grow"><div class="kicker">${esc(t.name.replace(/^AEW /, ''))}</div>
       <div>${c ? esc(plain(c.label)) : '<span class="muted">Vacant</span>'}</div>
       <div class="muted small">${t.reigns.filter(r => !r.vacant).length} reigns since ${yr(t.first)} · ${t.matches.length} title matches</div></div></a>`;
@@ -191,7 +193,7 @@ async function titleView([key]) {
     const col = colorOf(r);
     return `<div class="reign ${r.vacant ? 'vacant' : ''}" style="left:${l}px;width:${w}px;${r.vacant ? '' : `--c:${col}`}" ${href ? `onclick="location.hash='${href}'"` : ''}
       title="${esc(plain(r.label))}: ${esc(fmtDate(r.date))} – ${r.end ? esc(fmtDate(r.end)) : 'now'}">
-      ${w > 46 && !r.vacant ? `<div class="rf">${holderFaces(r)}</div>` : ''}${w > 70 ? `<div class="rn">${esc(plain(r.label).replace(/\s*\(.*\)$/, ''))}</div>` : ''}</div>`;
+      ${w > 46 ? `<div class="rf">${r.vacant ? vacantFace() : holderFaces(r)}</div>` : ''}${w > 70 ? `<div class="rn">${esc(plain(r.label).replace(/\s*\(.*\)$/, ''))}</div>` : ''}</div>`;
   }).join('');
   const dots = marks.map(m => {
     const changed = m.res === 'new' || m.res === 'won';
@@ -209,7 +211,7 @@ async function titleView([key]) {
   const list = reigns.slice().reverse().map(r => {
     const ms = t.matches.filter(m => m.date >= r.date && (r.end ? m.date <= r.end : true) && (r.vacant || m.champ.some(id => r.ids.includes(id)) || m.winner.some(id => r.ids.includes(id))));
     return `<div class="card reigncard ${r.vacant ? 'vacant' : ''}" style="${r.vacant ? '' : `--c:${colorOf(r)}`}"><div class="row" style="border:0;padding:0 0 6px">
-      <div class="faceset">${r.vacant ? '' : holderFaces(r)}</div><div class="grow">
+      <div class="faceset">${r.vacant ? vacantFace() : holderFaces(r)}</div><div class="grow">
       <div><b>${r.vacant ? esc(r.label) : label(r.label)}</b>${r.end ? '' : ' <span class="chip on-roster">Current</span>'}</div>
       <div class="muted small">${fmtDate(r.date)} – ${r.end ? fmtDate(r.end) : 'now'} · ${daysBetween(r.date, r.end2)} day${daysBetween(r.date, r.end2) === 1 ? '' : 's'}${r.event ? ' · ' + esc(r.event) : ''}</div></div>
       ${r.n && !r.vacant ? `<span class="muted small">#${esc(r.n)}</span>` : ''}</div>
@@ -219,7 +221,7 @@ async function titleView([key]) {
   }).join('');
 
   $app.innerHTML = `<div class="kicker"><a href="#/titles">Championships</a></div><h1>${esc(t.name.replace(/^AEW /, 'AEW '))}</h1>
-    <div class="muted small">${t.current ? 'Champion: ' + label(t.current.label) : 'Currently vacant'}</div>
+    <div class="muted small champline">${t.current ? `${holderFaces(t.current)} Champion: ${label(t.current.label)}` : `${vacantFace()} Currently vacant`}</div>
     <div class="stats"><div class="stat"><b>${real.length}</b><span>Reigns</span></div><div class="stat"><b>${t.matches.length}</b><span>Title matches</span></div>
       <div class="stat"><b>${longest ? daysBetween(longest.date, longest.end2) : 0}</b><span>Longest (days)</span></div><div class="stat"><b>${mostK ? mostK[1] : 0}</b><span>Most reigns</span></div></div>
     <div class="muted small">Longest: ${longest ? label(longest.label) : '—'} · Most reigns: ${mostK ? label(mostK[0]) : '—'}</div>
@@ -468,7 +470,60 @@ async function eventView([id], q = {}) {
     ${e.matches.some(m => m.inferred) ? `<div class="muted small">Results marked <span class="chip auto">auto-read</span> were read automatically from AEW's play-by-play recap. They're right about 4 times in 5, so they aren't counted in records.</div>` : ''}
     <div class="card">${e.matches.length ? e.matches.map(matchHtml).join('') : '<div class="empty">Nothing announced yet.</div>'}</div>
     ${modToken() ? `<a class="btn gold" href="#/e/${esc(e.id)}?edit=1">✎ Edit results</a>` : ''}
+    <div id="ccbox"></div>
     <div class="foot">${sourceLink(e)}</div>`;
+  ccOnShow(e).catch(() => {});
+}
+
+// Continental Classic: on a show with tournament matches, the standings and grid as they stood after it
+async function ccOnShow(e) {
+  if (!/^(11|12|01)/.test(e.date.slice(5))) return;
+  const hasCC = e.matches.some(m => /continental classic|\bC2\b|gold league|blue league/i.test(m.type || ''));
+  if (e.cat === 'Pre-show' && !hasCC) return;
+  const cc = D.cc = await (D.cc ||= tryJ('data/cc.json'));
+  const y = cc?.years?.find(y => y.matches?.some(m => m.d === e.date));
+  const box = document.getElementById('ccbox');
+  if (!y || !box) return;
+  const done = y.matches.filter(m => m.d <= e.date && !m.pending);
+  const today = y.matches.filter(m => m.d === e.date);
+  const leagueStageOver = !y.matches.some(m => (m.st === 'G' || m.st === 'B') && m.d > e.date);
+  const stageLine = today.some(m => m.st === 'F') ? 'the final' : today.some(m => m.st === 'SF') ? 'the semifinals' : null;
+  const html = y.leagues.map(lg => {
+    const L = lg.name[0].toUpperCase(), col = LEAGUE_COLOR(lg.name);
+    const ms = done.filter(m => m.st === L);
+    const tab = new Map(lg.rows.map(r => [r.id, { id: r.id, name: r.name, pts: 0, rec: [0, 0, 0] }]));
+    const cell = new Map(), now = new Set();
+    for (const m of ms) {
+      const [a, b] = m.ids;
+      for (const [me, opp] of [[a, b], [b, a]]) {
+        const t = tab.get(me); if (!t) continue;
+        const r = m.draw ? 'D' : m.w === me ? 'W' : 'L';
+        t.rec[{ W: 0, L: 1, D: 2 }[r]]++;
+        t.pts += r === 'W' ? 3 : r === 'D' ? 1 : 0;
+        cell.set(me + '|' + opp, { r, t: m.t });
+        if (m.d === e.date) now.add(me + '|' + opp);
+      }
+    }
+    if (leagueStageOver) for (const r of lg.rows) if (r.pts != null) tab.get(r.id).pts = r.pts;  // official totals (count walkovers)
+    const rows = [...tab.values()].sort((p, q) => q.pts - p.pts || q.rec[0] - p.rec[0] || ccName(p.id).localeCompare(ccName(q.id)));
+    const fought = new Set(today.filter(m => m.st === L).flatMap(m => m.ids));
+    const standings = rows.map((r, i) => `<a class="row ccrow ${fought.has(r.id) ? 'q' : ''}" href="#/w/${esc(r.id)}" style="--lc:${col}">
+        <div class="ccpos">${i + 1}</div>${avatar(r.id, 'mini', false)}<div class="grow"><div class="ellipsis">${esc(ccName(r.id, r.name))}</div>
+        <div class="muted small">${r.rec[0]}W ${r.rec[1]}L${r.rec[2] ? ` ${r.rec[2]}D` : ''}${fought.has(r.id) ? ' · wrestled tonight' : ''}</div></div>
+        <div class="ccpts">${r.pts}<small>pts</small></div></a>`).join('');
+    const ids = lg.rows.map(r => r.id);
+    const short = id => (lg.short && lg.cols ? lg.short[lg.cols.indexOf(id)] : null) || ccName(id).split(' ').slice(-1)[0];
+    const grid = `<div class="ccgrid"><table><tr><th class="corner" style="color:${col}">${esc(lg.name.replace(/ League/i, ''))}</th>${ids.map(id => `<th>${avatar(id, 'mini', false)}<div>${esc(short(id))}</div></th>`).join('')}<th>Pts</th></tr>
+      ${ids.map(me => `<tr><th class="rowh">${avatar(me, 'mini', false)}<span>${esc(short(me))}</span></th>${ids.map(opp => {
+        if (me === opp) return '<td class="self"></td>';
+        const c = cell.get(me + '|' + opp);
+        if (!c) return '<td class="tbd" title="Not wrestled yet">·</td>';
+        return `<td class="${c.r}${now.has(me + '|' + opp) ? ' now' : ''}" title="${esc(`${ccName(me)} ${c.r === 'W' ? 'beat' : c.r === 'L' ? 'lost to' : 'drew with'} ${ccName(opp)}`)}"><b>${c.r}</b>${c.t ? `<small>${esc(c.t)}</small>` : ''}</td>`;
+      }).join('')}<td class="ptscol">${tab.get(me).pts}</td></tr>`).join('')}</table></div>`;
+    return `<h3 style="color:${col};margin:14px 0 6px">${esc(lg.name)}</h3><div class="card">${standings}</div>${grid}`;
+  }).join('');
+  box.innerHTML = `<h2>Continental Classic ${y.year}</h2>
+    <div class="muted small">${stageLine ? `League standings going into ${stageLine}.` : leagueStageOver ? 'Final league standings.' : 'Standings after this show. Results from tonight are outlined.'} <a href="#/cc?y=${y.year}">Full tournament</a></div>${html}`;
 }
 
 function placeLink(e) {
@@ -723,7 +778,7 @@ function footer() {
 const LEAGUE_COLOR = n => /gold/i.test(n) ? '#e8b931' : /blue/i.test(n) ? '#4fa3ff' : '#9aa0a6';
 const ccName = (id, fallback) => D.w[id]?.[0] || fallback || id;
 async function ccView(_, q) {
-  const cc = await tryJ('data/cc.json');
+  const cc = D.cc = await (D.cc ||= tryJ('data/cc.json'));
   if (!cc?.years?.length) { $app.innerHTML = '<h1>Continental Classic</h1><div class="empty">The tournament data arrives with the next update.</div>'; return; }
   const yr = +q.y || cc.years[0].year;
   const y = cc.years.find(x => x.year === yr) || cc.years[0];
@@ -762,7 +817,7 @@ async function ccView(_, q) {
   const allRows = cc.all.slice(0, 60).map(a => `<tr><th><a href="#/w/${esc(a.id)}">${avatar(a.id, 'mini', false)}<span>${esc(ccName(a.id, a.name))}</span></a></th>
       ${yrs.map(yy => `<td class="${a.years[yy] == null ? 'none' : ''}${cc.years.find(x => x.year === yy)?.winner === a.id ? ' won' : ''}">${a.years[yy] ?? '·'}</td>`).join('')}
       <td class="ptscol">${a.total}</td><td class="small">${a.wins ? '🏆'.repeat(a.wins) : a.best && a.best !== 'League' ? esc(a.best) : ''}</td></tr>`).join('');
-  $app.innerHTML = `<h1>Continental Classic</h1>
+  $app.innerHTML = `${cc.logo ? `<div class="cchead"><img src="${esc(cc.logo)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div>` : ''}<h1>Continental Classic</h1>
     <div class="chips">${cc.years.map(x => `<a href="#/cc?y=${x.year}" class="${x.year === y.year ? 'on' : ''}">${x.year}</a>`).join('')}</div>
     ${summary}
     <div class="muted small">Round robin in two leagues: 3 points for a win, 1 for a draw. Grid reads across: the row wrestler's result against each column. <span class="cckey W">W</span> win <span class="cckey L">L</span> loss <span class="cckey D">D</span> draw (20-minute time limit).</div>

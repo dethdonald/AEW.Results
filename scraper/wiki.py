@@ -643,9 +643,11 @@ def _cc_match_line(line: str, slug_of) -> dict | None:
     if len(people) < 2:
         return None
     a, b = people[0], people[1]
+    if slug_of(*a) == slug_of(*b):  # a mislabelled link ([[Jay White|Konosuke Takeshita]]): trust the shown names
+        a, b = (a[1], a[1]), (b[1], b[1])
     won = "defeated" in line
     draw = not won and bool(re.search(r"(?i)\bdraw\b|time limit", line))
-    method = re.search(r"defeated .*? by (.+?)(?:\{\{|<ref|$)", _strip(line.replace("[[", "").replace("]]", "")))
+    method = re.search(r"defeated .*? by (.+?)(?:\{\{|<ref|$)", re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", line))
     out = {"w": slug_of(*a) if won else None, "ids": [slug_of(*a), slug_of(*b)], "names": [a[1], b[1]], "draw": draw,
            "method": method.group(1).strip().rstrip(".") if method and won else None}
     if not won and not draw:
@@ -660,6 +662,59 @@ def _plain(c: str) -> str:
 def _link_id(c: str, slug_of) -> str | None:
     m = re.search(r"\[\[([^|\]]+)(?:\|([^\]]+))?\]\]", c)
     return slug_of(m.group(1).strip(), (m.group(2) or m.group(1)).strip()) if m else None
+
+
+_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+_MDAY = re.compile(r"\b(" + "|".join(_MONTHS) + r") (\d{1,2})\b")
+_STAGE = {"lemonchiffon": "G", "powderblue": "B", "silver": "SF", "orange": "F", "gold": "F"}
+
+
+def cc_dated_matches(text: str, slug_of) -> list[dict]:
+    """Every tournament match with the date it aired (taped shows use their "aired" date), from the
+    "Tournament matches" table, so standings can be worked out as they stood after any show."""
+    ym = re.search(r"\b(20\d\d)\b", text)
+    cap = re.search(r"\|\+\s*Tournament matches", text)
+    start = cap.start() if cap else -1
+    if start < 0 or not ym:
+        return []
+    year = int(re.search(r"\{\{\s*Infobox[^}]*?(20\d\d)", text[:3000]).group(1)) if re.search(r"\{\{\s*Infobox[^}]*?(20\d\d)", text[:3000]) else None
+    end = text.find("\n|}", start)
+    lines = text[start:end].split("\n")
+
+    def iso(m) -> str:
+        mo = _MONTHS.index(m.group(1)) + 1
+        y = base + (1 if mo < 7 else 0)  # the tournament runs Nov-Dec, finals sometimes in January
+        return f"{y}-{mo:02d}-{int(m.group(2)):02d}"
+
+    out, date, aired, stage, last = [], None, None, None, None
+    base = year or int(ym.group(1))
+    for i, line in enumerate(lines):
+        line = line.strip()
+        if not line.startswith("|") or line.startswith("|-") or line.startswith("|+"):
+            continue
+        is_match = "[[" in line and re.search(r"defeated|\bvs\.?|\bdraw\b", line, re.I)
+        bg = re.search(r"background:\s*(lemonchiffon|powderblue|silver|orange|gold)\b", line)
+        if bg and not is_match:
+            stage = _STAGE[bg.group(1)]
+            continue
+        if is_match and stage:
+            m = _cc_match_line(line, slug_of)
+            if m:
+                t = re.search(r"^\|\s*(\d{1,2}:\d{2})", lines[i + 1].strip()) if i + 1 < len(lines) else None
+                m.update({"d": aired or date, "st": stage, "t": t.group(1) if t else None})
+                m.pop("names", None)
+                out.append(m)
+                last = m
+            stage = None
+            continue
+        md = _MDAY.search(line)
+        if "aired" in line and md:
+            aired = iso(md)
+        elif md and not re.search(r"\[\[[^\]]*(Arena|Center|Centre|Stadium|Garden|Coliseum|Hall|Ballroom|Pavilion)", line):
+            date, aired = iso(md), None
+        elif re.search(r"Dynamite|Collision|Rampage|Worlds End|Dynasty|''", line):
+            aired = None  # a new show cell without a broadcast delay
+    return out
 
 
 def parse_continental_classic(text: str, slug_of) -> dict | None:
@@ -769,7 +824,8 @@ def parse_continental_classic(text: str, slug_of) -> dict | None:
         nxt = next((l for l in lines[i + 1:i + 3] if "[[" in l and ("defeated" in l or " vs" in l or "draw" in l.lower())), None)
         if nxt and (mm := _cc_match_line(nxt, slug_of)):
             out_stages[stages[m.group(1)]].append(mm)
-    out = {"leagues": leagues, "semis": out_stages["semi"], "final": out_stages["final"][0] if out_stages["final"] else None}
+    out = {"leagues": leagues, "semis": out_stages["semi"], "final": out_stages["final"][0] if out_stages["final"] else None,
+           "matches": cc_dated_matches(text, slug_of)}
     if out["final"] and out["final"]["w"]:
         out["winner"] = out["final"]["w"]
     return out
