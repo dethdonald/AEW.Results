@@ -497,7 +497,7 @@ function home() {
 function loadXEmbed() {
   const box = document.getElementById('xpost');
   if (!box) return;
-  const done = () => box.querySelector('iframe') && box.classList.add('loaded');
+  const done = () => { const f = box.querySelector('iframe'); if (f && f.getBoundingClientRect().height >= 80) box.classList.add('loaded'); };
   const run = () => window.twttr?.widgets?.load(box).then(done).catch(() => {});
   if (window.twttr?.widgets) run();
   else if (!document.getElementById('x-widgets')) {
@@ -506,7 +506,10 @@ function loadXEmbed() {
     sc.onload = () => window.twttr?.ready ? window.twttr.ready(run) : run();
     document.head.appendChild(sc);
   } else setTimeout(run, 800);
-  setTimeout(() => { if (!box.querySelector('iframe')) box.classList.add('failed'); }, 10000);
+  setTimeout(() => {
+    const f = box.querySelector('iframe');
+    if (!f || f.getBoundingClientRect().height < 80) box.classList.add('failed');  // X shows nothing to signed-out visitors
+  }, 8000);
 }
 
 const REGIONS = { AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware',
@@ -535,7 +538,7 @@ function shows(_, q) {
   const c = q.c || 'All';
   const keep = e => c === 'All' || (c === 'Other' ? !['PPV', 'Dynamite', 'Collision', 'Rampage', 'Special'].includes(e.c) : e.c === c);
   const lq = (q.loc || '').trim();
-  const list = D.index.events.filter(e => (lq ? locMatch(e, lq) : e.d.startsWith(y)) && keep(e));
+  const list = D.index.events.filter(e => (lq ? locMatch(e, lq) : e.d.startsWith(y)) && keep(e) && !zhParent(e.id));
   const link = (yy, cc) => `#/shows?y=${yy}&c=${encodeURIComponent(cc)}${lq ? '&loc=' + encodeURIComponent(lq) : ''}`;
   const places = lq ? [...new Set(list.map(e => e.v).filter(Boolean))].slice(0, 5) : [];
   $app.innerHTML = `<h1>Results</h1>
@@ -544,7 +547,7 @@ function shows(_, q) {
     ${lq ? `<div class="muted small">${list.length} show${list.length === 1 ? '' : 's'} matching “${esc(lq)}”${places.length ? ' · venues: ' + places.map(esc).join(', ') : ''}</div>` : `<div class="chips">${D.index.years.map(yy => `<a href="${link(yy, c)}" class="${yy === y ? 'on' : ''}">${yy}</a>`).join('')}</div>`}
     <div class="chips">${CATS.map(cc => `<a href="${link(y, cc)}" class="${cc === c ? 'on' : ''} show-${cc}">${cc}</a>`).join('')}</div>
     <div class="card">${list.slice(0, 400).map(e => `<a class="row" href="#/e/${e.id}">${dateBox(e.d)}<div class="grow">
-      <div class="ellipsis">${esc(e.n)}</div><div class="muted small ellipsis">${chip(e.c)} ${esc([lq ? e.v : null, e.l].filter(Boolean).join(', ') || '')}${lq ? ' · ' + e.d.slice(0, 4) : ''}</div></div>${logoImg(e.lg, 'rowlogo')}</a>`).join('') || '<div class="empty">No shows here.</div>'}</div>`;
+      <div class="ellipsis">${esc(e.n)}</div><div class="muted small ellipsis">${chip(e.c)} ${esc([lq ? e.v : null, e.l].filter(Boolean).join(', ') || '')}${lq ? ' · ' + e.d.slice(0, 4) : ''}${zhOf(e.id) ? ' · + Zero Hour' : ''}</div></div>${logoImg(e.lg, 'rowlogo')}</a>`).join('') || '<div class="empty">No shows here.</div>'}</div>`;
   document.getElementById('locf').addEventListener('submit', ev => {
     ev.preventDefault();
     const v = document.getElementById('locq').value.trim();
@@ -561,8 +564,9 @@ function faces(m) {
 const withLine = (m, i) => m.mgr?.[i] ? `<div class="with">with ${label(m.mgr[i])}</div>` : '';
 
 function matchHtml(m) {
-  const belt = m.title ? `<span class="belt">${esc(m.title)}</span> ` : '';
-  const rest = m.title ? m.type.replace(m.title, '').replace(m.title.replace(/Title$/, 'Championship'), '').replace(/^\s*(Match)?\s*[:–-]?\s*/i, '').trim() : m.type;
+  const forShot = /\bfor an? (?:[\w'’ ]+ )?(?:match|shot|opportunity)\b|eliminator|contender/i.test(m.type || '');  // not a title match itself
+  const belt = m.title && !forShot ? `<span class="belt">${esc(m.title)}</span> ` : '';
+  const rest = m.title && !forShot ? m.type.replace(m.title, '').replace(m.title.replace(/Title$/, 'Championship'), '').replace(/^\s*(Match)?\s*[:–-]?\s*/i, '').trim() : m.type;
   let body;
   if (m.res === 'W') {
     body = `<div class="winner">${label(m.sides[0])}</div>${withLine(m, 0)}<div class="def">def.</div><div class="loser">${m.sides.slice(1).map((x, i) => label(x) + withLine(m, i + 1)).join('<br>')}</div>`;
@@ -576,15 +580,32 @@ function matchHtml(m) {
   return `<div class="match">${belt || rest ? `<div class="mtype">${belt}${esc(rest)}</div>` : ''}${faces(m)}${body}${meta.length ? `<div class="meta">${meta.join(' · ')}</div>` : ''}</div>`;
 }
 
+// a PPV's Zero Hour pre-show lives on the PPV's page
+const zhParent = id => /-zero-hour$/.test(id) && D.index.events.find(x => x.id === id.replace(/-zero-hour$/, '')) ? id.replace(/-zero-hour$/, '') : null;
+const zhOf = id => D.index.events.find(x => x.id === `${id}-zero-hour`);
+
 async function eventView([id], q = {}) {
   if (q.edit && modToken()) return modEdit(id);
+  const parent = zhParent(id);
+  if (parent) {
+    history.replaceState(null, '', `#/e/${parent}`);
+    await eventView([parent], { zh: 1 });
+    document.getElementById('zerohour')?.scrollIntoView({ block: 'start' });
+    return;
+  }
   const e = await getEvent(id);
   const acc = e?.accent || D.shows[e?.cat]?.colors?.[0];
   if (acc) $app.style.setProperty('--accent', acc);
   if (!e) { $app.innerHTML = '<div class="empty">Show not found.</div>'; return; }
+  const zhIdx = zhOf(e.id);
+  const zh = zhIdx ? await getEvent(zhIdx.id).catch(() => null) : null;
+  const zhHtml = zh ? `<h2 id="zerohour">Zero Hour <span class="muted small" style="text-transform:none;letter-spacing:0">· pre-show</span></h2>
+    <div class="card zerohour">${zh.matches.length ? zh.matches.map(matchHtml).join('') : '<div class="empty">Nothing announced yet.</div>'}</div>
+    ${modToken() ? `<a class="btn gold" href="#/e/${esc(zh.id)}?edit=1">✎ Edit Zero Hour results</a>` : ''}` : '';
   $app.innerHTML = `${header(e)}
-    ${e.upcoming ? `<h2>Announced card</h2>` : `<h2>Results</h2>`}
-    ${e.matches.some(m => m.inferred) ? `<div class="muted small">Results marked <span class="chip auto">auto-read</span> were read automatically from AEW's play-by-play recap. Checked against Wikipedia's PPV results they're right about 19 times in 20, so they aren't counted in records.</div>` : ''}
+    ${zhHtml}
+    ${e.upcoming ? `<h2>${zh ? 'Main card' : 'Announced card'}</h2>` : `<h2>${zh ? 'Main show' : 'Results'}</h2>`}
+    ${(zh ? [...e.matches, ...zh.matches] : e.matches).some(m => m.inferred) ? `<div class="muted small">Results marked <span class="chip auto">auto-read</span> were read automatically from AEW's play-by-play recap. Checked against Wikipedia's PPV results they're right about 19 times in 20, so they aren't counted in records.</div>` : ''}
     <div class="card">${e.matches.length ? e.matches.map(matchHtml).join('') : '<div class="empty">Nothing announced yet.</div>'}</div>
     ${modToken() ? `<a class="btn gold" href="#/e/${esc(e.id)}?edit=1">✎ Edit results</a>` : ''}
     <div id="ccbox"></div>

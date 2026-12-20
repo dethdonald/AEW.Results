@@ -489,5 +489,5 @@ details.card summary { cursor: pointer; color: var(--muted); font-size: 14px; pa
 .xpost .twitter-timeline:not(iframe) { display: block; color: var(--muted, #999); font-size: 14px; margin-bottom: 8px; }
 .xpost iframe { width: 100% !important; max-width: 100% !important; color-scheme: normal; }
 .xpost.loaded > .btn { margin-top: 8px; }
-.xpost.failed .twitter-timeline { display: none; }
-.xpost.failed::before { content: "X didn't load the post here (it can block embeds or need you to be signed in)."; display: block; color: var(--muted, #999); font-size: 13px; margin-bottom: 8px; }
+.xpost.failed .twitter-timeline, .xpost.failed iframe { display: none !important; }
+.xpost.failed::before { content: "X only shows AEW's posts here when you're signed in to X in this browser."; display: block; color: var(--muted, #999); font-size: 13px; margin-bottom: 8px; }
