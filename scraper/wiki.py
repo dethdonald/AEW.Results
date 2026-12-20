@@ -393,14 +393,18 @@ def parse_title_history(text: str, slug_of, names: dict) -> list[dict]:
         ev = _strip(get("event"))
         reigns.append({
             "n": _strip(get("number")) or None, "label": label, "ids": ids, "vacant": vacant,
+            # an interim champion holds it while the lineal champion is out; the lineal reign carries on
+            "interim": bool(re.match(r"(?i)\s*interim", get("type")) or re.search(r"(?i)\(interim\)", plain_champ)),
             "reign": _strip(get("reign")) or None, "date": d,
             "event": clean(_LINK.sub(lambda m: m.group(2) or m.group(1), ev).replace("''", "")) or None,
             "notes": clean(_LINK.sub(lambda m: m.group(2) or m.group(1), _strip(get("notes"))).replace("''", ""))[:300] or None,
             # "days = {{age in days|July 12, 2025|December 27, 2025}}": a reign with a known end date
             "_end": (lambda ds: ds[1] if len(ds) > 1 else None)([_date_of(x) for x in re.findall(r"[A-Z][a-z]+ \d{1,2}, \d{4}", get("days"))]),
         })
-    for a, b in zip(reigns, reigns[1:]):
-        a["end"] = b["date"]
+    for k, a in enumerate(reigns):
+        nxt = next((b for b in reigns[k + 1:] if a.get("interim") or not b.get("interim")), None)
+        if nxt:
+            a["end"] = nxt["date"]
     if reigns and reigns[-1].get("_end"):  # the last reign ended with no successor: title inactive
         reigns[-1]["end"] = reigns[-1]["_end"]
     for r in reigns:

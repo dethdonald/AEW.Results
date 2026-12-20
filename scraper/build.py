@@ -328,7 +328,7 @@ def _fill_title_changes(out: dict, events: list[dict]):
             if any(m["res"] in ("new", "won") and m["date"] in near and _fits(r, set(m["winner"]))
                    for m in ms):
                 continue
-            prev = reigns[k - 1] if k > 0 else None
+            prev = None if r.get("interim") else next((x for x in reversed(reigns[:k]) if not x.get("interim")), None)
             prev_ids = set(prev["ids"]) if prev and not prev.get("vacant") else set()
             if prev_ids == set(r["ids"]):
                 continue  # an interim champion becoming the undisputed one: the same holder
@@ -375,7 +375,7 @@ def build_title_timelines(titles: dict, events: list[dict]) -> dict:
     for name, reigns in titles.items():
         out[name] = {"name": name, "reigns": [], "matches": []}
         for r in reigns:
-            out[name]["reigns"].append({k: r.get(k) for k in ("n", "label", "ids", "date", "end", "event", "vacant")})
+            out[name]["reigns"].append({k: r.get(k) for k in ("n", "label", "ids", "date", "end", "event", "vacant", "interim")})
     for e in events:
         ed = date.fromisoformat(e["date"])
         for i, m in enumerate(e["matches"]):
@@ -393,7 +393,9 @@ def build_title_timelines(titles: dict, events: list[dict]) -> dict:
             started = reigns[cands[0]] if cands else None
             # the champion going in: the reign before the one that began here, else the one in force
             if started:
-                holder = reigns[cands[0] - 1] if cands[0] > 0 else None
+                # the champion going in: the last lineal reign before it (an interim holder isn't the champion)
+                holder = None if started.get("interim") else next(
+                    (r for r in reversed(reigns[:cands[0]]) if not r.get("interim")), None)
             else:
                 before = [r for r in reigns if r["date"] <= e["date"]]
                 holder = before[-1] if before else None
@@ -407,6 +409,8 @@ def build_title_timelines(titles: dict, events: list[dict]) -> dict:
                 win_side = next(k for k, s in enumerate(sides) if _fits(started, s))
                 winner = m["ids"][win_side]
                 outcome = "new" if hold_ids else "won"
+                if started.get("interim"):
+                    outcome = "won"  # an interim title: nobody lost the real one
             elif m["res"] == "W" and not m.get("inferred") and champ_side != 0:
                 outcome = "new"  # a clear result the title lists haven't caught up with yet
             elif m["res"] == "D":

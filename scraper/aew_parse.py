@@ -167,6 +167,7 @@ def side(text: str, names: Names, people: dict) -> tuple[str, list[str], list[st
                 mgr_ids.append(sid)
     champ = bool(re.search(r"\(c\.?\)", text, flags=re.I))
     text = re.sub(r",?\s*D\.M\.D\.?", "", text)
+    text = re.sub(r"\s*\(\s*\)", "", text)  # 'Penta El Zero Miedo ()' 
     if len(re.findall(r"\((?!c\.?\))", text)) >= 2:
         # several teams on one side: "The Brawling Birds (Alex Windsor and Jamie Hayter), Wrathlander (...) & ..."
         text = re.sub(r"(?:[A-Z][\w’'.]*\s+){0,4}?[A-Z][\w’'.]*\s*\(([^()]*(?:\band\b|&|,)[^()]*)\)", r"\1", text)
