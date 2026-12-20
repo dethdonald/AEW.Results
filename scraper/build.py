@@ -275,17 +275,16 @@ def attach_logos(events: list[dict]):
                 e["accent"] = sh["colors"][0]
         if e.get("poster") and pal.get(e["poster"]) and not (sh and sh.get("colors")):
             e["accent"] = pal[e["poster"]][0]  # PPVs and specials take their colours from their poster
-        if e.get("logo"):
-            continue
-        key = e["cat"] if e["cat"] in wiki.SHOW_ARTICLES else re.sub(r"^AEW\s+|\s+\d{4}(:.*)?$", "", e["name"])
-        logo = art.get(f"AEW {key}") if key in ("Dynamite", "Collision") else None
-        logo = logo or commons.get(key)
-        if not logo and e["cat"] not in shows:  # PPVs and specials: the series' logo, any year
-            sname = wiki.series_name(e["name"]).lower()
-            hit = max((k for k in series if sname == k.lower() or sname.startswith(k.lower() + " ")), key=len, default=None)
-            logo = series.get(hit) if hit else None
-        if logo:
-            e["logo"] = logo
+        if not e.get("logo"):
+            key = e["cat"] if e["cat"] in wiki.SHOW_ARTICLES else re.sub(r"^AEW\s+|\s+\d{4}(:.*)?$", "", e["name"])
+            logo = art.get(f"AEW {key}") if key in ("Dynamite", "Collision") else None
+            logo = logo or commons.get(key)
+            if not logo and e["cat"] not in shows:  # PPVs and specials: the series' logo, any year
+                sname = wiki.series_name(e["name"]).lower()
+                hit = max((k for k in series if sname == k.lower() or sname.startswith(k.lower() + " ")), key=len, default=None)
+                logo = series.get(hit) if hit else None
+            if logo:
+                e["logo"] = logo
         if cleaned:  # use the cleaned-up copy (transparent, trimmed, one size); never a poster
             ckey = e["cat"] if e["cat"] in cleaned and e["cat"] in WEEKLY_LOGO_KEYS else None
             if not ckey:
