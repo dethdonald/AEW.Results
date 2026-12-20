@@ -86,10 +86,20 @@ def blocks_from_html(html: str) -> list[list[str]]:
     return out
 
 
+CARD_TITLE = re.compile(r"(?i)preview|breaking|announced|set for|match card|added to|lineup|card for")
+
+
+def is_card_news(a: dict, today: str | None = None) -> bool:
+    """Recent articles that announce matches (previews, breaking news): kept for upcoming cards."""
+    from datetime import date, timedelta
+    recent = a["date"] >= (date.fromisoformat(today) if today else date.today()).__sub__(timedelta(days=45)).isoformat()
+    return recent and bool(CARD_TITLE.search(a["title"])) and not is_results(a)
+
+
 def fetch_missing(session, index: dict, log=print, limit: int | None = None) -> int:
     ARCH.mkdir(parents=True, exist_ok=True)
     todo = [k for k, a in sorted(index.items(), key=lambda kv: kv[1]["date"], reverse=True)
-            if is_results(a) and not (ARCH / f"{k}.json").exists()]
+            if (is_results(a) or is_card_news(a)) and not (ARCH / f"{k}.json").exists()]
     if limit:
         todo = todo[:limit]
     for n, k in enumerate(todo, 1):

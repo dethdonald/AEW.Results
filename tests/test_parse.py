@@ -304,3 +304,16 @@ def test_fandom_themes_by_aew_years():
     other = []
     th = parse_themes(t, 2022, other)
     assert [x["song"] for x in th] == ["Swervin On 'Em"] and other == ["Better Than You"]
+
+
+def test_announced_card_from_results_article():
+    from scraper import aew_parse
+    finder = aew_parse.Names({"Kyle Fletcher": "kyle-fletcher", "MJF": "mjf", "Darby Allin": "darby-allin", "Mike Bailey": "mike-bailey"}, [])
+    art = {"title": "AEW Dynamite Results: December 16, 2026", "date": "2026-12-17", "blocks": [
+        ["h3", "Kyle Fletcher def. MJF"], ["p", "Some match write-up that goes on for a while and is clearly not a card line at all."],
+        ["b", "Catch AEW Dynamite: New Year's Smash LIVE Friday, January 1 on TBS!"], ["b", "Already Announced:"],
+        ["b", "AEW World Championship: Kyle Fletcher (c) vs. MJF"], ["b", "TNT Championship: Darby Allin (c) vs. Mike Bailey"],
+        ["b", "Casino Gauntlet: Winner Earns a Title Shot"], ["b", "Tickets on sale now!"]]}
+    (c,) = aew_parse.card_announcements(art, finder, {})
+    assert c["date"] == "2027-01-01" and len(c["matches"]) == 3
+    assert c["matches"][0]["ids"] == [["kyle-fletcher"], ["mjf"]] and c["matches"][0]["res"] == "U"

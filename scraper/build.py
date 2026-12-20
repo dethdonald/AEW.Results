@@ -9,7 +9,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import aewmusic, moderation, aew_parse, aewresults, wiki
+from . import aew_archive, aewmusic, moderation, aew_parse, aewresults, wiki
 from .common import category, norm_name, slugify
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -90,8 +90,16 @@ def collect_events(today: str):
             nm, c_ = aew_parse.show_of(re.sub(r"(?i)\s*preview\b.*?(?=:|$)", "", a_["title"]))
             if c_ not in ("Special", "PPV"):
                 previews.setdefault(a_["date"], []).append((a_["title"].lower(), nm, c_))
+    announced = []  # matches AEW has officially announced for coming shows
+    soon = (date.fromisoformat(today) - timedelta(days=45)).isoformat()
     for path in sorted((SRC / "aew_articles").glob("*.json")):
         art = json.loads(path.read_text(encoding="utf-8"))
+        if art.get("date", "") >= soon:
+            for c in aew_parse.card_announcements(art, finder, aew_people):
+                if (c["date"] or today) >= today:
+                    announced.append({**c, "art": art.get("id")})
+        if not aew_archive.is_results(art):
+            continue  # previews and news: only their announced cards are used
         ev = aew_parse.parse_article(art, finder, aew_people)
         if not ev or ev["date"] > today:
             continue
@@ -125,7 +133,7 @@ def collect_events(today: str):
                 past.append(e)  # aewresults hasn't caught up yet
         else:
             upcoming.append(e)
-    return events + past, upcoming, names, titles
+    return events + past, upcoming, names, titles, announced
 
 
 TITLE_KEYS = [  # (title name in titles.json, must contain, must not contain)
@@ -362,7 +370,7 @@ def show_schedule(aew_events: list[dict], cards: list[dict], previous: dict) -> 
 def build_all():
     now = datetime.now(timezone.utc).isoformat(timespec="minutes")
     today = datetime.now(ET).date().isoformat()
-    events, upcoming_cards, names, titles = collect_events(today)
+    events, upcoming_cards, names, titles, announced = collect_events(today)
     moderation.apply(_load(ROOT / "docs" / "data" / "overrides.json", {}), events, upcoming_cards)
     events.sort(key=lambda e: (e["date"], e["id"]))
     attach_posters(events)
@@ -598,9 +606,26 @@ def build_all():
     for a in aew_events:  # list cards lower on AEW's page only have lazy-load placeholders
         if not a.get("poster") or "data:image" in a["poster"]:
             a["poster"] = (arch_by_url.get(a["url"]) or {}).get("poster")
+    def announced_for(d: str, name: str) -> list | None:
+        """The newest official card AEW has published for this show."""
+        key = wiki.series_name(name).lower()
+        week_before = (date.fromisoformat(d) - timedelta(days=7)).isoformat()
+        hits = [x for x in announced if x["published"] <= d and
+                (x["date"] == d or (not x["date"] and x["published"] >= week_before and key and key in x["name"].lower()))]
+        if not hits:
+            return None
+        return max(hits, key=lambda x: (x["published"], x.get("art") or 0, len(x["matches"])))["matches"]
     shows = {}
     for a in aew_events:
+        card = announced_for(a["date"], a["name"])
+        if card:
+            a["card"] = card
         shows.setdefault(a["date"], {"date": a["date"], "aew": [], "cards": []})["aew"].append(a)
+    for e in upcoming_cards:  # a PPV Wikipedia hasn't filled in yet: AEW's own card
+        if e["date"] >= today and not e.get("matches"):
+            card = announced_for(e["date"], e["name"])
+            if card:
+                e["matches"] = card
     done_ids = {e["id"] for e in events}
     for e in upcoming_cards:
         if e["date"] < today:

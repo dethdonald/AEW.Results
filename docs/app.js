@@ -70,7 +70,7 @@ async function getEvent(id) {
   if (s) e = (await year(s.d.slice(0, 4)))[id];
   if (!e) for (const sh of D.up.shows) for (const c of sh.cards) if (c.id == id && !c.done) e = { ...c, date: sh.date, upcoming: true };
   if (!e) for (const sh of D.up.shows) for (const a of sh.aew) if (schedId(a) === id)
-    e = { id, name: a.name, date: a.date, cat: catOf(a.name), venue: a.venue, loc: a.city, matches: [], upcoming: true, poster: a.poster };
+    e = { id, name: a.name, date: a.date, cat: catOf(a.name), venue: a.venue, loc: a.city, matches: structuredClone(a.card || []), upcoming: true, poster: a.poster };
   const ov = D.ov?.events?.[id];
   if (!e && ov?.show) e = { id, ...ov.show, matches: [], upcoming: true };
   return e && ov ? applyOv(e, ov) : e;
@@ -550,6 +550,7 @@ function upcoming() {
     const cards = s.cards.map(c => D.ov.events[c.id] && !c.done ? applyOv({ ...c, date: s.date }, D.ov.events[c.id]) : c).map(c => c.done
       ? `<a class="btn" href="#/e/${c.id}">${esc(c.name)} — results</a>`
       : `<div style="margin-top:10px">${logoImg(c.logo, 'cardlogo')}<div class="kicker">${esc(c.name)} ${chip(c.cat)}</div>${(c.matches || []).length ? c.matches.map(matchHtml).join('') : '<div class="muted small">No matches announced yet.</div>'}${c.wiki ? `<div class="meta">${sourceLink(c)}</div>` : ''}${live ? `<a class="btn gold" href="#/e/${esc(c.id)}?edit=1">✎ Enter results</a>` : ''}</div>`).join('')
+      + (!s.cards.length ? (s.aew || []).filter(a => a.card?.length).map(a => `<div style="margin-top:10px"><div class="kicker">Announced card · <a href="#/e/${esc(schedId(a))}">${a.card.length} match${a.card.length === 1 ? '' : 'es'}</a></div>${a.card.map(matchHtml).join('')}</div>`).join('') : '')
       + (live && !s.cards.length ? (s.aew || []).map(a => `<a class="btn gold" href="#/e/${esc(schedId(a))}?edit=1">✎ Enter results: ${esc(a.name)}</a>`).join('') : '');
     return `<div class="card">
       <div class="kicker">${fmtDate(s.date, { weekday: 1 })}${a?.time ? ' · ' + esc(a.time) : ''}</div>

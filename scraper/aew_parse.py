@@ -474,3 +474,87 @@ def location_of(blocks: list[list[str]]) -> tuple[str | None, str | None]:
                                 r"field|auditorium|place|forum|amphitheat|fieldhouse|building|club|park|colosseum", venue):
         venue = None
     return venue, city
+
+
+
+# ---------------------------------------------------------------- announced cards
+_MON = "January|February|March|April|May|June|July|August|September|October|November|December"
+CATCH = re.compile(r"(?i)\b(?:catch|watch|see|don't miss)\s+(AEW\s+[^!.|]+?)\s+(?:LIVE|live|this|next|tonight|tomorrow|on|from)\b")
+CARD_HEAD = re.compile(r"(?i)^(?:already announced|also announced|announced|match card|the card|card)\b|match card")
+VS = re.compile(r"\s+vs\.?\s+", re.I)
+MULTI_MAN = re.compile(r"(?i)battle royal|gauntlet|rumble|scramble|casino")
+
+
+def _month_day(text: str, pub: str) -> str | None:
+    m = re.search(rf"\b({_MON})\s+(\d{{1,2}})(?:,\s*(\d{{4}}))?", text)
+    if not m:
+        return None
+    y = int(m.group(3)) if m.group(3) else int(pub[:4])
+    mo = MONTHS[m.group(1).lower()]
+    if not m.group(3) and mo < int(pub[5:7]) - 6:
+        y += 1  # "January 1" announced in December
+    try:
+        return date(y, mo, int(m.group(2))).isoformat()
+    except ValueError:
+        return None
+
+
+def card_line(line: str, names: "Names", people: dict) -> dict | None:
+    line = re.sub(r"\s*\((?:c|C)\)\s*", " (c) ", line).strip(" .")
+    mtype, rest = _type_and_rest(line)
+    if VS.search(rest):
+        parts = VS.split(rest)
+    elif MULTI_MAN.search(line):
+        return {"type": line, "title": None, "res": "U", "sides": [], "ids": []}
+    else:
+        return None
+    m = _build(mtype or "Match", parts, "U", names, people)
+    for i, part in enumerate(parts):  # "Cassidy/Page Winner", "TBA": not a wrestler
+        if re.search(r"(?i)\bwinner\b|\bTB[AD]\b|mystery|/|opponent", part):
+            m["sides"][i] = part.strip()
+            m["ids"][i] = []
+    return m
+
+
+def card_announcements(art: dict, names: "Names", people: dict) -> list[dict]:
+    """Matches an AEW article officially announces: a preview's match card, or the "Already Announced"
+    list closing a results article. -> [{name, date, published, matches}]"""
+    pub = art.get("date") or ""
+    title = art.get("title", "")
+    out, cur, collecting = [], None, False
+    pm = re.match(r"(?i)^(AEW .+?)\s+Preview\b", title)
+    if pm:
+        cur = {"name": re.sub(r"\s*:\s*$", "", pm.group(1)), "date": title_date(title, None) or None, "published": pub, "matches": []}
+        out.append(cur)
+    for tag, text in art.get("blocks", []):
+        t = text.strip()
+        c = CATCH.search(t)
+        if c and len(t) < 260:
+            cur = {"name": re.sub(r"\s+LIVE$", "", c.group(1).strip()), "date": _month_day(t, pub), "published": pub, "matches": []}
+            out.append(cur)
+            collecting = False
+            continue
+        if pm and cur and not cur["date"] and re.match(r"(?i)^date:", t):
+            cur["date"] = _month_day(t, pub)
+        if CARD_HEAD.search(t) and len(t) < 80:
+            collecting = True
+            continue
+        if not collecting or cur is None:
+            continue
+        if re.match(r"(?i)^(tickets|how to watch|date:|start time|location)", t) or (tag.startswith("h") and not VS.search(t)):
+            collecting = False
+            continue
+        if tag in ("b", "li", "p", "h3", "h4") and len(t) < 260:
+            m = card_line(t, names, people)
+            if m:
+                cur["matches"].append(m)
+            elif len(t) > 90:
+                collecting = False
+    for x in out:  # a preview lists each match twice (card, then write-ups)
+        seen, keep = set(), []
+        for m in x["matches"]:
+            k = tuple(sorted("+".join(sorted(i)) for i in m["ids"])) if any(m["ids"]) else (m["type"].lower()[:40], tuple(m["sides"]))
+            if k not in seen:
+                seen.add(k); keep.append(m)
+        x["matches"] = keep
+    return [x for x in out if x["matches"]]
