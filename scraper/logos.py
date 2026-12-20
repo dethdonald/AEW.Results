@@ -13,7 +13,7 @@ from PIL import Image, ImageOps
 from .common import slugify
 
 OUT = Path(__file__).resolve().parent.parent / "docs" / "img" / "logos"
-VERSION = 3
+VERSION = 4
 HEIGHT = 120          # stored height; the site shows them in a fixed box
 MAX_W = 360
 
@@ -122,10 +122,12 @@ def process(session, wanted: dict[str, list[str]], done: dict) -> dict:
     out = {}
     for key, urls in wanted.items():
         prev = done.get(key)
-        if prev and prev.get("v") == VERSION and prev.get("src") in urls and (prev.get("file") is None or (OUT.parent.parent / prev["file"]).exists()):
+        fresh_rejection = prev and prev.get("file") is None and prev.get("tried") == urls
+        kept_file = prev and prev.get("file") and prev.get("src") in urls and (OUT.parent.parent / prev["file"]).exists()
+        if prev and prev.get("v") == VERSION and (fresh_rejection or kept_file):
             out[key] = prev
             continue
-        result = {"src": urls[0] if urls else None, "file": None, "v": VERSION}
+        result = {"src": urls[0] if urls else None, "file": None, "v": VERSION, "tried": urls}
         for url in urls:
             try:
                 r = session.get(url, timeout=30)
