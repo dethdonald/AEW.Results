@@ -1,0 +1,489 @@
+{
+"url": "https://www.thesmackdownhotel.com/events-results/aew/aew-rampage-2021",
+"fetched": "2026-12-21T23:21:55+00:00",
+"shows": [
+{
+"date": "2021-08-13",
+"show": "Rampage",
+"name": "",
+"matches": [
+[
+"Impact World Championship",
+"Christian Cage defeats Kenny Omega (c) to win the title"
+],
+[
+"AEW TNT Championship",
+"Miro (c) defeats Fuego Del Sol to retain the title"
+],
+[
+"AEW Women's World Championship",
+"Dr. Britt Baker D.M.D. (c) defeats Red Velvet to retain the title"
+]
+]
+},
+{
+"date": "2021-08-20",
+"show": "Rampage",
+"name": "The First Dance",
+"matches": [
+[
+"#1 Contender (AEW World Tag Team Championship) Eliminator Tournament - Semifinal",
+"Jurassic Express (Luchasaurus & Jungle Boy) defeat Private Party (Isiah Kassidy & Marq Quen)"
+],
+[
+"",
+"Jade Cargill defeats Kiera Hogan"
+],
+[
+"",
+"Jon Moxley defeats Daniel Garcia"
+]
+]
+},
+{
+"date": "2021-08-27",
+"show": "Rampage",
+"name": "",
+"matches": [
+[
+"#1 Contender (AEW World Tag Team Championship) Eliminator Tournament - Final",
+"The Lucha Bros. (Penta El Zero Miedo & Rey Fénix) defeat Jurassic Express (Luchasaurus & Jungle Boy)"
+],
+[
+"",
+"The Bunny defeats Tay Conti"
+],
+[
+"\"Grudge Match\"",
+"Christian Cage & Frankie Kazarian defeat Kenny Omega & Brandon Cutler"
+]
+]
+},
+{
+"date": "2021-09-03",
+"show": "Rampage",
+"name": "",
+"matches": [
+[
+"",
+"Malakai Black defeats Lee Johnson"
+],
+[
+"2-on-1 Handicap Match",
+"Kris Statlander defeats Jamie Hayter & Rebel"
+],
+[
+"",
+"Darby Allin defeats Daniel Garcia"
+]
+]
+},
+{
+"date": "2021-09-10",
+"show": "Rampage",
+"name": "",
+"matches": [
+[
+"",
+"Andrade El Idolo defeats PAC"
+],
+[
+"",
+"Ruby Soho, Kris Statlander & Riho defeat Dr. Britt Baker DMD, Jamie Hayter & Rebel"
+],
+[
+"",
+"Brian Pillman Jr. defeats Max Caster"
+]
+]
+},
+{
+"date": "2021-09-17",
+"show": "Rampage",
+"name": "",
+"matches": [
+[
+"AEW World Tag Team Championship",
+"The Lucha Bros. (Penta El Zero Miedo & Rey Fénix) (c) defeat The Butcher & The Blade to retain the titles"
+],
+[
+"",
+"Anna Jay defeats The Bunny"
+],
+[
+"\"If Miro wins he gets Fuego Del Sol's new car\" AEW TNT Championship",
+"Miro (c) defeats Fuego Del Sol to retain the title"
+]
+]
+},
+{
+"date": "2021-09-24",
+"show": "Rampage",
+"name": "Grand Slam",
+"matches": [
+[
+"",
+"CM Punk defeats Powerhouse Hobbs"
+],
+[
+"Trios Match",
+"Superkliq (Adam Cole & The Young Bucks (Matt & Nick Jackson)) defeat Christian Cage & The Jurassic Express (Jungle Boy & Luchasaurus)"
+],
+[
+"",
+"Men of the Year (Ethan Page & Scorpio Sky) defeat The Inner Circle (Chris Jericho & Jake Hager)"
+],
+[
+"",
+"The Lucha Bros. (Penta El Zero Miedo & Rey Fénix) & Proud 'N Powerful (Ortiz & Santana) defeat The Hardy Family Office (Private Party (Isiah Kassidy & Marq Quen), The Butcher & The Blade)"
+],
+[
+"",
+"Penelope Ford defeats Anna Jay"
+],
+[
+"Lights Out Match",
+"Jon Moxley & Eddie Kingston defeat Suzuki-gun (Minoru Suzuki & Lance Archer)"
+]
+]
+},
+{
+"date": "2021-10-01",
+"show": "Rampage",
+"name": "",
+"matches": [
+[
+"",
+"Bryan Danielson defeats Nick Jackson"
+],
+[
+"3-Way Match",
+"Jade Cargill defeats Nyla Rose and Thunder Rosa"
+],
+[
+"Hair vs. Hair Match",
+"Orange Cassidy defeats Jack Evans"
+]
+]
+},
+{
+"date": "2021-10-08",
+"show": "Rampage",
+"name": "",
+"matches": [
+[
+"",
+"CM Punk defeats Daniel Garcia"
+],
+[
+"AEW World Tag Team Championship",
+"The Lucha Bros. (Penta El Zero Miedo & Rey Fénix) (c) defeat The Acclaimed (Max Caster & Anthony Bowens) to retain the titles"
+],
+[
+"",
+"Jade Cargill defeats Skye Blue"
+],
+[
+"FTW Championship Philly Street Fight",
+"Ricky Starks (c) defeats Brian Cage to retain the title"
+]
+]
+},
+{
+"date": "2021-10-15",
+"show": "Rampage",
+"name": "",
+"matches": [
+[
+"[The Buy-In]",
+"Tay Conti defeats Santana Garrett"
+],
+[
+"[The Buy-In]",
+"Bobby Fish defeats Lee Moriarty"
+],
+[
+"[The Buy-In]",
+"Bryan Danielson defeats Minoru Suzuki"
+],
+[
+"",
+"CM Punk defeats Matt Sydal"
+],
+[
+"",
+"Ruby Soho defeats The Bunny"
+],
+[
+"Trios Match",
+"Men of the Year (Ethan Page & Scorpio Sky) & Junior Dos Santos defeat Inner Circle (Chris Jericho, Sammy Guevara & Jake Hager)"
+]
+]
+},
+{
+"date": "2021-10-22",
+"show": "Rampage",
+"name": "",
+"matches": [
+[
+"AEW World Title Eliminator Tournament - Quarterfinal",
+"Orange Cassidy defeats Will Hobbs"
+],
+[
+"",
+"Dr. Britt Baker D.M.D. defeats Anna Jay"
+],
+[
+"",
+"PAC defeats Andrade El Idolo"
+]
+]
+},
+{
+"date": "2021-10-29",
+"show": "Rampage",
+"name": "Halloween Special",
+"matches": [
+[
+"AEW World Title Eliminator Tournament - Semifinal",
+"Bryan Danielson defeats Eddie Kingston"
+],
+[
+"",
+"Dante Martin defeats Matt Sydal"
+],
+[
+"\"If Abadon wins she gets a AEW Women's World Title match\" Trick or Treat Match",
+"Dr. Britt Baker D.M.D. defeats Abadon"
+]
+]
+},
+{
+"date": "2021-11-05",
+"show": "Rampage",
+"name": "",
+"matches": [
+[
+"",
+"Bryan Danielson defeats Anthony Bowens"
+],
+[
+"AEW TBS Women's Championship Tournament - Round 1",
+"Red Velvet defeats The Bunny"
+],
+[
+"",
+"Adam Cole defeats John Silver"
+]
+]
+},
+{
+"date": "2021-11-12",
+"show": "Rampage",
+"name": "",
+"matches": [
+[
+"",
+"Jungle Boy defeats Bobby Fish"
+],
+[
+"",
+"Jade Cargill defeats Santana Garrett"
+],
+[
+"",
+"Dante Martin defeats Ariya Daivari"
+],
+[
+"Lumberjack Match",
+"Matt Hardy defeats Orange Cassidy"
+]
+]
+},
+{
+"date": "2021-11-19",
+"show": "Rampage",
+"name": "",
+"matches": [
+[
+"",
+"Darby Allin defeats Billy Gunn"
+],
+[
+"AEW TBS Women's Championship Tournament - Quarterfinal",
+"Jade Cargill defeats Red Velvet"
+],
+[
+"",
+"Jurassic Express (Jungle Boy & Luchasaurus) defeat Adam Cole & Bobby Fish"
+]
+]
+},
+{
+"date": "2021-11-26",
+"show": "Rampage",
+"name": "Black Friday",
+"matches": [
+[
+"",
+"Adam Cole & Bobby Fish defeat Best Friends (Orange Cassidy & Wheeler Yuta)"
+],
+[
+"\"If Riho wins she earns a future AEW Women's World Championship shot\" Black Friday Deal Match",
+"Riho defeats Dr. Britt Baker D.M.D."
+],
+[
+"",
+"Eddie Kingston defeat Daniel Garcia"
+]
+]
+},
+{
+"date": "2021-12-03",
+"show": "Rampage",
+"name": "",
+"matches": [
+[
+"AEW TNT Championship",
+"Sammy Guevara (c) defeats Tony Nese to retain the title"
+],
+[
+"",
+"Jade Cargill defeats Janai Kai"
+],
+[
+"",
+"FTR (Cash Wheeler & Dax Harwood) defeat Death Triangle (PAC & Penta El Zero Miedo)"
+]
+]
+},
+{
+"date": "2021-12-10",
+"show": "Rampage",
+"name": "",
+"matches": [
+[
+"AEW World Tag Team Championship",
+"The Lucha Bros. (Penta El Zero Miedo & Rey Fénix) defeat FTR (Dax Harwood & Cash Wheeler) to retain the titles"
+],
+[
+"Trios Match",
+"Nyla Rose, The Bunny & Penelope Ford defeat Ruby Soho & TayJay (Tay Conti & Anna Jay)"
+],
+[
+"",
+"Hook defeats Fuego Del Sol"
+],
+[
+"",
+"Adam Cole defeats Wheeler Yuta"
+]
+]
+},
+{
+"date": "2021-12-17",
+"show": "Rampage",
+"name": "",
+"matches": [
+[
+"",
+"CHAOS (Best Friends (Chuck Taylor, Trent? Beretta & Orange Cassidy) & Rocky Romero) defeat SuperKliq (Adam Cole & The Young Bucks (Matt & Nick Jackson) & Bobby Fish"
+],
+[
+"Submission Match",
+"Tay Conti defeats Penelope Ford"
+],
+[
+"",
+"Daniel Garcia, 2point0 (Matt Lee & Jeff Parker) & The Acclaimed (Max Caster & Anthony Bowens) defeat Eddie Kingston, The Lucha Bros. (Penta El Zero Miedo & Rey Fénix) & Proud 'N Powerful (Santana & Ortiz)"
+]
+]
+},
+{
+"date": "2021-12-25",
+"show": "Rampage",
+"name": "Holiday Bash",
+"matches": [
+[
+"",
+"Jungle Boy defeats Isiah Kassidy"
+],
+[
+"",
+"Hook defeats Bear Bronson"
+],
+[
+"",
+"Kris Statlander defeats Leyla Hirsch"
+],
+[
+"AEW TNT Championship",
+"Cody Rhodes defeats Sammy Guevara (c) to win the title"
+]
+]
+},
+{
+"date": "2021-12-31",
+"show": "Rampage",
+"name": "New Year's Smash",
+"matches": [
+[
+"",
+"Darby Allin defeats Anthony Bowens"
+],
+[
+"Street Fight",
+"TayJay (Tay Conti & Anna Jay) defeat The Bunny & Penelope Ford"
+],
+[
+"AEW TNT Championship",
+"Cody Rhodes (c) defeats Ethan Page to retain the title"
+],
+[
+"",
+"Comment"
+],
+[
+"",
+"Login This site Facebook Google Twitter"
+],
+[
+"",
+"This site"
+],
+[
+"",
+"Facebook"
+],
+[
+"",
+"Google"
+],
+[
+"",
+"Twitter"
+],
+[
+"",
+"Newest Best Popular Newest Oldest"
+],
+[
+"",
+"Best"
+],
+[
+"",
+"Popular"
+],
+[
+"",
+"Newest"
+],
+[
+"",
+"Oldest"
+]
+]
+}
+]
+}

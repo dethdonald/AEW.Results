@@ -1,6 +1,6 @@
 # Elite Archive — what's saved
 
-*This page rebuilds itself every time the data updates. Last rebuilt **Dec 21, 2026 6:09 PM EST** · results data from **Dec 21, 2026 6:08 PM EST**.*
+*This page rebuilds itself every time the data updates. Last rebuilt **Dec 21, 2026 6:24 PM EST** · results data from **Dec 21, 2026 6:23 PM EST**.*
 
 **Open the app:** https://dethdonald.github.io/AEW.Results/
 
@@ -443,10 +443,11 @@ Matches where the recap never clearly says who won. These can be set in moderato
 
 ## Change log
 
-Automatic data updates: **61** in the last 7 days (latest Dec 21, 2026 7:02 AM EST).
+Automatic data updates: **62** in the last 7 days (latest Dec 21, 2026 6:09 PM EST).
 
 | Date | Change |
 |---|---|
+| Dec 21, 2026 | Second source for weekly shows: TheSmackDownHotel yearly results pages |
 | Dec 20, 2026 | Upcoming: each show's banner from AEW.com events |
 | Dec 20, 2026 | Home: Latest news strip from AEW.com (three across, Next/back buttons) replaces the X box |
 | Dec 20, 2026 | Zero Hour shown inside its PPV's page (own section, old links redirect); X post falls back cleanly when X won't show it; no title badge on matches for a future title shot |
@@ -486,5 +487,4 @@ Automatic data updates: **61** in the last 7 days (latest Dec 21, 2026 7:02 AM E
 | Dec 19, 2026 | Logo search: also look without the AEW prefix (finds Wrestle Dynasty) |
 | Dec 19, 2026 | Logos: key out near-black backgrounds on wide logo images |
 | Dec 19, 2026 | Use cleaned logos for weekly shows too |
-| Dec 19, 2026 | Logos: accept transparent artwork, save the cleaned files, retry rejected ones |
 
