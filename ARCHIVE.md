@@ -1,6 +1,6 @@
 # Elite Archive — what's saved
 
-*This page rebuilds itself every time the data updates. Last rebuilt **Dec 21, 2026 6:36 PM EST** · results data from **Dec 21, 2026 6:36 PM EST**.*
+*This page rebuilds itself every time the data updates. Last rebuilt **Dec 21, 2026 6:37 PM EST** · results data from **Dec 21, 2026 6:37 PM EST**.*
 
 **Open the app:** https://dethdonald.github.io/AEW.Results/
 
@@ -448,6 +448,7 @@ Automatic data updates: **64** in the last 7 days (latest Dec 21, 2026 6:34 PM E
 
 | Date | Change |
 |---|---|
+| Dec 21, 2026 | Weekly shows rechecked: hand-verified disputes, linked names, Battle of the Belts, credits |
 | Dec 21, 2026 | Second-source check: fix crash, drop repeats, tests |
 | Dec 21, 2026 | Fix recap reader misreads, misspelled duplicates and disputed opponents |
 | Dec 21, 2026 | Weekly shows checked against a second source; Battle of the Belts as its own shows (Wikipedia) |
@@ -487,5 +488,4 @@ Automatic data updates: **64** in the last 7 days (latest Dec 21, 2026 6:34 PM E
 | Dec 19, 2026 | Continental Classic grids fit the screen |
 | Dec 19, 2026 | Fix 'Tribute to PAC' show name (Dynamite), merge duplicate Redemption, name shows from same-night previews |
 | Dec 19, 2026 | Logos: retry a rejected show when new candidates turn up |
-| Dec 19, 2026 | Poster-cropped logos for Grand Slam, Redemption, Summer Blockbuster, September to Remember |
 
