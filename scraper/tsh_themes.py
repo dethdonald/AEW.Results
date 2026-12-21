@@ -15,11 +15,11 @@ from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 
-from .common import clean
+from .common import clean, slugify
 
 SITE = "https://www.thesmackdownhotel.com"
 CURRENT = f"{SITE}/roster/wrestlers-entrance-themes"
-ALL_TIME = f"{SITE}/roster/?promotion=aew&date=all-time"
+SITEMAP = f"{SITE}/sitemap-4seo.xml"  # allowed by robots.txt; used to find former wrestlers' profiles
 STORE = Path(__file__).resolve().parent.parent / "data" / "sources" / "tsh_themes.json"
 DELAY = 4
 UA = "EliteArchive/1.0 (personal fan project; github.com/dethdonald/AEW.Results)"
@@ -37,13 +37,35 @@ def get(s, url: str) -> str | None:
     return r.text if r.status_code == 200 else None
 
 
-def profile_links(html: str) -> dict[str, str]:
-    out = {}
-    for a in BeautifulSoup(html, "lxml").select("main a[href*='/wrestlers/'], article a[href*='/wrestlers/']"):
-        u = urljoin(SITE, a["href"]).split("#")[0].split("?")[0]
-        n = clean(a.get_text(" ")) or clean((a.find("img") or {}).get("alt", "")) if a else ""
-        if re.search(r"/wrestlers/[^/]+$", u) and n:
-            out.setdefault(u, n)
+def sitemap_profiles(s) -> list[str]:
+    out, todo, seen = [], [SITEMAP], set()
+    while todo and len(seen) < 12:
+        u = todo.pop(0)
+        if u in seen:
+            continue
+        seen.add(u)
+        for loc in re.findall(r"<loc>\s*(?:<!\[CDATA\[)?\s*(.*?)\s*(?:\]\]>)?\s*</loc>", get(s, u) or ""):
+            if re.search(r"/wrestlers/[a-z0-9-]+$", loc):
+                out.append(loc)
+            elif ".xml" in loc and "sitemap" in loc:
+                todo.append(loc)
+    return sorted(set(out))
+
+
+def ours(urls: list[str]) -> list[str]:
+    """Profiles of people who wrestled three or more AEW matches (their slug may add an old ring name)."""
+    w = json.loads((STORE.parents[2] / "docs" / "data" / "wrestlers.json").read_text())
+    ids = set()
+    for wid, v in w.items():
+        if sum(v[1:4]) >= 3 or wid in ("taz", "don-callis"):
+            ids |= {wid, slugify(v[0])}
+    out = []
+    for u in urls:
+        slug = u.rsplit("/", 1)[1]
+        parts = slug.split("-")
+        cuts = {"-".join(parts[:k]) for k in range(2, len(parts))} | {"-".join(parts[k:]) for k in range(1, len(parts) - 1)}
+        if slug in ids or cuts & ids:
+            out.append(u)
     return out
 
 
@@ -86,7 +108,7 @@ def parse_profile(html: str) -> dict:
 
 
 def main():
-    d = json.loads(STORE.read_text()) if STORE.exists() else {"current": [], "links": {}, "profiles": {}}
+    d = json.loads(STORE.read_text()) if STORE.exists() else {"current": [], "profiles": {}}
     now = datetime.now(timezone.utc)
     s = requests.Session()
     s.headers["User-Agent"] = UA
@@ -98,12 +120,12 @@ def main():
         html = get(s, CURRENT)
         if html and (rows := current_table(html)):
             d["current"] = rows
-        html = get(s, ALL_TIME)
-        if html:
-            d["links"].update(profile_links(html))
-        urls = dict.fromkeys([r[2] for r in d["current"] if r[2]] + list(d["links"]))
+        if not d.get("sitemap"):
+            d["sitemap"] = sitemap_profiles(s)
+            save()
+        urls = dict.fromkeys([r[2] for r in d["current"] if r[2]] + ours(d["sitemap"]))
         live = {r[2] for r in d["current"]}
-        print(f"tsh themes: {len(d['current'])} on the current list, {len(urls)} profiles")
+        print(f"tsh themes: sitemap {len(d['sitemap'])}; {len(d['current'])} on the current list, {len(urls)} profiles")
         for u in urls:
             p = d["profiles"].get(u)
             if p and (u not in live or datetime.fromisoformat(p["at"]) > now - timedelta(days=30)):
@@ -116,7 +138,7 @@ def main():
             if n % 25 == 0:
                 save()
     except (Refused, requests.RequestException) as e:
-        print("tsh themes: stopped:", e)
+        print("tsh themes: stopped:", e, flush=True)
     save()
     print(f"tsh themes: {n} profiles read, {sum(1 for p in d['profiles'].values() if p['themes'])} of {len(d['profiles'])} have themes")
 
