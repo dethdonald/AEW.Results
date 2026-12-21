@@ -139,6 +139,7 @@ def collect_events(today: str):
         expand_team_ids(specials)
         expand_team_ids(aew_events)
         aew_events += crosscheck.split_botb(aew_events, specials, names, CHECK_LOG)
+    drop_title_people(aew_events)
     # ---- check every weekly show against the second source
     theirs = crosscheck.load(finder, aew_people, aew_parse._ident)
     if theirs:
@@ -189,6 +190,17 @@ def expand_team_ids(events: list[dict]):
                         inner = " & ".join("{%s}" % x for x in tm[i])
                         lab = lab.replace("{%s}" % i, inner)
                 m["sides"][k] = lab
+
+
+def drop_title_people(events: list[dict]) -> None:
+    """"TBS Champion & Mercedes Moné" is one wrestler: a title read as a partner is taken out."""
+    for e in events:
+        for m in e["matches"]:
+            for n, ids in enumerate(m["ids"]):
+                for x in [i for i in ids if re.search(r"-champion(?:ship)?$", i)]:
+                    if len(ids) > 1:
+                        ids.remove(x)
+                        m["sides"][n] = re.sub(r"\{%s\}\s*(?:&|,)\s*" % re.escape(x), "", m["sides"][n])
 
 
 def drop_preview_leftovers(events: list[dict]):
@@ -970,6 +982,9 @@ def build_all():
     roster = {"active": active, "former": former}
 
     _save(DATA / "index.json", {"updated": now, "years": sorted(by_year, reverse=True), "events": index})
+    for k in _load(ROOT / "data" / "team_members.json", {}):  # teams and misspellings, now under the real ids
+        if k in wrestlers and not sum(wrestlers[k][1:4]):
+            del wrestlers[k]
     _save(DATA / "wrestlers.json", wrestlers)
     _save(DATA / "upcoming.json", {"updated": now, "shows": upcoming})
     # ---- tag teams, trios and factions (from "Team (members)" in results)

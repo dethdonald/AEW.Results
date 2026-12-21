@@ -1,6 +1,6 @@
 # Elite Archive — what's saved
 
-*This page rebuilds itself every time the data updates. Last rebuilt **Dec 21, 2026 6:24 PM EST** · results data from **Dec 21, 2026 6:23 PM EST**.*
+*This page rebuilds itself every time the data updates. Last rebuilt **Dec 21, 2026 6:29 PM EST** · results data from **Dec 21, 2026 6:28 PM EST**.*
 
 **Open the app:** https://dethdonald.github.io/AEW.Results/
 
@@ -10,19 +10,19 @@
 
 | | |
 |---|---|
-| Shows saved | **816** (May 25, 2019 – Dec 19, 2026) |
+| Shows saved | **826** (May 25, 2019 – Dec 19, 2026) |
 | · PPV | 55 |
 | · Dynamite | 373 |
-| · Collision | 166 |
-| · Rampage | 159 |
+| · Collision | 167 |
+| · Rampage | 168 |
 | · Special | 6 |
 | · Pre-show | 55 |
 | · Other | 2 |
-| Matches saved | **4,323** |
-| · with a winner | 3,963 (2,446 of them auto-read from recaps) |
-| · draws / no contests | 7 |
-| · result not recorded | 353 |
-| Wrestlers with a record | 912 |
+| Matches saved | **4,552** |
+| · with a winner | 4,511 (43 of them auto-read from recaps) |
+| · draws / no contests | 37 |
+| · result not recorded | 4 |
+| Wrestlers with a record | 997 |
 | Title histories | 11 titles, 164 reigns |
 | Shows entered by hand | 1 (`data/manual_events.json`) |
 | Results set in moderator mode | 1 |
@@ -73,8 +73,8 @@
 
 - Jon Moxley def. Nick Wayne
 - Konosuke Takeshita def. Ricochet
-- **TNT Championship:** Darby Allin (c) def. Wardlow
-- **TBS Championship:** Queen Aminata (c) def. Thunder Rosa
+- **AEW TNT Championship:** Darby Allin (c) def. Wardlow
+- **AEW TBS Championship:** Queen Aminata (c) def. Thunder Rosa
 - Adam Page def. Brody King
 - The Dangerous New Level, Austin Creed, Kofi & Ilja Dragunov def. Mark Davis, Jake Doyle, Brian Cage & El Clon
 - Jay White def. Bandido
@@ -90,14 +90,14 @@
 - **ROH World Tag Team Championship:** El Sky Team (Místico & Máscara Dorada) (c) def. The Rascalz (Myron Reed & Dezmond Xavier)
 - **AEW World Trios Championship:** The Dangerous New Level (Swerve Strickland, Austin Creed & Kofi) (c) def. The Beast Mortos, Black Tiger & Rugido
 - **AEW Women's World Tag Team Championship:** Wrathlander (Kris Statlander & Harley Cameron) (c) def. Billie Starkz & Athena
-- Mike Bailey & Andrade El Idolo def. Los Hermanos Calavera (Calavera Jr. I & Calavera Jr. II)
+- United Empire (Andrade El Idolo & Mike Bailey) def. Los Hermanos Calavera (Calavera Jr. I & II)
 - **AEW National Championship:** Ilja Dragunov (c) def. Josh Alexander
 
 </details>
 
 <details><summary><b>Dec 9, 2026 — AEW Dynamite: Winter Is Coming</b> · Arena Monterrey (7 matches)</summary>
 
-- Mercedes Moné & The Cut (Austin Gunn, Colten Gunn, David Finlay & Clark Connors) def. Death Riders (Jon Moxley, Marina Shafir, Gabe Kidd, Wheeler Yuta & Claudio Castagnoli)
+- The Cut (David Finlay, Clark Connors, Austin Gunn & Colten Gunn) & Mercedes Moné def. The Death Riders (Jon Moxley, Claudio Castagnoli, Gabe Kidd, Wheeler Yuta & Marina Shafir)
 - Konosuke Takeshita def. Jay White
 - Andrade El Idolo def. Rocky Romero
 - Bandido def. Brody King
@@ -138,16 +138,16 @@ Counts only results that are known (auto-read ones included).
 
 | # | All-time | W–L–D | 2026 | Wins |
 |---|---|---|---|---|
-| 1 | Jon Moxley | 88–37–2 | Jon Moxley | 51 |
-| 2 | Nick Jackson | 54–38–0 | Kevin Knight | 30 |
-| 3 | Matt Jackson | 53–36–0 | Darby Allin | 29 |
-| 4 | Darby Allin | 50–22–1 | Andrade El Idolo | 29 |
-| 5 | Orange Cassidy | 45–45–0 | Megan Bayne | 28 |
-| 6 | Kyle Fletcher | 42–22–0 | Matt Jackson | 28 |
-| 7 | Adam Page | 42–27–0 | Nick Jackson | 28 |
-| 8 | Claudio Castagnoli | 38–31–2 | Orange Cassidy | 26 |
-| 9 | Kevin Knight | 38–30–0 | Mike Bailey | 23 |
-| 10 | Will Ospreay | 37–13–0 | Tommaso Ciampa | 23 |
+| 1 | Jon Moxley | 223–60–4 | Jon Moxley | 53 |
+| 2 | Orange Cassidy | 168–82–3 | Kevin Knight | 31 |
+| 3 | Darby Allin | 139–56–3 | Andrade El Idolo | 31 |
+| 4 | Nick Jackson | 137–75–0 | Darby Allin | 30 |
+| 5 | Matt Jackson | 135–70–0 | Megan Bayne | 29 |
+| 6 | Adam Page | 125–52–2 | Matt Jackson | 28 |
+| 7 | Claudio Castagnoli | 114–62–6 | Nick Jackson | 28 |
+| 8 | Dax Harwood | 105–65–7 | Orange Cassidy | 28 |
+| 9 | Cash Wheeler | 104–51–5 | Will Ospreay | 27 |
+| 10 | Chris Jericho | 94–50–1 | Kyle Fletcher | 24 |
 
 ## Title histories
 
@@ -409,14 +409,14 @@ Matches where the recap never clearly says who won. These can be set in moderato
 
 | Year | Shows | Results not recorded |
 |---|---|---|
-| 2019 | 22 | 11 |
-| 2020 | 62 | 43 |
-| 2021 | 79 | 48 |
-| 2022 | 114 | 54 |
-| 2023 | 141 | 59 |
-| 2024 | 161 | 60 |
-| 2025 | 120 | 74 |
-| 2026 | 117 | 4 |
+| 2019 | 22 | 0 |
+| 2020 | 62 | 0 |
+| 2021 | 81 | 0 |
+| 2022 | 116 | 1 |
+| 2023 | 146 | 0 |
+| 2024 | 161 | 1 |
+| 2025 | 121 | 2 |
+| 2026 | 117 | 0 |
 
 ## Where the data comes from
 
@@ -443,10 +443,11 @@ Matches where the recap never clearly says who won. These can be set in moderato
 
 ## Change log
 
-Automatic data updates: **62** in the last 7 days (latest Dec 21, 2026 6:09 PM EST).
+Automatic data updates: **63** in the last 7 days (latest Dec 21, 2026 6:24 PM EST).
 
 | Date | Change |
 |---|---|
+| Dec 21, 2026 | Weekly shows checked against a second source; Battle of the Belts as its own shows (Wikipedia) |
 | Dec 21, 2026 | Second source for weekly shows: TheSmackDownHotel yearly results pages |
 | Dec 20, 2026 | Upcoming: each show's banner from AEW.com events |
 | Dec 20, 2026 | Home: Latest news strip from AEW.com (three across, Next/back buttons) replaces the X box |
@@ -486,5 +487,4 @@ Automatic data updates: **62** in the last 7 days (latest Dec 21, 2026 6:09 PM E
 | Dec 19, 2026 | Poster-cropped logos for Grand Slam, Redemption, Summer Blockbuster, September to Remember |
 | Dec 19, 2026 | Logo search: also look without the AEW prefix (finds Wrestle Dynasty) |
 | Dec 19, 2026 | Logos: key out near-black backgrounds on wide logo images |
-| Dec 19, 2026 | Use cleaned logos for weekly shows too |
 

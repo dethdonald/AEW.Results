@@ -132,6 +132,8 @@ class Names:
 
 
 def _strip_decor(s: str) -> str:
+    s = re.sub(r"\([^()]*\bon commentary\b[^()]*\)", " ", s, flags=re.I)  # "Zayda Steel (Willow Nightingale on Commentary)"
+    s = re.sub(r"^((?:[^,&]*\s)?[^\s,&]+)\s+of\s+(?:the\s+)?[A-Z][^,&]*\bFamily\s*$", r"\1", s)  # "Hechicero of the Don Callis Family"
     s = re.sub(r"[“\"][^”\"]*[”\"]", " ", s)                     # quoted nicknames
     s = re.sub(r",?\s*D\.M\.D\.?", "", s)                    # Dr. Britt Baker, D.M.D.
     s = re.sub(r"\((?:c|c\.|\d+|[\d.]+ pts?)\)", " ", s, flags=re.I)  # champion / tournament points
@@ -253,6 +255,7 @@ def _multi(mtype: str) -> bool:
 
 
 def match_from_def(heading: str, names: Names, people: dict, pending_type: str = "") -> dict | None:
+    heading = re.sub(r"\s+[–—]\s+[^–—]*\b(?:earns?|advances?|title shot)\b.*$", "", heading, flags=re.I)  # "... – Andrade earns title shot vs. X"
     mtype, rest = _type_and_rest(heading)
     mtype = mtype or pending_type
     if " def. " not in rest:

@@ -299,7 +299,7 @@ def apply(events: list[dict], theirs: dict, names: dict, known: set, log: list) 
                 continue
             stated = o["res"] in ("W", "D") and not o.get("inferred")
             other = _other_opponent(o, t, names)
-            if other:  # both name a different person: AEW was there, so its line-up stays
+            if other and any(k in was[2] for k in keep.get(e["id"], [])):  # checked by hand: AEW's own recap describes this opponent
                 log.append(["opponent differs", e["id"], was[2], t["raw"]])
             elif {x for s_ in o["ids"] for x in s_} != {x for s_ in t["ids"] for x in s_} or len(o["ids"]) != len(t["ids"]):
                 tj, oj = _junk(t, known), _junk(o, known)

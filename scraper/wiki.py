@@ -207,6 +207,8 @@ def _side(text: str, slug_of, names: dict) -> tuple[str, list[str], str | None, 
 
 def parse_results_table(text: str, slug_of, names: dict) -> list[dict]:
     """Matches from every {{Pro wrestling results table}} on a page. Each match has 'pre' if on the pre-show."""
+    for nick in ("Bronson", "Boulder"):  # their links go to the team's article
+        text = text.replace(f"[[Iron Savages|{nick}]]", f"[[Bear {nick}]]")
     code = mwp.parse(text)
     out = []
     for tpl in code.filter_templates():
