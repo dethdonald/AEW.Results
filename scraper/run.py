@@ -22,7 +22,7 @@ from pathlib import Path
 
 import requests
 
-from . import aew, aew_archive, aewresults, wiki
+from . import aew, aew_archive, aewresults, tsh, wiki
 from .build import build_all
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -314,6 +314,10 @@ def main():
         failures = []
         jobs = [("wikipedia", lambda: update_wikipedia(s)), ("aew articles", lambda: update_aew_articles(s)),
                 ("themes", lambda: update_themes(s)), ("aew music", lambda: update_aew_music(s))]
+        try:
+            tsh.update(s, log=log)  # the cross-check source: a problem there never fails the run
+        except Exception as e:
+            log(f"tsh failed: {e!r}")
         if AEWRESULTS:
             jobs.insert(0, ("aewresults", lambda: update_aewresults(s, state)))
         else:
