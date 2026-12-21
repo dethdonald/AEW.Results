@@ -1,6 +1,6 @@
 # Elite Archive — what's saved
 
-*This page rebuilds itself every time the data updates. Last rebuilt **Dec 21, 2026 6:31 PM EST** · results data from **Dec 21, 2026 6:31 PM EST**.*
+*This page rebuilds itself every time the data updates. Last rebuilt **Dec 21, 2026 6:34 PM EST** · results data from **Dec 21, 2026 6:34 PM EST**.*
 
 **Open the app:** https://dethdonald.github.io/AEW.Results/
 
@@ -10,19 +10,19 @@
 
 | | |
 |---|---|
-| Shows saved | **826** (May 25, 2019 – Dec 19, 2026) |
+| Shows saved | **836** (May 25, 2019 – Dec 19, 2026) |
 | · PPV | 55 |
 | · Dynamite | 373 |
 | · Collision | 167 |
 | · Rampage | 168 |
 | · Special | 6 |
 | · Pre-show | 55 |
-| · Other | 2 |
-| Matches saved | **4,550** |
-| · with a winner | 4,509 (43 of them auto-read from recaps) |
+| · Other | 12 |
+| Matches saved | **4,557** |
+| · with a winner | 4,517 (14 of them auto-read from recaps) |
 | · draws / no contests | 37 |
-| · result not recorded | 4 |
-| Wrestlers with a record | 923 |
+| · result not recorded | 3 |
+| Wrestlers with a record | 924 |
 | Title histories | 11 titles, 164 reigns |
 | Shows entered by hand | 1 (`data/manual_events.json`) |
 | Results set in moderator mode | 1 |
@@ -139,15 +139,15 @@ Counts only results that are known (auto-read ones included).
 | # | All-time | W–L–D | 2026 | Wins |
 |---|---|---|---|---|
 | 1 | Jon Moxley | 223–60–4 | Jon Moxley | 53 |
-| 2 | Orange Cassidy | 168–82–3 | Kevin Knight | 31 |
+| 2 | Orange Cassidy | 173–82–3 | Kevin Knight | 31 |
 | 3 | Darby Allin | 139–56–3 | Andrade El Idolo | 31 |
 | 4 | Nick Jackson | 137–75–0 | Darby Allin | 30 |
 | 5 | Matt Jackson | 135–70–0 | Megan Bayne | 29 |
 | 6 | Adam Page | 125–52–2 | Matt Jackson | 28 |
-| 7 | Claudio Castagnoli | 114–62–6 | Nick Jackson | 28 |
-| 8 | Dax Harwood | 105–65–7 | Orange Cassidy | 28 |
-| 9 | Cash Wheeler | 104–51–5 | Will Ospreay | 27 |
-| 10 | Chris Jericho | 94–50–1 | Kyle Fletcher | 24 |
+| 7 | Claudio Castagnoli | 115–62–6 | Nick Jackson | 28 |
+| 8 | Dax Harwood | 106–65–7 | Orange Cassidy | 28 |
+| 9 | Cash Wheeler | 105–51–5 | Will Ospreay | 27 |
+| 10 | Kris Statlander | 94–46–0 | Kyle Fletcher | 24 |
 
 ## Title histories
 
@@ -412,9 +412,9 @@ Matches where the recap never clearly says who won. These can be set in moderato
 | 2019 | 22 | 0 |
 | 2020 | 62 | 0 |
 | 2021 | 81 | 0 |
-| 2022 | 116 | 1 |
-| 2023 | 146 | 0 |
-| 2024 | 161 | 1 |
+| 2022 | 118 | 0 |
+| 2023 | 150 | 0 |
+| 2024 | 165 | 1 |
 | 2025 | 121 | 2 |
 | 2026 | 117 | 0 |
 
@@ -447,6 +447,7 @@ Automatic data updates: **63** in the last 7 days (latest Dec 21, 2026 6:24 PM E
 
 | Date | Change |
 |---|---|
+| Dec 21, 2026 | Second-source check: fix crash, drop repeats, tests |
 | Dec 21, 2026 | Fix recap reader misreads, misspelled duplicates and disputed opponents |
 | Dec 21, 2026 | Weekly shows checked against a second source; Battle of the Belts as its own shows (Wikipedia) |
 | Dec 21, 2026 | Second source for weekly shows: TheSmackDownHotel yearly results pages |
@@ -486,5 +487,4 @@ Automatic data updates: **63** in the last 7 days (latest Dec 21, 2026 6:24 PM E
 | Dec 19, 2026 | Fix 'Tribute to PAC' show name (Dynamite), merge duplicate Redemption, name shows from same-night previews |
 | Dec 19, 2026 | Logos: retry a rejected show when new candidates turn up |
 | Dec 19, 2026 | Poster-cropped logos for Grand Slam, Redemption, Summer Blockbuster, September to Remember |
-| Dec 19, 2026 | Logo search: also look without the AEW prefix (finds Wrestle Dynasty) |
 
