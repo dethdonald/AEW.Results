@@ -149,6 +149,8 @@ def collect_events(today: str):
         seen = Counter(i for e in aew_events for m in e["matches"] for s in m["ids"] for i in s)
         known_ids = {i for i in seen if i not in aew_people or seen[i] >= 4}
         aew_events += crosscheck.apply(aew_events, theirs, {**aew_people, **names}, known_ids, CHECK_LOG)
+        expand_team_ids(aew_events)
+        crosscheck.drop_repeats(aew_events, CHECK_LOG)
     for k, v in aew_people.items():
         names.setdefault(k, v)
     seen_ids = {e["id"] for e in events}

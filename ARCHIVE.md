@@ -1,6 +1,6 @@
 # Elite Archive — what's saved
 
-*This page rebuilds itself every time the data updates. Last rebuilt **Dec 21, 2026 6:29 PM EST** · results data from **Dec 21, 2026 6:28 PM EST**.*
+*This page rebuilds itself every time the data updates. Last rebuilt **Dec 21, 2026 6:31 PM EST** · results data from **Dec 21, 2026 6:31 PM EST**.*
 
 **Open the app:** https://dethdonald.github.io/AEW.Results/
 
@@ -18,11 +18,11 @@
 | · Special | 6 |
 | · Pre-show | 55 |
 | · Other | 2 |
-| Matches saved | **4,552** |
-| · with a winner | 4,511 (43 of them auto-read from recaps) |
+| Matches saved | **4,550** |
+| · with a winner | 4,509 (43 of them auto-read from recaps) |
 | · draws / no contests | 37 |
 | · result not recorded | 4 |
-| Wrestlers with a record | 997 |
+| Wrestlers with a record | 923 |
 | Title histories | 11 titles, 164 reigns |
 | Shows entered by hand | 1 (`data/manual_events.json`) |
 | Results set in moderator mode | 1 |
@@ -447,6 +447,7 @@ Automatic data updates: **63** in the last 7 days (latest Dec 21, 2026 6:24 PM E
 
 | Date | Change |
 |---|---|
+| Dec 21, 2026 | Fix recap reader misreads, misspelled duplicates and disputed opponents |
 | Dec 21, 2026 | Weekly shows checked against a second source; Battle of the Belts as its own shows (Wikipedia) |
 | Dec 21, 2026 | Second source for weekly shows: TheSmackDownHotel yearly results pages |
 | Dec 20, 2026 | Upcoming: each show's banner from AEW.com events |
@@ -486,5 +487,4 @@ Automatic data updates: **63** in the last 7 days (latest Dec 21, 2026 6:24 PM E
 | Dec 19, 2026 | Logos: retry a rejected show when new candidates turn up |
 | Dec 19, 2026 | Poster-cropped logos for Grand Slam, Redemption, Summer Blockbuster, September to Remember |
 | Dec 19, 2026 | Logo search: also look without the AEW prefix (finds Wrestle Dynasty) |
-| Dec 19, 2026 | Logos: key out near-black backgrounds on wide logo images |
 

@@ -299,7 +299,7 @@ def apply(events: list[dict], theirs: dict, names: dict, known: set, log: list) 
                 continue
             stated = o["res"] in ("W", "D") and not o.get("inferred")
             other = _other_opponent(o, t, names)
-            if other and any(k in was[2] for k in keep.get(e["id"], [])):  # checked by hand: AEW's own recap describes this opponent
+            if other and any(k in was[2] for k in fixes.get("keep", {}).get(e["id"], [])):  # checked by hand: AEW's own recap describes this opponent
                 log.append(["opponent differs", e["id"], was[2], t["raw"]])
             elif {x for s_ in o["ids"] for x in s_} != {x for s_ in t["ids"] for x in s_} or len(o["ids"]) != len(t["ids"]):
                 tj, oj = _junk(t, known), _junk(o, known)
@@ -366,6 +366,20 @@ def apply(events: list[dict], theirs: dict, names: dict, known: set, log: list) 
                     "venue": None, "loc": None, "matches": [_new(t) for t in theirs[(d, kind)]], "src": "tsh"})
         log.append(["new show", out[-1]["id"], f"{len(out[-1]['matches'])} matches"])
     return out
+
+
+def drop_repeats(events: list[dict], log: list) -> None:
+    """The same match listed twice on one weekly show (once per spelling, or twice in the second source)."""
+    for e in events:
+        seen, out = set(), []
+        for m in e["matches"]:
+            key = tuple(frozenset(s) for s in m["ids"]) if all(m["ids"]) else None
+            if key and key in seen:
+                log.append(["repeat", e["id"], " vs ".join(m["sides"])])
+                continue
+            seen.add(key)
+            out.append(m)
+        e["matches"] = out
 
 
 def split_botb(events: list[dict], specials: list[dict], names: dict, log: list) -> list[dict]:
