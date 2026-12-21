@@ -9,7 +9,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import aew_archive, aewmusic, moderation, aew_parse, aewresults, wiki
+from . import aew_archive, aew_parse, aewmusic, aewresults, crosscheck, moderation, wiki
 from .common import category, norm_name, slugify
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -130,6 +130,24 @@ def collect_events(today: str):
         ev = {k: v for k, v in ev.items() if not k.startswith("_")}
         if not any(x["date"] == ev["date"] and x["cat"] == ev["cat"] for x in aew_events):
             aew_events.append({**ev, "src": "manual"})
+    CHECK_LOG.clear()
+    botb = "".join(_load(SRC / "wiki_botb.json", {}).values())
+    if botb:
+        specials, bnames = wiki.build_botb_events(botb, slug_of)
+        for k, v in bnames.items():
+            names.setdefault(k, v)
+        expand_team_ids(specials)
+        expand_team_ids(aew_events)
+        aew_events += crosscheck.split_botb(aew_events, specials, names, CHECK_LOG)
+    # ---- check every weekly show against the second source
+    theirs = crosscheck.load(finder, aew_people, aew_parse._ident)
+    if theirs:
+        expand_team_ids(aew_events)
+        expand_team_ids([{"matches": ms} for ms in theirs.values()])
+        drop_preview_leftovers(aew_events)
+        seen = Counter(i for e in aew_events for m in e["matches"] for s in m["ids"] for i in s)
+        known_ids = {i for i in seen if i not in aew_people or seen[i] >= 4}
+        aew_events += crosscheck.apply(aew_events, theirs, {**aew_people, **names}, known_ids, CHECK_LOG)
     for k, v in aew_people.items():
         names.setdefault(k, v)
     seen_ids = {e["id"] for e in events}
@@ -300,6 +318,7 @@ def fix_inferred_title_results(titles: dict, events: list[dict]) -> list[str]:
 
 
 ROH_CURRENT: dict[str, list[str]] = {}
+CHECK_LOG: list[list] = []  # what the second source confirmed, corrected, filled in or added
 
 
 def _fits(r: dict, side: set) -> bool:
@@ -1092,6 +1111,11 @@ def build_all():
     newest = sorted(art.items(), key=lambda kv: (kv[1].get("at") or kv[1].get("date") or "", int(kv[0])), reverse=True)[:15]
     _save(DATA / "news.json", [{"t": a["title"], "d": a.get("date"), "u": a["url"], "img": a.get("img") or "",
                                 "s": a.get("desc") or ""} for _, a in newest])
+
+    if CHECK_LOG:
+        (SRC / "crosscheck_log.json").write_text(
+            "[\n" + ",\n".join(json.dumps(x, ensure_ascii=False) for x in CHECK_LOG if x[0] != "confirmed") + "\n]\n")
+        _save(DATA / "checked.json", dict(Counter(x[0] for x in CHECK_LOG)))
 
     # ---- the readable guide to all of it (ARCHIVE.md)
     try:

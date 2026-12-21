@@ -313,6 +313,33 @@ def build_ppv_events(rows: list[dict], pages: dict[str, str], slug_of) -> tuple[
     return events, names
 
 
+BOTB_PAGE = "AEW Battle of the Belts"
+
+
+def build_botb_events(text: str, slug_of) -> tuple[list[dict], dict]:
+    """The 12 Battle of the Belts TV specials (2022-24): one article, a section and results table each."""
+    events, names, seen = [], {}, set()
+    heads = list(re.finditer(r"(?m)^(={2,5})\s*[^=\n]*?Battle of the Belts\s+([IVX]+)\b[^=\n]*?\1\s*$", text))
+    for i, h in enumerate(heads):
+        part = text[h.end():heads[i + 1].start() if i + 1 < len(heads) else len(text)]
+        ms = parse_results_table(part, slug_of, names)
+        info = infobox(part)
+        raw = re.search(r"\|\s*date\s*=\s*(.+)", part)
+        aired = re.search(r"(?i)aired[^\n|]*?([A-Z][a-z]+ \d{1,2}(?:, \d{4})?)", raw.group(1)) if raw else None
+        d = _date_of(raw.group(1)) if raw else None
+        if aired and d:
+            d = _date_of(aired.group(1) if "," in aired.group(1) else f"{aired.group(1)}, {d[:4]}") or d
+        if not ms or not d or h.group(2) in seen:
+            continue
+        seen.add(h.group(2))
+        for m in ms:
+            m.pop("pre", None)
+        n = f"AEW Battle of the Belts {h.group(2)}"
+        events.append({"id": f"{d}-{slugify(n)}", "name": n, "type": "TV-Show", "cat": "Battle of the Belts", "date": d,
+                       "venue": info.get("venue"), "loc": info.get("loc"), "matches": ms, "src": "wikipedia", "wiki": BOTB_PAGE})
+    return events, names
+
+
 def make_slug_of(known: dict[str, str], overrides: dict[str, str], people: dict | None = None):
     """Map a Wikipedia link to one id per person.
 

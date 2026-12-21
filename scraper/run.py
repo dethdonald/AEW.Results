@@ -123,6 +123,9 @@ def update_wikipedia(s):
     titles = wiki.wikitext(s, wiki.TITLE_PAGES + wiki.ROH_TITLE_PAGES)
     save(SRC / "wiki_title_pages.json", titles, compact=True)
     log(f"wikipedia: {len(titles)} title histories")
+    botb = wiki.wikitext(s, [wiki.BOTB_PAGE])
+    if any(botb.values()):
+        save(SRC / "wiki_botb.json", botb, compact=True)
     cc = wiki.wikitext(s, [wiki.CC_MAIN] + wiki.cc_pages(2023, today.year + 1))
     save(SRC / "wiki_cc_pages.json", cc, compact=True)
     log(f"wikipedia: {len(cc)} Continental Classic pages")

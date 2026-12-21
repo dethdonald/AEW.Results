@@ -1,0 +1,17 @@
+{
+ "_about": "Matches to remove by hand (event id -> text in the match), where AEW's recap was misread",
+ "drop": {
+  "2025-08-13-aew-dynamite": [
+   "The Opps"
+  ],
+  "2026-01-24-aew-collision": [
+   "{wheeler-yuta} (c)"
+  ],
+  "2026-05-30-aew-collision": [
+   "Hazuki"
+  ],
+  "2023-05-03-aew-dynamite": [
+   "{arn-anderson}"
+  ]
+ }
+}
