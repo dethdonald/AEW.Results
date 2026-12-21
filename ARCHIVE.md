@@ -1,6 +1,6 @@
 # Elite Archive — what's saved
 
-*This page rebuilds itself every time the data updates. Last rebuilt **Dec 21, 2026 7:02 AM EST** · results data from **Dec 21, 2026 7:02 AM EST**.*
+*This page rebuilds itself every time the data updates. Last rebuilt **Dec 21, 2026 6:09 PM EST** · results data from **Dec 21, 2026 6:08 PM EST**.*
 
 **Open the app:** https://dethdonald.github.io/AEW.Results/
 
@@ -143,10 +143,10 @@ Counts only results that are known (auto-read ones included).
 | 3 | Matt Jackson | 53–36–0 | Darby Allin | 29 |
 | 4 | Darby Allin | 50–22–1 | Andrade El Idolo | 29 |
 | 5 | Orange Cassidy | 45–45–0 | Megan Bayne | 28 |
-| 6 | Adam Page | 42–27–0 | Matt Jackson | 28 |
-| 7 | Kyle Fletcher | 42–22–0 | Nick Jackson | 28 |
-| 8 | Kevin Knight | 38–30–0 | Orange Cassidy | 26 |
-| 9 | Claudio Castagnoli | 38–31–2 | Mike Bailey | 23 |
+| 6 | Kyle Fletcher | 42–22–0 | Matt Jackson | 28 |
+| 7 | Adam Page | 42–27–0 | Nick Jackson | 28 |
+| 8 | Claudio Castagnoli | 38–31–2 | Orange Cassidy | 26 |
+| 9 | Kevin Knight | 38–30–0 | Mike Bailey | 23 |
 | 10 | Will Ospreay | 37–13–0 | Tommaso Ciampa | 23 |
 
 ## Title histories
@@ -443,7 +443,7 @@ Matches where the recap never clearly says who won. These can be set in moderato
 
 ## Change log
 
-Automatic data updates: **60** in the last 7 days (latest Dec 20, 2026 8:23 PM EST).
+Automatic data updates: **61** in the last 7 days (latest Dec 21, 2026 7:02 AM EST).
 
 | Date | Change |
 |---|---|
