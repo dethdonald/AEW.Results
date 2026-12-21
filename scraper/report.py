@@ -257,7 +257,12 @@ def write_report():
     add("## Where the data comes from")
     add("")
     add("- **Results** — AEW.com's results articles for TV shows; Wikipedia's results tables for PPVs "
-        "(more detailed). Winners in recaps that don't say \"def.\" are read from the write-up and marked *auto-read*.")
+        "(more detailed). Winners in recaps that don't say \"def.\" are read from the write-up and marked *auto-read* "
+        "until a second source confirms them.")
+    add("- **Second source** — every Dynamite, Collision and Rampage is checked against TheSmackDownHotel's yearly results "
+        "pages. A winner AEW.com states outright is never changed; auto-read winners are confirmed or corrected, and missing "
+        "matches and shows are added. Battle of the Belts comes from Wikipedia. Hand-checked decisions are in "
+        "`data/crosscheck_fixes.json`; every change made is in `data/sources/crosscheck_log.json`.")
     add("- **Title histories** — Wikipedia's championship pages; a clear match result overrides them if they disagree.")
     add("- **Roster, show logos, upcoming shows** — AEW.com. **Theme songs** — the AEW Music YouTube channel and the AEW Fandom wiki.")
     add("- **Updates** — automatically every 6 hours, every 15 minutes while a show is on, and whenever a moderator "
@@ -277,7 +282,7 @@ def write_report():
     add("| `data/manual_events.json` | Shows entered by hand (with their source) |")
     add("| `data/logos/<show>.png` | Show logos you supplied (these win over downloaded ones) |")
     add("| `data/name_overrides.json`, `data/team_members.json` | Name fixes and team line-ups |")
-    add("| `data/sources/` | Raw copies of the AEW.com and Wikipedia pages the data is built from |")
+    add("| `data/sources/` | Raw copies of the AEW.com, Wikipedia and TheSmackDownHotel pages the data is built from |")
     add("| `scraper/` | The code that downloads and builds everything |")
     add("| `.github/workflows/` | The automatic update schedules |")
     add("")

@@ -1,6 +1,6 @@
 # Elite Archive — what's saved
 
-*This page rebuilds itself every time the data updates. Last rebuilt **Dec 21, 2026 6:34 PM EST** · results data from **Dec 21, 2026 6:34 PM EST**.*
+*This page rebuilds itself every time the data updates. Last rebuilt **Dec 21, 2026 6:36 PM EST** · results data from **Dec 21, 2026 6:36 PM EST**.*
 
 **Open the app:** https://dethdonald.github.io/AEW.Results/
 
@@ -18,11 +18,11 @@
 | · Special | 6 |
 | · Pre-show | 55 |
 | · Other | 12 |
-| Matches saved | **4,557** |
-| · with a winner | 4,517 (14 of them auto-read from recaps) |
+| Matches saved | **4,553** |
+| · with a winner | 4,514 (7 of them auto-read from recaps) |
 | · draws / no contests | 37 |
-| · result not recorded | 3 |
-| Wrestlers with a record | 924 |
+| · result not recorded | 2 |
+| Wrestlers with a record | 949 |
 | Title histories | 11 titles, 164 reigns |
 | Shows entered by hand | 1 (`data/manual_events.json`) |
 | Results set in moderator mode | 1 |
@@ -85,7 +85,7 @@
 <details><summary><b>Dec 12, 2026 — AEW Collision: Winter Is Coming</b> · Arena Monterrey (8 matches)</summary>
 
 - Kazuchika Okada & Mark Davis def. Darby Allin & Steven Borden
-- Thunder Rosa & Queen Aminata def. Vertvixen & Candela
+- Thunder Rosa & Queen Aminata def. VertVixen & Candela
 - Matt Jackson, Nick Jackson, Chris Sabin, Alex Shelley & Jack Perry def. Jay Lethal, Blake Christian, Lee Johnson, Rocky Romero & Trent Beretta
 - **ROH World Tag Team Championship:** El Sky Team (Místico & Máscara Dorada) (c) def. The Rascalz (Myron Reed & Dezmond Xavier)
 - **AEW World Trios Championship:** The Dangerous New Level (Swerve Strickland, Austin Creed & Kofi) (c) def. The Beast Mortos, Black Tiger & Rugido
@@ -138,16 +138,16 @@ Counts only results that are known (auto-read ones included).
 
 | # | All-time | W–L–D | 2026 | Wins |
 |---|---|---|---|---|
-| 1 | Jon Moxley | 223–60–4 | Jon Moxley | 53 |
-| 2 | Orange Cassidy | 173–82–3 | Kevin Knight | 31 |
-| 3 | Darby Allin | 139–56–3 | Andrade El Idolo | 31 |
-| 4 | Nick Jackson | 137–75–0 | Darby Allin | 30 |
-| 5 | Matt Jackson | 135–70–0 | Megan Bayne | 29 |
-| 6 | Adam Page | 125–52–2 | Matt Jackson | 28 |
-| 7 | Claudio Castagnoli | 115–62–6 | Nick Jackson | 28 |
-| 8 | Dax Harwood | 106–65–7 | Orange Cassidy | 28 |
-| 9 | Cash Wheeler | 105–51–5 | Will Ospreay | 27 |
-| 10 | Kris Statlander | 94–46–0 | Kyle Fletcher | 24 |
+| 1 | Jon Moxley | 224–58–4 | Jon Moxley | 53 |
+| 2 | Orange Cassidy | 173–85–3 | Kevin Knight | 31 |
+| 3 | Darby Allin | 139–57–3 | Andrade El Idolo | 31 |
+| 4 | Nick Jackson | 136–75–0 | Darby Allin | 30 |
+| 5 | Matt Jackson | 134–69–0 | Megan Bayne | 29 |
+| 6 | Adam Page | 125–52–2 | Orange Cassidy | 29 |
+| 7 | Claudio Castagnoli | 115–62–6 | Matt Jackson | 28 |
+| 8 | Dax Harwood | 107–67–7 | Nick Jackson | 28 |
+| 9 | Cash Wheeler | 105–52–5 | Will Ospreay | 27 |
+| 10 | Chris Jericho | 101–55–1 | Kyle Fletcher | 24 |
 
 ## Title histories
 
@@ -341,7 +341,7 @@ Every reign, oldest first. Tap a title to open it.
 | 9 | The Acclaimed (Anthony Bowens & Max Caster) | Sep 21, 2022 | Feb 8, 2023 | 140 | Dynamite: Grand Slam |
 | 10 | The Gunns (Austin Gunn & Colten Gunn) | Feb 8, 2023 | Apr 5, 2023 | 56 | Dynamite: Championship Fight Night |
 | 11 | FTR (Cash Wheeler & Dax Harwood) | Apr 5, 2023 | Oct 7, 2023 | 185 | Dynamite |
-| 12 | W. Morrissey & Ricky Starks | Oct 7, 2023 | Feb 7, 2024 | 123 | Collision |
+| 12 | Big Bill & Ricky Starks | Oct 7, 2023 | Feb 7, 2024 | 123 | Collision |
 | 13 | Darby Allin & Sting | Feb 7, 2024 | Mar 3, 2024 | 25 | Dynamite |
 |  | *Vacant* | Mar 3, 2024 | Apr 21, 2024 | 49 | Revolution |
 | 14 | The Young Bucks (Matt Jackson & Nick Jackson) | Apr 21, 2024 | Oct 30, 2024 | 192 | Dynasty |
@@ -415,12 +415,13 @@ Matches where the recap never clearly says who won. These can be set in moderato
 | 2022 | 118 | 0 |
 | 2023 | 150 | 0 |
 | 2024 | 165 | 1 |
-| 2025 | 121 | 2 |
+| 2025 | 121 | 1 |
 | 2026 | 117 | 0 |
 
 ## Where the data comes from
 
-- **Results** — AEW.com's results articles for TV shows; Wikipedia's results tables for PPVs (more detailed). Winners in recaps that don't say "def." are read from the write-up and marked *auto-read*.
+- **Results** — AEW.com's results articles for TV shows; Wikipedia's results tables for PPVs (more detailed). Winners in recaps that don't say "def." are read from the write-up and marked *auto-read* until a second source confirms them.
+- **Second source** — every Dynamite, Collision and Rampage is checked against TheSmackDownHotel's yearly results pages. A winner AEW.com states outright is never changed; auto-read winners are confirmed or corrected, and missing matches and shows are added. Battle of the Belts comes from Wikipedia. Hand-checked decisions are in `data/crosscheck_fixes.json`; every change made is in `data/sources/crosscheck_log.json`.
 - **Title histories** — Wikipedia's championship pages; a clear match result overrides them if they disagree.
 - **Roster, show logos, upcoming shows** — AEW.com. **Theme songs** — the AEW Music YouTube channel and the AEW Fandom wiki.
 - **Updates** — automatically every 6 hours, every 15 minutes while a show is on, and whenever a moderator saves a result.
@@ -437,13 +438,13 @@ Matches where the recap never clearly says who won. These can be set in moderato
 | `data/manual_events.json` | Shows entered by hand (with their source) |
 | `data/logos/<show>.png` | Show logos you supplied (these win over downloaded ones) |
 | `data/name_overrides.json`, `data/team_members.json` | Name fixes and team line-ups |
-| `data/sources/` | Raw copies of the AEW.com and Wikipedia pages the data is built from |
+| `data/sources/` | Raw copies of the AEW.com, Wikipedia and TheSmackDownHotel pages the data is built from |
 | `scraper/` | The code that downloads and builds everything |
 | `.github/workflows/` | The automatic update schedules |
 
 ## Change log
 
-Automatic data updates: **63** in the last 7 days (latest Dec 21, 2026 6:24 PM EST).
+Automatic data updates: **64** in the last 7 days (latest Dec 21, 2026 6:34 PM EST).
 
 | Date | Change |
 |---|---|

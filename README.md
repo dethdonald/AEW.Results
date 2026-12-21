@@ -12,13 +12,10 @@ head-to-head stats, announced cards for upcoming shows, and the AEW show schedul
 ## How it works
 
 - `scraper/` (Python) collects the data:
-  - **[aewresults.com](https://aewresults.com)**: every AEW match since 2019 (winners, losers, finish,
-    title changes) through the site's public WordPress API. The first run downloads the full history;
-    after that only new or edited matches are fetched. It usually runs about a week behind.
-  - **Wikipedia**: results and announced cards for PPVs near today, so PPV results show up the same night
-    and upcoming PPV match-ups are listed. Once aewresults.com covers a PPV, its version is used.
-  - **AEW** (`allelitewrestling.com`): upcoming show dates, times and venues, plus roster portraits.
-    The portraits load straight from AEW's site, so no images are stored here.
+  - **AEW** (`allelitewrestling.com`): results articles for the TV shows, upcoming dates and venues, news, roster portraits.
+  - **Wikipedia**: PPV results, announced PPV cards, title histories, Battle of the Belts.
+  - **[TheSmackDownHotel](https://www.thesmackdownhotel.com/events-results/aew/)**: second source every weekly show is checked
+    against (`scraper/crosscheck.py`; hand-checked decisions in `data/crosscheck_fixes.json`).
 - `.github/workflows/update.yml` runs every 6 hours (and on demand from the **Actions** tab), rebuilds
   the data and commits it to `docs/data/`.
 - `docs/` is the website (plain HTML/CSS/JS, no build step), served by GitHub Pages.
@@ -47,7 +44,7 @@ python -m scraper.run update # fetch new data and rebuild docs/data
 cd docs && python -m http.server
 ```
 
-Data: [aewresults.com](https://aewresults.com), [Wikipedia](https://en.wikipedia.org), [AEW](https://www.allelitewrestling.com). Personal fan project,
+Data: [TheSmackDownHotel](https://www.thesmackdownhotel.com), [Wikipedia](https://en.wikipedia.org), [AEW](https://www.allelitewrestling.com). Personal fan project,
 not affiliated with AEW.
 
 ## Moderator mode

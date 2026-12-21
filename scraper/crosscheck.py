@@ -285,6 +285,7 @@ def apply(events: list[dict], theirs: dict, names: dict, known: set, log: list) 
                 if m not in keep:
                     log.append(["dropped", e["id"], " vs ".join(m["sides"])])
             e["matches"] = keep
+        e["date"] = fixes.get("date", {}).get(e["id"], e["date"])  # recap was dated the day after the show
     got, missing = assign(events, theirs, names)
     for i, keys in got.items():
         e = events[i]
@@ -298,13 +299,23 @@ def apply(events: list[dict], theirs: dict, names: dict, known: set, log: list) 
                 log.append(["unclear", e["id"], was[2], t["raw"]])
                 continue
             stated = o["res"] in ("W", "D") and not o.get("inferred")
+            if any(w in (o["ids"][0] or []) for w in fixes.get("winner", {}).get(e["id"], [])):
+                # checked by hand: AEW's recap (and other reports) say our winner is right and the second source isn't
+                log.append(["second source wrong", e["id"], was[2], t["raw"]])
+                o.pop("inferred", None)
+                o["res"], o["ok2"] = "W", 1
+                continue
+            k0 = same_winner(o, t) if t["res"] == "W" else 0
             other = _other_opponent(o, t, names)
             if other and any(k in was[2] for k in fixes.get("keep", {}).get(e["id"], [])):  # checked by hand: AEW's own recap describes this opponent
                 log.append(["opponent differs", e["id"], was[2], t["raw"]])
             elif {x for s_ in o["ids"] for x in s_} != {x for s_ in t["ids"] for x in s_} or len(o["ids"]) != len(t["ids"]):
                 tj, oj = _junk(t, known), _junk(o, known)
                 nt, no = len({x for s_ in t["ids"] for x in s_}), len({x for s_ in o["ids"] for x in s_})
-                if tj < oj or (tj == oj and (nt > no or len(o["ids"]) != len(t["ids"]))):
+                lost = {x for s_ in o["ids"] for x in s_} - {x for s_ in t["ids"] for x in s_}
+                if any(names.get(x, x).split()[-1].lower() in t["raw"].lower() for x in lost if x in known):
+                    pass  # it names them too, in a way that couldn't be read: ours is the fuller line-up
+                elif tj < oj or (tj == oj and (not stated or nt > no or len(o["ids"]) != len(t["ids"]))):
                     k = same_winner(o, t)
                     if not (stated and t["res"] == "W" and k not in (0, None)):
                         o["sides"], o["ids"] = list(t["sides"]), [list(x) for x in t["ids"]]
@@ -329,12 +340,12 @@ def apply(events: list[dict], theirs: dict, names: dict, known: set, log: list) 
                     log.append(["CONFLICT", e["id"], was[2], t["raw"]])
                     continue
                 if not stated:
-                    kind = "confirmed" if was[0] == "W" and k == 0 else "corrected" if was[0] == "W" else "filled"
+                    kind = "confirmed" if was[0] == "W" and k == 0 and k0 in (0, None) else "corrected" if was[0] == "W" else "filled"
                     _put_first(o, k)
                     o["res"] = "W"
                     if t["method"] and not o.get("method"):
                         o["method"] = t["method"]
-                    log.append([kind, e["id"], " vs ".join(o["sides"]), t["raw"]])
+                    log.append([kind, e["id"], " vs ".join(o["sides"]), t["raw"], was[2]])
             o.pop("inferred", None)
             o["ok2"] = 1
             if not o.get("title") and _title(t["type"]) and not SHOT.search(o.get("type") or ""):
@@ -360,6 +371,17 @@ def apply(events: list[dict], theirs: dict, names: dict, known: set, log: list) 
             e["matches"].insert(at, m)
             prev = m
             log.append(["added", e["id"], t["raw"]])
+    for e in events:
+        for m in e["matches"]:  # not in the second source, confirmed by hand elsewhere
+            for c in fixes.get("confirm", {}).get(e["id"], []):
+                k = next((n for n, ids in enumerate(m["ids"]) if c["winner"] in ids), None)
+                if k is not None and (m.get("inferred") or m["res"] not in ("W", "D")):
+                    if c.get("side"):
+                        m["sides"][k], m["ids"][k] = c["side"], list(c["ids"])
+                    _put_first(m, k)
+                    m.pop("inferred", None)
+                    m["res"], m["ok2"] = "W", 1
+                    log.append(["confirmed by hand", e["id"], " vs ".join(m["sides"]), c["by"]])
     out = []
     for d, kind in missing:
         out.append({"id": f"{d}-aew-{kind.lower()}", "name": f"AEW {kind}", "date": d, "type": "TV-Show", "cat": kind,

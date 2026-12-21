@@ -194,6 +194,54 @@ def expand_team_ids(events: list[dict]):
                 m["sides"][k] = lab
 
 
+BARE = {  # names printed on a card without a link -> wrestler
+    "trent": "trent-beretta", "trent?": "trent-beretta", "jericho": "chris-jericho", "cope": "edge", "kaun": "bishop-kaun",
+    "el hijo del vikingo": "el-hijo-del-vikingo", "q. t. marshall": "q-t-marshall", "mjf": "maxwell-jacob-friedman",
+    "ross": "ross-von-erich", "charlette": "charlotte-renegade", "tatevik": "tatevik-hunanyan",
+    "andrade el ídolo": "andrade-el-idolo", "kyle o'reilly": "kyle-oreilly", "jake doyle": "jake-something",
+}
+SINGLE_NAMES = {n.lower(): (slugify(n), n) for n in (
+    "Gravity", "VertVixen", "AZM", "BEEF", "Rugido", "Metalik", "Hazuki", "Templario", "Shanna", "B3CCA", "Sonico", "Ivelisse",
+    "Esfinge", "Zeuxis", "LSG", "GPA", "Vipress", "Rina", "Mazzerati", "Frescomatic", "KM", "Koguma", "Cheeseburger", "Karisma",
+    "Pirata de la Muerte", "Gurv", "Parviz", "Goldy")}
+
+
+def link_bare_names(events: list[dict]) -> None:
+    """Names a card printed without a link still belong to somebody: link them, so the match counts for them."""
+    full = {}
+    for e in events:
+        for m in e["matches"]:
+            for ids in m["ids"]:
+                for i in ids:
+                    full.setdefault(i.replace("-", " "), i)
+    for e in events:
+        for m in e["matches"]:
+            taken = {i for ids in m["ids"] for i in ids} | {i for g in m.get("mgr_ids") or [] for i in (g if isinstance(g, list) else [g])}
+            for n, ids in enumerate(m["ids"]):
+                s = m["sides"][n]
+                s = re.sub(r"(\{brian-pillman\})\s*(?:,|&)\s*Jr\b\.?\)?", r"\1", s)
+                s = re.sub(r"\bTBS\s*(?:&|,)\s*", "", s)
+                if "Von Erichs" in s and "q-t-marshall" in ids:  # Marshall Von Erich
+                    s, ids[ids.index("q-t-marshall")] = s.replace("{q-t-marshall}", "{marshall-von-erich}"), "marshall-von-erich"
+                for piece in re.split(r"(?:\([cC]\)|\{[^}]*\}|[(),&]|\band\b|\bvs\b)", s):
+                    t = piece.strip()
+                    key = t.lower().replace("’", "'")
+                    i = BARE.get(key) or (SINGLE_NAMES.get(key) or [None])[0]
+                    if not i and " " in t:
+                        i = full.get(slugify(t).replace("-", " "))
+                    if not i or i in taken or i in ("the-young-bucks",):
+                        continue
+                    s = re.sub(r"(?<![\w{])" + re.escape(t) + r"(?![\w}])", "{" + i + "}", s, count=1)
+                    ids.append(i)
+                    taken.add(i)
+                if len(set(ids)) < len(ids):  # "Matt & Nick Jackson, Nick & Matt Jackson"
+                    for i in {x for x in ids if ids.count(x) > 1}:
+                        a, b = s.split("{" + i + "}", 1) if "{" + i + "}" in s else (s, "")
+                        s = a + "{" + i + "}" + re.sub(r"\s*(?:,|&)?\s*\{%s\}" % re.escape(i), "", b) if b or s != a else s
+                    ids[:] = list(dict.fromkeys(ids))
+                m["sides"][n] = s + ")" * max(0, s.count("(") - s.count(")"))
+
+
 def drop_title_people(events: list[dict]) -> None:
     """"TBS Champion & Mercedes Moné" is one wrestler: a title read as a partner is taken out."""
     for e in events:
@@ -634,6 +682,12 @@ def build_all():
     today = datetime.now(ET).date().isoformat()
     events, upcoming_cards, names, titles, announced = collect_events(today)
     expand_team_ids(events)
+    link_bare_names(events)
+    for slug, nm in [*SINGLE_NAMES.values(), ("marshall-von-erich", "Marshall Von Erich"), ("ross-von-erich", "Ross Von Erich"),
+                     ("el-hijo-del-vikingo", "El Hijo del Vikingo"), ("charlotte-renegade", "Charlotte Renegade")]:
+        names.setdefault(slug, nm)
+    names.update({"big-bill": "Big Bill", "powerhouse-hobbs": "Powerhouse Hobbs"})  # the names they used in AEW, not their article titles
+    crosscheck.drop_repeats(events, CHECK_LOG)
     drop_preview_leftovers(events)
     moderation.apply(_load(ROOT / "docs" / "data" / "overrides.json", {}), events, upcoming_cards)
     for line in check_reigns_against_results(titles, events, names):

@@ -1,5 +1,5 @@
 {
- "_about": "Matches to remove by hand (event id -> text in the match), where AEW's recap was misread",
+ "_about": "Hand-checked decisions for scraper/crosscheck.py. drop: rows that aren't matches. keep: AEW's opponent is right. winner: our winner is right, the second source is wrong. confirm: matches the second source lacks.",
  "drop": {
   "2025-08-13-aew-dynamite": [
    "The Opps"
@@ -27,5 +27,67 @@
   "2026-11-21-aew-collision": [
    "{trent-beretta}"
   ]
+ },
+ "winner": {
+  "2022-03-30-aew-dynamite": [
+   "jon-moxley"
+  ],
+  "2020-10-21-aew-dynamite": [
+   "rey-fenix"
+  ],
+  "2025-02-26-aew-dynamite": [
+   "harley-cameron",
+   "turbo-floyd"
+  ],
+  "2022-05-18-aew-dynamite-wild-card-wednesday": [
+   "kyle-oreilly"
+  ],
+  "2023-08-12-aew-collision": [
+   "mercedes-martinez"
+  ],
+  "2023-11-17-aew-collision-rampage": [
+   "hikaru-shida"
+  ],
+  "2022-09-14-aew-dynamite": [
+   "serena-deeb"
+  ],
+  "2022-01-26-aew-dynamite-beach-break": [
+   "leyla-hirsch"
+  ]
+ },
+ "confirm": {
+  "2025-02-15-aew-grand-slam-australia": [
+   {
+    "winner": "mercedes-mone",
+    "by": "Fightful, PWTorch"
+   },
+   {
+    "winner": "claudio-castagnoli",
+    "side": "The Death Riders ({jon-moxley} & {claudio-castagnoli})",
+    "ids": [
+     "jon-moxley",
+     "claudio-castagnoli"
+    ],
+    "by": "Fightful, PWTorch"
+   },
+   {
+    "winner": "kazuchika-okada",
+    "by": "Sportskeeda"
+   },
+   {
+    "winner": "toni-storm",
+    "by": "Fightful, PWTorch"
+   }
+  ],
+  "2023-06-02-aew-rampage-championship-friday": [
+   {
+    "winner": "el-hijo-del-vikingo",
+    "by": "TheSmackDownHotel"
+   }
+  ]
+ },
+ "date": {
+  "2022-10-08-aew-rampage-battle-of-the-belts": "2022-10-07",
+  "2022-12-17-aew-rampage": "2022-12-16"
  }
 }

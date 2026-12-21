@@ -574,7 +574,7 @@ function matchHtml(m) {
     body = m.sides.map((x, i) => `<div class="side">${label(x)}</div>${withLine(m, i)}`).join('<div class="vs">vs.</div>');
   }
   const meta = [m.res === 'D' ? esc(m.method || 'Draw') : (m.method ? 'by ' + esc(m.method) : ''), m.time ? esc(m.time) : '', m.tc ? '<span class="tc">TITLE CHANGE</span>' : '',
-    m.inferred && m.res === 'W' ? '<span class="chip auto" title="Winner read automatically from AEW\'s play-by-play recap; not counted in records yet">auto-read</span>' : '',
+    m.inferred && m.res === 'W' ? '<span class="chip auto" title="Winner read automatically from AEW\'s play-by-play recap; not confirmed by a second source, so not counted in records">auto-read</span>' : '',
     m.res === 'O' ? '<span class="muted">Result not recorded</span>' : '',
     m.mod && m.res !== 'U' ? '<span class="chip modok" title="Result entered by the site\'s moderator">✓ confirmed</span>' : ''].filter(Boolean);
   return `<div class="match">${belt || rest ? `<div class="mtype">${belt}${esc(rest)}</div>` : ''}${faces(m)}${body}${meta.length ? `<div class="meta">${meta.join(' · ')}</div>` : ''}</div>`;
@@ -605,7 +605,7 @@ async function eventView([id], q = {}) {
   $app.innerHTML = `${header(e)}
     ${zhHtml}
     ${e.upcoming ? `<h2>${zh ? 'Main card' : 'Announced card'}</h2>` : `<h2>${zh ? 'Main show' : 'Results'}</h2>`}
-    ${(zh ? [...e.matches, ...zh.matches] : e.matches).some(m => m.inferred) ? `<div class="muted small">Results marked <span class="chip auto">auto-read</span> were read automatically from AEW's play-by-play recap. Checked against Wikipedia's PPV results they're right about 19 times in 20, so they aren't counted in records.</div>` : ''}
+    ${(zh ? [...e.matches, ...zh.matches] : e.matches).some(m => m.inferred) ? `<div class="muted small">Results marked <span class="chip auto">auto-read</span> were read automatically from AEW's play-by-play recap and haven't been confirmed by a second source yet, so they aren't counted in records. New shows are usually confirmed within a day or two.</div>` : ''}
     <div class="card">${e.matches.length ? e.matches.map(matchHtml).join('') : '<div class="empty">Nothing announced yet.</div>'}</div>
     ${modToken() ? `<a class="btn gold" href="#/e/${esc(e.id)}?edit=1">✎ Edit results</a>` : ''}
     <div id="ccbox"></div>
@@ -922,13 +922,14 @@ async function h2h([a, b]) {
 function sourceLink(e) {
   if (e.wiki) return `<a href="https://en.wikipedia.org/wiki/${encodeURIComponent(e.wiki.replace(/ /g, '_'))}" target="_blank" rel="noopener">View on Wikipedia</a>`;
   if (e.aew_url) return `<a href="${esc(e.aew_url)}" target="_blank" rel="noopener">Full recap on AEW.com</a>`;
+  if (e.src === 'tsh') return `<a href="https://www.thesmackdownhotel.com/events-results/aew/aew-${e.cat.toLowerCase()}-${e.date.slice(0, 4)}" target="_blank" rel="noopener">Results from TheSmackDownHotel</a>`;
   if (e.date && e.src === 'aewresults') return `<a href="https://aewresults.com/${e.date.replace(/-/g, '/')}/" target="_blank" rel="noopener">View on aewresults.com</a>`;
   return '';
 }
 
 function footer() {
   const u = D.index.updated ? new Date(D.index.updated).toLocaleString() : '';
-  return `<div class="foot">Results from <a href="https://www.allelitewrestling.com/news" target="_blank" rel="noopener">AEW.com</a> &amp; <a href="https://en.wikipedia.org/wiki/List_of_All_Elite_Wrestling_pay-per-view_events" target="_blank" rel="noopener">Wikipedia</a> · schedule &amp; photos from <a href="https://www.allelitewrestling.com" target="_blank" rel="noopener">AEW</a><br>Updated ${esc(u)} · <a href="#/mod">${modToken() ? 'Moderator ✓' : 'Moderator'}</a></div>`;
+  return `<div class="foot">Results from <a href="https://www.allelitewrestling.com/news" target="_blank" rel="noopener">AEW.com</a> &amp; <a href="https://en.wikipedia.org/wiki/List_of_All_Elite_Wrestling_pay-per-view_events" target="_blank" rel="noopener">Wikipedia</a>, checked against <a href="https://www.thesmackdownhotel.com/events-results/aew/" target="_blank" rel="noopener">TheSmackDownHotel</a> · schedule &amp; photos from <a href="https://www.allelitewrestling.com" target="_blank" rel="noopener">AEW</a><br>Updated ${esc(u)} · <a href="#/mod">${modToken() ? 'Moderator ✓' : 'Moderator'}</a></div>`;
 }
 
 // ------------------------------------------------------------------ wrestler timeline

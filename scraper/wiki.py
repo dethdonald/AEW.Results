@@ -331,6 +331,7 @@ def build_botb_events(text: str, slug_of) -> tuple[list[dict], dict]:
         d = _date_of(raw.group(1)) if raw else None
         if aired and d:
             d = _date_of(aired.group(1) if "," in aired.group(1) else f"{aired.group(1)}, {d[:4]}") or d
+        d = {"III": "2022-08-06", "XII": "2024-10-19"}.get(h.group(2), d)  # taped earlier; these are the air dates
         if not ms or not d or h.group(2) in seen:
             continue
         seen.add(h.group(2))
