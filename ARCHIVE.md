@@ -1,6 +1,6 @@
 # Elite Archive — what's saved
 
-*This page rebuilds itself every time the data updates. Last rebuilt **Dec 20, 2026 8:23 PM EST** · results data from **Dec 20, 2026 8:23 PM EST**.*
+*This page rebuilds itself every time the data updates. Last rebuilt **Dec 21, 2026 7:02 AM EST** · results data from **Dec 21, 2026 7:02 AM EST**.*
 
 **Open the app:** https://dethdonald.github.io/AEW.Results/
 
@@ -443,7 +443,7 @@ Matches where the recap never clearly says who won. These can be set in moderato
 
 ## Change log
 
-Automatic data updates: **59** in the last 7 days (latest Dec 20, 2026 4:10 PM EST).
+Automatic data updates: **60** in the last 7 days (latest Dec 20, 2026 8:23 PM EST).
 
 | Date | Change |
 |---|---|
