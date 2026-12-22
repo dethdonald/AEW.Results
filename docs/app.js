@@ -1076,7 +1076,7 @@ async function wrestlerTimeline(id, q = {}) {
 function themeDates(t) {
   const f = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
   const span = (a, b) => !b ? `${f(a)} – now` : f(a) === f(b) ? f(a) : `${f(a)} – ${f(b)}`;
-  return [[t.from, t.to], ...(t.also || [])].filter(x => x[0]).map(x => span(...x)).join(' · ');
+  return [[t.from, t.to], ...(t.also || [])].filter(x => x[0]).map(x => span(...x)).join('<br>');
 }
 const ytSearch = (nm, t) => `https://www.youtube.com/results?search_query=${encodeURIComponent(t.artist && !/rukus|ruckus/i.test(t.artist) ? `${t.song} ${t.artist.replace(/\(.*\)/, '')}` : `AEW ${nm} ${t.song} theme`)}`;
 function themeLine(w, id) {

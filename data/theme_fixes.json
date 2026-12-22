@@ -11,7 +11,8 @@
   "luke-gallows": "doc-gallows",
   "mike-kanellis-michael-bennett": "mike-bennett",
   "pac-neville": "pac",
-  "kevin-matthews-km": "kevin-matthews"
+  "kevin-matthews-km": "kevin-matthews",
+  "allie": "the-bunny"
  },
  "drop": {
   "jon-moxley": [
@@ -194,6 +195,18 @@
    "King",
    "3 Kings",
    "Creepy Tales"
+  ],
+  "joey-janela": [
+   "Battle Cry"
+  ],
+  "adam-priest": [
+   "Into the Void"
+  ],
+  "the-bunny": [
+   "Goin' In 2.0@2099"
+  ],
+  "pentagon-jr": [
+   "Fuel to"
   ]
  },
  "rename": {
@@ -230,7 +243,9 @@
   "Better Than You, Bay-Bay": "Better Than You, Bay-Bay",
   "Fight!": "FIGHT!",
   "Resurrection of Perfection": "Resurrection of Perfection",
-  "Queenslayer": "Queen Slayer"
+  "Queenslayer": "Queen Slayer",
+  "Kingdom (Remix)": "Kingdom (Remix)",
+  "The Bunny": "The Bunny"
  },
  "artist": {
   "Wild Thing": "X (first used in The Troggs' version, May 12, 2021)",
@@ -246,14 +261,6 @@
   "jake-hager": {}
  },
  "add": {
-  "cody-rhodes": [
-   {
-    "song": "Kingdom",
-    "artist": "Downstait",
-    "from": "2019-05-25",
-    "to": "9999"
-   }
-  ],
   "matthew-jackson": [
    {
     "song": "MMMBop",
@@ -280,24 +287,6 @@
     "artist": "Ayumi Nakamura",
     "from": "2021-09-08",
     "to": "9999"
-   }
-  ],
-  "ross-von-erich": [
-   {
-    "song": "Stranglehold",
-    "artist": "Ted Nugent",
-    "from": "2023-12-15",
-    "to": "9999",
-    "team": "The Von Erichs"
-   }
-  ],
-  "marshall-von-erich": [
-   {
-    "song": "Stranglehold",
-    "artist": "Ted Nugent",
-    "from": "2023-12-15",
-    "to": "9999",
-    "team": "The Von Erichs"
    }
   ]
  },

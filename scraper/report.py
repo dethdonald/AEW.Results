@@ -264,7 +264,7 @@ def write_report():
         "matches and shows are added. Battle of the Belts comes from Wikipedia. Hand-checked decisions are in "
         "`data/crosscheck_fixes.json`; every change made is in `data/sources/crosscheck_log.json`.")
     add("- **Title histories** — Wikipedia's championship pages; a clear match result overrides them if they disagree.")
-    add("- **Roster, show logos, upcoming shows** — AEW.com. **Theme songs** — the AEW Music YouTube channel and the AEW Fandom wiki.")
+    add("- **Roster, show logos, upcoming shows** — AEW.com. **Theme songs** — songs, artists and dates from TheSmackDownHotel's wrestler profiles (twice a month), playable videos from the AEW Music YouTube channel; hand-checked decisions in `data/theme_fixes.json` and `data/theme_videos.json`.")
     add("- **Updates** — automatically every 6 hours, every 15 minutes while a show is on, and whenever a moderator "
         "saves a result.")
     add("")

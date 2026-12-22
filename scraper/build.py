@@ -197,7 +197,7 @@ def expand_team_ids(events: list[dict]):
 BARE = {  # names printed on a card without a link -> wrestler
     "trent": "trent-beretta", "trent?": "trent-beretta", "jericho": "chris-jericho", "cope": "edge", "kaun": "bishop-kaun",
     "el hijo del vikingo": "el-hijo-del-vikingo", "q. t. marshall": "q-t-marshall", "mjf": "maxwell-jacob-friedman",
-    "ross": "ross-von-erich", "charlette": "charlotte-renegade", "tatevik": "tatevik-hunanyan",
+    "ross": "ross-von-erich", "brother zay": "isiah-kassidy", "charlette": "charlotte-renegade", "tatevik": "tatevik-hunanyan",
     "andrade el ídolo": "andrade-el-idolo", "kyle o'reilly": "kyle-oreilly", "jake doyle": "jake-something",
 }
 SINGLE_NAMES = {n.lower(): (slugify(n), n) for n in (
@@ -223,6 +223,13 @@ def link_bare_names(events: list[dict]) -> None:
                 s = re.sub(r"\bTBS\s*(?:&|,)\s*", "", s)
                 if "Von Erichs" in s and "q-t-marshall" in ids:  # Marshall Von Erich
                     s, ids[ids.index("q-t-marshall")] = s.replace("{q-t-marshall}", "{marshall-von-erich}"), "marshall-von-erich"
+                if "matt" in ids:  # "The Hardys (Matt & Jeff)", "The Young Bucks (Matt & Nick Jackson)"
+                    who = "matthew-jackson" if "nicholas-jackson" in ids else "matt-hardy"
+                    s = s.replace("{matt}", "{%s}" % who)
+                    ids[ids.index("matt")] = who
+                if "Hardys" in s and "jeff-hardy" not in ids and re.search(r"\bJeff\b", s):
+                    s = re.sub(r"\bJeff\b", "{jeff-hardy}", s, count=1)
+                    ids.append("jeff-hardy")
                 for piece in re.split(r"(?:\([cC]\)|\{[^}]*\}|[(),&]|\band\b|\bvs\b)", s):
                     t = piece.strip()
                     key = t.lower().replace("’", "'")

@@ -1,6 +1,6 @@
 # Elite Archive — what's saved
 
-*This page rebuilds itself every time the data updates. Last rebuilt **Dec 21, 2026 6:37 PM EST** · results data from **Dec 21, 2026 6:37 PM EST**.*
+*This page rebuilds itself every time the data updates. Last rebuilt **Dec 21, 2026 7:35 PM EST** · results data from **Dec 21, 2026 7:35 PM EST**.*
 
 **Open the app:** https://dethdonald.github.io/AEW.Results/
 
@@ -22,7 +22,7 @@
 | · with a winner | 4,514 (7 of them auto-read from recaps) |
 | · draws / no contests | 37 |
 | · result not recorded | 2 |
-| Wrestlers with a record | 949 |
+| Wrestlers with a record | 947 |
 | Title histories | 11 titles, 164 reigns |
 | Shows entered by hand | 1 (`data/manual_events.json`) |
 | Results set in moderator mode | 1 |
@@ -142,7 +142,7 @@ Counts only results that are known (auto-read ones included).
 | 2 | Orange Cassidy | 173–85–3 | Kevin Knight | 31 |
 | 3 | Darby Allin | 139–57–3 | Andrade El Idolo | 31 |
 | 4 | Nick Jackson | 136–75–0 | Darby Allin | 30 |
-| 5 | Matt Jackson | 134–69–0 | Megan Bayne | 29 |
+| 5 | Matt Jackson | 135–71–0 | Megan Bayne | 29 |
 | 6 | Adam Page | 125–52–2 | Orange Cassidy | 29 |
 | 7 | Claudio Castagnoli | 115–62–6 | Matt Jackson | 28 |
 | 8 | Dax Harwood | 107–67–7 | Nick Jackson | 28 |
@@ -423,7 +423,7 @@ Matches where the recap never clearly says who won. These can be set in moderato
 - **Results** — AEW.com's results articles for TV shows; Wikipedia's results tables for PPVs (more detailed). Winners in recaps that don't say "def." are read from the write-up and marked *auto-read* until a second source confirms them.
 - **Second source** — every Dynamite, Collision and Rampage is checked against TheSmackDownHotel's yearly results pages. A winner AEW.com states outright is never changed; auto-read winners are confirmed or corrected, and missing matches and shows are added. Battle of the Belts comes from Wikipedia. Hand-checked decisions are in `data/crosscheck_fixes.json`; every change made is in `data/sources/crosscheck_log.json`.
 - **Title histories** — Wikipedia's championship pages; a clear match result overrides them if they disagree.
-- **Roster, show logos, upcoming shows** — AEW.com. **Theme songs** — the AEW Music YouTube channel and the AEW Fandom wiki.
+- **Roster, show logos, upcoming shows** — AEW.com. **Theme songs** — songs, artists and dates from TheSmackDownHotel's wrestler profiles (twice a month), playable videos from the AEW Music YouTube channel; hand-checked decisions in `data/theme_fixes.json` and `data/theme_videos.json`.
 - **Updates** — automatically every 6 hours, every 15 minutes while a show is on, and whenever a moderator saves a result.
 
 ## Where things are in this repo
@@ -444,10 +444,17 @@ Matches where the recap never clearly says who won. These can be set in moderato
 
 ## Change log
 
-Automatic data updates: **64** in the last 7 days (latest Dec 21, 2026 6:34 PM EST).
+Automatic data updates: **69** in the last 7 days (latest Dec 21, 2026 7:33 PM EST).
 
 | Date | Change |
 |---|---|
+| Dec 21, 2026 | wip |
+| Dec 21, 2026 | Theme book |
+| Dec 21, 2026 | Themes: try direct addresses the sitemap omits [skip ci] |
+| Dec 21, 2026 | Themes: profiles under older names [skip ci] |
+| Dec 21, 2026 | Theme videos matched by hand where the title misleads |
+| Dec 21, 2026 | Themes: find former wrestlers via the public sitemap [skip ci] |
+| Dec 21, 2026 | Collect entrance themes with dates from TheSmackDownHotel [skip ci] |
 | Dec 21, 2026 | Weekly shows rechecked: hand-verified disputes, linked names, Battle of the Belts, credits |
 | Dec 21, 2026 | Second-source check: fix crash, drop repeats, tests |
 | Dec 21, 2026 | Fix recap reader misreads, misspelled duplicates and disputed opponents |
@@ -481,11 +488,4 @@ Automatic data updates: **64** in the last 7 days (latest Dec 21, 2026 6:34 PM E
 | Dec 20, 2026 | Moderator: AEW Worlds End 2026 |
 | Dec 20, 2026 | Moderator: undo unsaved calls on a failed save; explain key permission errors |
 | Dec 20, 2026 | Announced matches from AEW headlines (set for / earns a title match); tidy match type labels; YouTube feed outages don't fail the run |
-| Dec 20, 2026 | Upcoming shows: officially announced matches from AEW.com previews and results articles |
-| Dec 19, 2026 | Official AEW Music themes: matched from the channel, playable on wrestler pages; new uploads via RSS |
-| Dec 19, 2026 | Themes: count dated songs from a wrestler's AEW years; set aside untagged ones |
-| Dec 19, 2026 | Wrestler timeline page; AEW theme songs from the Pro Wrestling Wiki |
-| Dec 19, 2026 | Continental Classic grids fit the screen |
-| Dec 19, 2026 | Fix 'Tribute to PAC' show name (Dynamite), merge duplicate Redemption, name shows from same-night previews |
-| Dec 19, 2026 | Logos: retry a rejected show when new candidates turn up |
 
