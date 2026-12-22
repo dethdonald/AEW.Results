@@ -22,6 +22,9 @@ CURRENT = f"{SITE}/roster/wrestlers-entrance-themes"
 SITEMAP = f"{SITE}/sitemap-4seo.xml"  # allowed by robots.txt; used to find former wrestlers' profiles
 STORE = Path(__file__).resolve().parent.parent / "data" / "sources" / "tsh_themes.json"
 DELAY = 4
+# profiles filed under a name we don't use
+EXTRA = ["pac-neville", "fenix", "big-cass", "taynara-conti", "sin-cara-mistico-caristico", "luke-gallows",
+         "mike-kanellis-michael-bennett", "satnam-singh"]
 UA = "EliteArchive/1.0 (personal fan project; github.com/dethdonald/AEW.Results)"
 
 
@@ -123,7 +126,8 @@ def main():
         if not d.get("sitemap"):
             d["sitemap"] = sitemap_profiles(s)
             save()
-        urls = dict.fromkeys([r[2] for r in d["current"] if r[2]] + ours(d["sitemap"]))
+        urls = dict.fromkeys([r[2] for r in d["current"] if r[2]] + ours(d["sitemap"])
+                             + [f"{SITE}/wrestlers/{x}" for x in EXTRA])
         live = {r[2] for r in d["current"]}
         print(f"tsh themes: sitemap {len(d['sitemap'])}; {len(d['current'])} on the current list, {len(urls)} profiles")
         for u in urls:
