@@ -1123,7 +1123,7 @@ def build_all():
     for k, t in teams_out.items():
         t["rivals"] = t_rivals.get(k, [])[:6]
     # official entrance themes from the AEW Music YouTube channel
-    music_names = {wid: names.get(wid, wid) for wid in rec}
+    music_names = {wid: wrestlers.get(wid, [names.get(wid, wid)])[0] for wid in rec}
     for a_ in active:
         if a_.get("wid"):
             music_names.setdefault(a_["wid"], a_["name"])

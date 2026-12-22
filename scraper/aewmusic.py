@@ -111,6 +111,8 @@ def match(videos: list[dict], names: dict[str, str], teams: dict[str, dict]) -> 
                     "kind": x.get("kind") or ("variant" if VARIANT.search(title) else "entrance")}
             if v.get("published"):
                 item["published"] = v["published"]
+            if x.get("note"):
+                item["note"] = x["note"]
             if x.get("team"):
                 item["team"] = x["team"]
                 hit = index.get(_norm(x["team"]))

@@ -38,7 +38,7 @@ def parse(text: str) -> dict | None:
     team = None
     w = re.search(r"\s*[-.]\s*with\s+(.+)$", body)
     if w:
-        team, body = re.sub(r"\s+-\s+Single$", "", w.group(1)), body[:w.start()]
+        team, body = w.group(1).strip(), body[:w.start()]
     q = re.match(r'^["“](.+?)["”](?=\s*(?:\(|by\b|section|$))\s*(.*)$', body)
     song, rest = (q.group(1), q.group(2)) if q else (body.strip('"“” '), "")
     by = re.search(r"\bby\s+(?:by\s+)?(.+)$", rest)
@@ -46,7 +46,7 @@ def parse(text: str) -> dict | None:
         t = {"song": song.strip(), "artist": by.group(1).strip() if by else None, "from": _day(a), "to": _day(b)}
     except ValueError:
         return None
-    if kind == "Team" and team:
+    if team and not team.endswith("Single"):
         t["team"] = team
     return t
 
@@ -96,6 +96,11 @@ def build(names: dict, overrides: dict, tl_days: dict, music: dict, active: set)
             t["song"] = rename.get(t["song"], t["song"])
             t["artist"] = artist.get(t["song"], t.get("artist"))
             t["to"] = ends.get(wid, {}).get(t["song"], t.get("to"))
+            t["from"] = fixes.get("start", {}).get(wid, {}).get(t["song"], t.get("from"))
+            if t.get("team") and (wid in fixes.get("team", {}) or slugify(t["team"]) in (wid, slugify(names.get(wid, "")))):
+                t["team"] = fixes.get("team", {}).get(wid, {}).get(t["team"], t["team"])
+            if t.get("artist"):
+                t["artist"] = t["artist"].split('"')[0].strip()
             if t.get("from") and days and t["from"] < days[0]:
                 t["from"] = days[0]  # it may be older than their time in AEW
             if t.get("to") and last and (t["to"] == "9999" or t["to"] > last) and wid not in active:
@@ -120,7 +125,7 @@ def build(names: dict, overrides: dict, tl_days: dict, music: dict, active: set)
                         if v.get(k) and hit.get("team"):
                             hit[k] = v[k]
                 continue
-            merged.append({**v, "official": 1})
+            merged.append({**v, "artist": v.get("artist") or "AEW Music", "official": 1})
         singles = [t for t in merged if t.get("now") and not t.get("team")]
         teams = [t for t in merged if t.get("now") and t.get("team")]
         main = max(singles or teams, key=lambda t: t["from"] or "", default=None)

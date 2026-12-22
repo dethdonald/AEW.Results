@@ -149,7 +149,8 @@
   ],
   "doc-gallows": [
    "Devil in",
-   "Gun Stun"
+   "Gun Stun",
+   "Shot'Em"
   ],
   "alex-shelley": [
    "Motorcity@2020"
@@ -281,15 +282,6 @@
     "to": "9999"
    }
   ],
-  "mistico": [
-   {
-    "song": "Me Muero",
-    "artist": "La Quinta Estación",
-    "from": "2025-06-18",
-    "to": "2025-06-18",
-    "note": "Grand Slam Mexico"
-   }
-  ],
   "ross-von-erich": [
    {
     "song": "Stranglehold",
@@ -308,5 +300,21 @@
     "team": "The Von Erichs"
    }
   ]
+ },
+ "start": {
+  "jon-moxley": {
+   "DEATH RIDER": "2024-08-28"
+  }
+ },
+ "team": {
+  "matthew-jackson": {
+   "Matt Jackson": "The Young Bucks",
+   "Matthew Jackson": "The Young Bucks",
+   "Nicholas Jackson": "The Young Bucks"
+  },
+  "nicholas-jackson": {
+   "Matt Jackson": "The Young Bucks",
+   "Matthew Jackson": "The Young Bucks"
+  }
  }
 }
