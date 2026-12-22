@@ -1,6 +1,6 @@
 # Elite Archive — what's saved
 
-*This page rebuilds itself every time the data updates. Last rebuilt **Dec 21, 2026 7:35 PM EST** · results data from **Dec 21, 2026 7:35 PM EST**.*
+*This page rebuilds itself every time the data updates. Last rebuilt **Dec 21, 2026 7:36 PM EST** · results data from **Dec 21, 2026 7:36 PM EST**.*
 
 **Open the app:** https://dethdonald.github.io/AEW.Results/
 
@@ -31,17 +31,17 @@
 
 | Title | Champion | Since | Days | Won at |
 |---|---|---|---|---|
-| AEW World Title | **MJF** | Dec 19, 2026 | 2 | Worlds End |
-| AEW Women's World Title | **Mercedes Moné** | Aug 30, 2026 | 113 | All In |
-| AEW TNT Title | **Darby Allin** | Aug 30, 2026 | 113 | All In |
-| AEW TBS Title | **Queen Aminata** | Oct 28, 2026 | 54 | Fright Night Dynamite |
-| AEW International Title | **Kazuchika Okada** | Aug 30, 2026 | 113 | All In |
-| AEW Continental Title | **Jon Moxley** | Dec 27, 2025 | 359 | Worlds End |
-| AEW National Title | **Ilja Dragunov** | Nov 14, 2026 | 37 | Full Gear |
-| AEW Unified Title | ***Vacant*** | Dec 27, 2025 | 359 | Worlds End |
-| AEW World Tag Team Title | **The Young Bucks (Matt Jackson & Nick Jackson)** | Sep 26, 2026 | 86 | All Out |
-| AEW Women's World Tag Team Title | **The Brawling Birds (Jamie Hayter & Alex Windsor)** | Dec 19, 2026 | 2 | Worlds End |
-| AEW World Trios Title | **The Dangerous New Level (Swerve Strickland, Austin Creed & Kofi)** | Nov 14, 2026 | 37 | Full Gear |
+| AEW World Title | **MJF** | Dec 19, 2026 | 3 | Worlds End |
+| AEW Women's World Title | **Mercedes Moné** | Aug 30, 2026 | 114 | All In |
+| AEW TNT Title | **Darby Allin** | Aug 30, 2026 | 114 | All In |
+| AEW TBS Title | **Queen Aminata** | Oct 28, 2026 | 55 | Fright Night Dynamite |
+| AEW International Title | **Kazuchika Okada** | Aug 30, 2026 | 114 | All In |
+| AEW Continental Title | **Jon Moxley** | Dec 27, 2025 | 360 | Worlds End |
+| AEW National Title | **Ilja Dragunov** | Nov 14, 2026 | 38 | Full Gear |
+| AEW Unified Title | ***Vacant*** | Dec 27, 2025 | 360 | Worlds End |
+| AEW World Tag Team Title | **The Young Bucks (Matt Jackson & Nick Jackson)** | Sep 26, 2026 | 87 | All Out |
+| AEW Women's World Tag Team Title | **The Brawling Birds (Jamie Hayter & Alex Windsor)** | Dec 19, 2026 | 3 | Worlds End |
+| AEW World Trios Title | **The Dangerous New Level (Swerve Strickland, Austin Creed & Kofi)** | Nov 14, 2026 | 38 | Full Gear |
 
 ## Coming up
 
@@ -180,7 +180,7 @@ Every reign, oldest first. Tap a title to open it.
 | 19 | Kenny Omega | Jul 8, 2026 | Aug 30, 2026 | 53 | Dynamite: Beach Break |
 | 20 | Will Ospreay | Aug 30, 2026 | Dec 2, 2026 | 94 | All In |
 |  | *Vacant* | Dec 2, 2026 | Dec 19, 2026 | 17 | Dynamite |
-| 21 | MJF | Dec 19, 2026 | **current** | 2 | Worlds End |
+| 21 | MJF | Dec 19, 2026 | **current** | 3 | Worlds End |
 
 </details>
 
@@ -206,7 +206,7 @@ Every reign, oldest first. Tap a title to open it.
 | 15 | Kris Statlander | Sep 20, 2025 | Feb 11, 2026 | 144 | All Out |
 | 16 | Thekla | Feb 11, 2026 | Jul 26, 2026 | 165 | Dynamite |
 | 17 | Willow Nightingale | Jul 26, 2026 | Aug 30, 2026 | 35 | Redemption |
-| 18 | Mercedes Moné | Aug 30, 2026 | **current** | 113 | All In |
+| 18 | Mercedes Moné | Aug 30, 2026 | **current** | 114 | All In |
 
 </details>
 
@@ -250,7 +250,7 @@ Every reign, oldest first. Tap a title to open it.
 | 31 | Kyle Fletcher | Feb 11, 2026 | Apr 8, 2026 | 56 | Dynamite |
 |  | *Vacant* | Apr 8, 2026 | Apr 12, 2026 | 4 | – |
 | 32 | Kevin Knight | Apr 12, 2026 | Aug 30, 2026 | 140 | Dynasty |
-| 33 | Darby Allin | Aug 30, 2026 | **current** | 113 | All In |
+| 33 | Darby Allin | Aug 30, 2026 | **current** | 114 | All In |
 
 </details>
 
@@ -268,7 +268,7 @@ Every reign, oldest first. Tap a title to open it.
 | 7 | Hikaru Shida | Jul 1, 2026 | Jul 26, 2026 | 25 | Dynamite |
 | 8 | Maya World | Jul 26, 2026 | Aug 30, 2026 | 35 | Redemption |
 | 9 | Persephone | Aug 30, 2026 | Oct 28, 2026 | 59 | All In |
-| 10 | Queen Aminata | Oct 28, 2026 | **current** | 54 | Fright Night Dynamite |
+| 10 | Queen Aminata | Oct 28, 2026 | **current** | 55 | Fright Night Dynamite |
 
 </details>
 
@@ -290,7 +290,7 @@ Every reign, oldest first. Tap a title to open it.
 | 12 | Kazuchika Okada | Jul 12, 2025 | May 24, 2026 | 316 | All In: Texas |
 | 13 | Konosuke Takeshita | May 24, 2026 | Jul 8, 2026 | 45 | Double or Nothing |
 | 14 | Kyle Fletcher | Jul 8, 2026 | Aug 30, 2026 | 53 | Dynamite: Beach Break |
-| 15 | Kazuchika Okada | Aug 30, 2026 | **current** | 113 | All In |
+| 15 | Kazuchika Okada | Aug 30, 2026 | **current** | 114 | All In |
 
 </details>
 
@@ -300,7 +300,7 @@ Every reign, oldest first. Tap a title to open it.
 |---|---|---|---|---|---|
 | 1 | Eddie Kingston | Dec 30, 2023 | Mar 20, 2024 | 81 | Worlds End |
 | 2 | Kazuchika Okada | Mar 20, 2024 | Dec 27, 2025 | 647 | Dynamite |
-| 3 | Jon Moxley | Dec 27, 2025 | **current** | 359 | Worlds End |
+| 3 | Jon Moxley | Dec 27, 2025 | **current** | 360 | Worlds End |
 
 </details>
 
@@ -313,7 +313,7 @@ Every reign, oldest first. Tap a title to open it.
 | 3 | Mark Davis | May 9, 2026 | Jul 26, 2026 | 78 | Collision: Fairway to Hell |
 | 4 | Andrade El Idolo | Jul 26, 2026 | Nov 7, 2026 | 104 | Redemption |
 | 5 | Tommaso Ciampa | Nov 7, 2026 | Nov 14, 2026 | 7 | Collision: Chris Jericho's Rock 'N' Wrestling Rager at Sea – Seventh Cruise of a Seventh Cruise |
-| 6 | Ilja Dragunov | Nov 14, 2026 | **current** | 37 | Full Gear |
+| 6 | Ilja Dragunov | Nov 14, 2026 | **current** | 38 | Full Gear |
 
 </details>
 
@@ -322,7 +322,7 @@ Every reign, oldest first. Tap a title to open it.
 | # | Champion | Won | Lost | Days | Event |
 |---|---|---|---|---|---|
 | 1 | Kazuchika Okada | Jul 12, 2025 | Dec 27, 2025 | 168 | All In: Texas |
-| 1.5 | *Vacant* | Dec 27, 2025 | **current** | 359 | Worlds End |
+| 1.5 | *Vacant* | Dec 27, 2025 | **current** | 360 | Worlds End |
 
 </details>
 
@@ -350,7 +350,7 @@ Every reign, oldest first. Tap a title to open it.
 | 17 | Brodido (Brody King & Bandido) | Aug 24, 2025 | Nov 22, 2025 | 90 | Forbidden Door |
 | 18 | FTR (Cash Wheeler & Dax Harwood) | Nov 22, 2025 | May 24, 2026 | 183 | Full Gear |
 | 19 | Cage and Cope (Christian Cage & Adam Copeland) | May 24, 2026 | Sep 26, 2026 | 125 | Double or Nothing |
-| 20 | The Young Bucks (Matt Jackson & Nick Jackson) | Sep 26, 2026 | **current** | 86 | All Out |
+| 20 | The Young Bucks (Matt Jackson & Nick Jackson) | Sep 26, 2026 | **current** | 87 | All Out |
 
 </details>
 
@@ -362,7 +362,7 @@ Every reign, oldest first. Tap a title to open it.
 | 2 | Divine Dominion (Megan Bayne & Lena Kross) | Mar 15, 2026 | Aug 30, 2026 | 168 | Revolution |
 | 3 | The Brawling Birds (Jamie Hayter & Alex Windsor) | Aug 30, 2026 | Nov 14, 2026 | 76 | All In |
 | 4 | Wrathlander (Harley Cameron & Kris Statlander) | Nov 14, 2026 | Dec 19, 2026 | 35 | Full Gear |
-| 5 | The Brawling Birds (Jamie Hayter & Alex Windsor) | Dec 19, 2026 | **current** | 2 | Worlds End |
+| 5 | The Brawling Birds (Jamie Hayter & Alex Windsor) | Dec 19, 2026 | **current** | 3 | Worlds End |
 
 </details>
 
@@ -390,7 +390,7 @@ Every reign, oldest first. Tap a title to open it.
 | 16 | Adam Page & Brodido (Brody King & Bandido) | Aug 5, 2026 | Aug 30, 2026 | 25 | Dynamite: Grand Slam Mexico |
 | 17 | Swerve Strickland & The New Level (Austin Creed & Kofi) | Aug 30, 2026 | Oct 17, 2026 | 48 | All In |
 | 18 | Adam Page & Brodido (Brody King & Bandido) | Oct 17, 2026 | Nov 14, 2026 | 28 | WrestleDream |
-| 19 | The Dangerous New Level (Swerve Strickland, Austin Creed & Kofi) | Nov 14, 2026 | **current** | 37 | Full Gear |
+| 19 | The Dangerous New Level (Swerve Strickland, Austin Creed & Kofi) | Nov 14, 2026 | **current** | 38 | Full Gear |
 
 </details>
 
@@ -448,6 +448,7 @@ Automatic data updates: **69** in the last 7 days (latest Dec 21, 2026 7:33 PM E
 
 | Date | Change |
 |---|---|
+| Dec 21, 2026 | Entrance themes: full dated history with artists, corrected matches, and songs not on YouTube |
 | Dec 21, 2026 | wip |
 | Dec 21, 2026 | Theme book |
 | Dec 21, 2026 | Themes: try direct addresses the sitemap omits [skip ci] |
@@ -487,5 +488,4 @@ Automatic data updates: **69** in the last 7 days (latest Dec 21, 2026 7:33 PM E
 | Dec 20, 2026 | Title reigns: match results correct wrong champion-list entries; vacated rows count as vacant |
 | Dec 20, 2026 | Moderator: AEW Worlds End 2026 |
 | Dec 20, 2026 | Moderator: undo unsaved calls on a failed save; explain key permission errors |
-| Dec 20, 2026 | Announced matches from AEW headlines (set for / earns a title match); tidy match type labels; YouTube feed outages don't fail the run |
 
