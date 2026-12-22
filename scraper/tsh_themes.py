@@ -128,6 +128,20 @@ def main():
             save()
         urls = dict.fromkeys([r[2] for r in d["current"] if r[2]] + ours(d["sitemap"])
                              + [f"{SITE}/wrestlers/{x}" for x in EXTRA])
+        # people the sitemap leaves out: try their own address once
+        have = " ".join(urls)
+        w = json.loads((STORE.parents[2] / "docs" / "data" / "wrestlers.json").read_text())
+        tried = d.setdefault("tried", [])
+        guess = []
+        for wid, v in w.items():
+            if sum(v[1:4]) >= 5:
+                for slug in dict.fromkeys((wid, slugify(v[0]))):
+                    if f"/{slug}" not in have and slug not in tried:
+                        guess.append(slug)
+        for slug in guess + ["mariah-may-blake-monroe", "blake-monroe-mariah-may", "the-bunny-allie", "allie", "cody-rhodes-stardust", "stardust-cody-rhodes"]:
+            if slug not in tried:
+                tried.append(slug)
+                urls[f"{SITE}/wrestlers/{slug}"] = None
         live = {r[2] for r in d["current"]}
         print(f"tsh themes: sitemap {len(d['sitemap'])}; {len(d['current'])} on the current list, {len(urls)} profiles")
         for u in urls:
