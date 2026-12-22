@@ -1,0 +1,541 @@
+{
+"_v18YD9HV9g": {
+"who": [
+"steven-borden"
+]
+},
+"FXrKI3HvZok": {
+"who": [
+"toni-storm",
+"mina-shirakawa"
+]
+},
+"kO1T99Kxnfw": {
+"who": [
+"adam-cole",
+"kyle-oreilly",
+"roderick-strong"
+],
+"song": "Paragon",
+"team": "Paragon"
+},
+"vwZ-GJywpXw": {
+"who": [
+"adam-cole",
+"roderick-strong",
+"matt-taven",
+"mike-bennett",
+"wardlow"
+],
+"song": "Devil Rising",
+"team": "The Undisputed Kingdom"
+},
+"qXdA3s19Eq8": {
+"who": [
+"deonna-purrazzo",
+"taya-valkyrie"
+],
+"song": "Antipathy",
+"team": "The Vendetta"
+},
+"ocjh3NgzwoU": {
+"who": [
+"angelo-parker"
+],
+"song": "Watch The Hair"
+},
+"upHzJuL3Kts": {
+"who": [
+"matt-menard"
+],
+"song": "Just A Little Taste"
+},
+"PyD1BJ81iT0": {
+"who": [
+"matt-menard",
+"angelo-parker"
+],
+"song": "Sunset In The Vice"
+},
+"pEGctkE7CY0": {
+"who": [
+"matt-menard",
+"angelo-parker"
+],
+"song": "Two Point OH!",
+"team": "2.0"
+},
+"pVjCkjw7aK4": {
+"who": [
+"q-t-marshall",
+"aaron-solo",
+"harley-cameron",
+"powerhouse-hobbs",
+"john-morrison"
+],
+"song": "Best Thing On TV",
+"team": "QTV"
+},
+"HwUQZ4MJrug": {
+"who": [
+"maxwell-jacob-friedman",
+"adam-cole"
+],
+"song": "Better Than You, Bay-Bay",
+"team": "Better Than You Bay Bay"
+},
+"V9qp06U4s24": {
+"who": [
+"nick-wayne"
+],
+"song": "Nick Wayne"
+},
+"uZdR6DgBy3o": {
+"who": [
+"ruby-soho",
+"paige",
+"toni-storm"
+],
+"song": "Scorn",
+"team": "The Outcasts"
+},
+"ULfeIm4i_jk": {
+"who": [
+"angelico",
+"serpentico"
+],
+"song": "Viva SAP",
+"team": "Spanish Announce Project"
+},
+"hVflt6NaQ1A": {
+"who": [
+"big-bill"
+],
+"song": "A Long Way Down"
+},
+"ObpQiqfbQVo": {
+"who": [
+"robyn-renegade",
+"charlotte-renegade"
+],
+"song": "Going Rogue",
+"team": "The Renegade Twins"
+},
+"zj80_UPij9c": {
+"who": [
+"ariya-daivari",
+"sonny-kiss",
+"parker-boudreaux",
+"slim-j"
+],
+"song": "Cash In",
+"team": "The Trustbusters"
+},
+"KU90IJN3xfs": {
+"who": [
+"max-caster",
+"anthony-bowens",
+"billy-gunn"
+],
+"song": "The Acclaimed",
+"team": "The Acclaimed"
+},
+"bHVWciBv05Y": {
+"who": [
+"paige-vanzant"
+],
+"song": "Outta Pocket"
+},
+"7xWW0Z7LFmg": {
+"who": [
+"john-morrison"
+],
+"song": "Hero"
+},
+"mEhrJHePICU": {
+"who": [
+"pentagon-jr"
+],
+"song": "En La Oscuridad"
+},
+"A-WPb3lBOpg": {
+"who": [
+"austin-gunn",
+"colten-gunn"
+],
+"song": "The New Gunn Club",
+"team": "The Gunns"
+},
+"2JMNKM7nOcY": {
+"who": [
+"austin-gunn",
+"colten-gunn",
+"billy-gunn"
+],
+"song": "Locked & Loaded",
+"team": "The Gunn Club"
+},
+"FGWdXtioLXE": {
+"who": [
+"fuego-del-sol"
+],
+"song": "Into the Sun",
+"team": "Too Fast, Too Fuego"
+},
+"xSRZ784RONQ": {
+"who": [
+"jeff-cobb"
+],
+"song": "Tour Of The Islands",
+"kind": "entrance"
+},
+"t4mwiJcCvDk": {
+"who": [
+"matt-hardy"
+],
+"song": "Rise Of Damascus",
+"kind": "entrance"
+},
+"bpU9MmGOm7c": {
+"who": [
+"danny-limelight"
+],
+"song": "Mi Gente"
+},
+"u3S-ZKzw6nk": {
+"who": [
+"cima",
+"t-hawk",
+"el-lindaman"
+],
+"song": "Stronghearts",
+"team": "Stronghearts",
+"kind": "entrance"
+},
+"BI6LnkHYi8E": {
+"who": [
+"taz",
+"brian-cage",
+"ricky-starks",
+"powerhouse-hobbs",
+"hook"
+],
+"song": "Bring It On",
+"team": "Team Taz"
+},
+"pAqj4ksM9Ak": {
+"who": [
+"brian-cage"
+],
+"song": "Path of Cage (Team Taz version)"
+},
+"V8C-_eRFaBg": {
+"who": [
+"scorpio-sky",
+"ethan-page"
+],
+"song": "Men Of The Year",
+"team": "Men of the Year"
+},
+"5vA5gt2K3Oc": {
+"who": [
+"bear-boulder",
+"bear-bronson"
+],
+"song": "The Trap",
+"team": "Bear Country"
+},
+"cu-olVgAbKg": {
+"who": [
+"angelico",
+"jack-evans"
+],
+"song": "Hybrid Flow",
+"team": "TH2"
+},
+"5Cf5y1RTLfE": {
+"who": [
+"andy-williams",
+"the-blade"
+],
+"song": "Full Death",
+"team": "The Butcher & The Blade"
+},
+"IOEHEjIYtLo": {
+"who": [
+"dr-luther",
+"serpentico"
+],
+"song": "Pit Of Chaos",
+"team": "Chaos Project"
+},
+"m5d632A0_YQ": {
+"who": [
+"griff-garrison",
+"brian-pillman"
+],
+"song": "City Lights",
+"team": "Varsity Blonds"
+},
+"Jb_PK8n2rsY": {
+"who": [
+"q-t-marshall",
+"aaron-solo",
+"nick-comoroto",
+"anthony-ogogo"
+],
+"song": "The Factory",
+"team": "The Factory"
+},
+"3gXLgOnuHdU": {
+"who": [
+"chris-jericho",
+"sammy-guevara",
+"jake-hager",
+"mike-santana",
+"ortiz"
+],
+"song": "The Inner Circle",
+"team": "The Inner Circle"
+},
+"Vk7L8tZI0Qw": {
+"who": [
+"maxwell-jacob-friedman",
+"cash-wheeler",
+"dax-harwood",
+"shawn-spears",
+"wardlow"
+],
+"song": "The Pinnacle",
+"team": "The Pinnacle"
+},
+"Lz8LX09akGE": {
+"who": [
+"peter-avalon",
+"cezar-bononi"
+],
+"song": "The Pretty Picture",
+"team": "The Pretty Picture"
+},
+"bm2EiZwJzhc": {
+"who": [
+"chuck-taylor",
+"trent-beretta",
+"orange-cassidy"
+],
+"song": "Best Friends",
+"team": "Best Friends"
+},
+"-ThBxxtIM6E": {
+"who": [
+"big-swole"
+],
+"song": "Swole World"
+},
+"4sYjx3jgyI8": {
+"who": [
+"colt-cabana"
+],
+"song": "Boom Boom"
+},
+"CIj2ATkRleI": {
+"who": [
+"matt-sydal"
+],
+"song": "My Time To Fly"
+},
+"GnHJ2SXCvqc": {
+"who": [
+"christian-cage"
+],
+"song": "Take Over"
+},
+"T9xp4wj56xM": {
+"who": [
+"matt-hardy",
+"marq-quen",
+"isiah-kassidy"
+],
+"song": "Hardy Family Office",
+"team": "Hardy Family Office"
+},
+"ve-Qt1V1-k8": {
+"who": [
+"matt-hardy"
+],
+"song": "Big Money Matt"
+},
+"yS0COTDjqyk": {
+"who": [
+"matt-hardy",
+"jeff-hardy"
+],
+"song": "The Hardys",
+"team": "The Hardys"
+},
+"wZqM2yFN0ks": {
+"who": [
+"pac",
+"pentagon-jr",
+"rey-fenix"
+],
+"song": "Death Triangle",
+"team": "Death Triangle"
+},
+"n8Bm7oq-3RA": {
+"who": [
+"jack-perry",
+"luchasaurus",
+"marko-stunt"
+],
+"song": "Jurassic Express",
+"team": "Jurassic Express"
+},
+"GJLKrNH_hek": {
+"who": [
+"isiah-kassidy",
+"marq-quen"
+],
+"song": "Private Party",
+"team": "Private Party"
+},
+"qofl8-TK8yU": {
+"who": [
+"matthew-jackson",
+"nicholas-jackson"
+],
+"song": "Loser",
+"team": "The Young Bucks"
+},
+"HD5lny21Vuc": {
+"who": [
+"aleister-black",
+"brody-king",
+"buddy-matthews",
+"julia-hart"
+],
+"song": "Rise From Ruins",
+"team": "The House of Black"
+},
+"4t2zR_YeBng": {
+"who": [
+"britt-baker"
+],
+"song": "Dr. Britt Baker, D.M.D."
+},
+"zG8651gclQw": {
+"who": [
+"sting"
+],
+"song": "Neon Warrior",
+"kind": "variant"
+},
+"ICPY-FgX4XI": {
+"who": [
+"sting"
+],
+"song": "Midsummer Nightmare",
+"kind": "variant"
+},
+"Fuq8VERKpaU": {
+"who": [
+"sting"
+],
+"song": "Forever Rain",
+"kind": "variant"
+},
+"JNoU6CSJKcA": {
+"who": [
+"sting"
+],
+"song": "Farewell / Arrival 2.0",
+"kind": "variant"
+},
+"oEAwGN5fs00": {
+"who": [
+"jake-roberts"
+],
+"song": "Jake \"The Snake\" Roberts"
+},
+"cLd6vFLPy_A": {
+"who": [
+"angelico"
+],
+"song": "Voel Die Vibe Vandag",
+"kind": "variant"
+},
+"sDBMG3L1GSw": {
+"who": [
+"kenny-omega"
+],
+"song": "8-Bit Kenny Omega",
+"kind": "variant"
+},
+"uXP-Couf6Sg": {
+"who": [
+"sting"
+],
+"song": "8-Bit STIIIIIING!",
+"kind": "variant"
+},
+"vj-q3P78YIQ": {
+"who": [
+"pac"
+],
+"song": "8-Bit PAC",
+"kind": "variant"
+},
+"E9FDLPwepkg": {
+"who": [
+"thunder-rosa"
+],
+"song": "8-Bit Thunder Rosa",
+"kind": "variant"
+},
+"nbaanUjfgv4": {
+"who": [
+"jamie-hayter"
+],
+"song": "30-Minute Hayter Rave",
+"kind": "variant"
+},
+"FxLk3e8z4sQ": {
+"who": [
+"jamie-hayter"
+],
+"song": "Hayter Rave 2",
+"kind": "variant"
+},
+"NG7fbjIeDtg": {
+"who": [
+"swerve-strickland"
+],
+"song": "Big Pressure (Remix)",
+"kind": "variant"
+},
+"DLqmKpwQGMI": {
+"who": [
+"swerve-strickland"
+],
+"song": "Big Pressure (Trill Mix)",
+"kind": "variant"
+},
+"ziPpjG3q_j8": {
+"who": [
+"thunder-rosa"
+],
+"song": "Blood & Glory II"
+},
+"r_Ia5lEMxIA": {
+"who": [
+"rush",
+"dralistico",
+"preston-vance"
+],
+"song": "Untouchable",
+"team": "La Facción Ingobernable"
+},
+"DgfH4tsUb0Y": {
+"who": []
+}
+}

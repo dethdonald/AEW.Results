@@ -4,6 +4,7 @@ data/aew_music_videos.tsv holds the channel's full upload list (newest first); n
 channel's public RSS feed. Each video title is matched to the wrestlers and teams it names."""
 from __future__ import annotations
 
+import json
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -101,8 +102,23 @@ def match(videos: list[dict], names: dict[str, str], teams: dict[str, dict]) -> 
             index[a] = ("w", target)
     keys = sorted(index, key=len, reverse=True)
     out: dict[str, list[dict]] = {}
+    fixed = json.loads((ROOT / "data" / "theme_videos.json").read_text(encoding="utf-8"))
     for v in videos:
         title = v["title"]
+        if v["id"] in fixed:  # matched by hand
+            x = fixed[v["id"]]
+            item = {"song": x.get("song") or song_of(title) or "Entrance theme", "yt": v["id"], "rank": v["rank"], "title": title,
+                    "kind": x.get("kind") or ("variant" if VARIANT.search(title) else "entrance")}
+            if v.get("published"):
+                item["published"] = v["published"]
+            if x.get("team"):
+                item["team"] = x["team"]
+                hit = index.get(_norm(x["team"]))
+                if hit and hit[0] == "t":
+                    item["team_key"] = hit[1]
+            for wid in x["who"]:
+                out.setdefault(wid, []).append(item)
+            continue
         if NOT_WRESTLER.search(title):
             continue
         song = song_of(title)
@@ -112,7 +128,9 @@ def match(videos: list[dict], names: dict[str, str], teams: dict[str, dict]) -> 
             rest = title
         else:
             rest = title.replace(f'"{song}"', " ") if song and f'"{song}"' in title else title
-        text = f" {_norm(rest)} "
+        # credits aren't wrestlers: "Bad Apple" ft Righteous Reg & Rich Latta- Bryan Keith AEW Entrance Theme
+        who = re.sub(r"(?i)(?:\bft\b\.?|\bfeat\b\.?|\bfeaturing\b|(?<=[\"\s])by)\s+[^|(\[]*?(?:-\s|(?=[|(\[]))", " | ", rest)
+        text = f" {_norm(who if _norm(who).replace('aew', '').replace('entrance', '').replace('theme', '').strip() else rest)} "
         hits = []
         for k in keys:
             if f" {k} " in text:
