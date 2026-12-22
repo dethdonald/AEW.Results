@@ -11,6 +11,17 @@
   "tickets": "https://www.ticketmaster.com/event/0A006581EABE8A68"
  },
  {
+  "name": "ShopAEW Live With Darby Allin",
+  "date": "2026-12-22",
+  "start_utc": "2026-12-22T23:30:00.000000Z",
+  "time": "6:30pm ET",
+  "venue": null,
+  "city": null,
+  "url": "https://www.allelitewrestling.com/events/124",
+  "poster": "https://www.allelitewrestling.com/imgproxy/CeRG4u31R5IzFXRY_NSp18uO3P_pSWMd2lqzD8xTbQA/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTIvMjEvYmJiMzk4YjYtYzFiMC00OWFmLTg1ZjYtMzc4ODUyMDYzZmViLmpwZw.jpg",
+  "tickets": "https://shopaew.com/en-us/pages/shopaew-live?utm_source=aew_website&utm_medium=referral&utm_campaign=wndarby"
+ },
+ {
   "name": "AEW Dynamite/Collision: Holiday Bash",
   "date": "2026-12-23",
   "start_utc": "2026-12-24T01:30:00.000000Z",
@@ -40,7 +51,7 @@
   "venue": "Gateway Arena",
   "city": "Atlanta, GA",
   "url": "https://www.allelitewrestling.com/events/37",
-  "poster": "https://www.allelitewrestling.com/imgproxy/KcxBaZpNoNnaAIO-SdqIs3ifpWePiM5SPjNYWAzpcrA/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTAvMjMvYTUwNjQ3M2QtZTlkYy00MTQ0LThjZjMtZTgxZjk1MTU1MGE3LmpwZw.jpg",
+  "poster": null,
   "tickets": "https://www.ticketmaster.com/artist/2661174?venueId=115858"
  },
  {
@@ -130,16 +141,5 @@
   "url": "https://www.allelitewrestling.com/events/46",
   "poster": null,
   "tickets": "https://us.atgtickets.com/events/aew/smart-financial-centre/calendar"
- },
- {
-  "name": "AEW Dynasty",
-  "date": "2027-02-07",
-  "start_utc": "2027-02-07T17:00:00.000000Z",
-  "time": "5:00pm GMT",
-  "venue": "M&S Bank Arena",
-  "city": "Liverpool",
-  "url": "https://www.allelitewrestling.com/events/24",
-  "poster": null,
-  "tickets": "https://www.livenation.co.uk/all-elite-wrestling-tickets-adp1416841"
  }
 ]
