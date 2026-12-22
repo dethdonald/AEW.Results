@@ -835,7 +835,7 @@ async function wrestler([id, sub], q = {}) {
   let html = `<div class="profile ${WRESTLER_STYLE[id] ? 'haswx' : ''}">${wxBand(id)}${img}<div><h1>${esc(nm)}</h1>${champ ? champ.map(c => `<div class="kicker${c.startsWith('ROH') ? ' roh' : ''}">${esc(c)}</div>`).join('') : mem?.sub ? `<div class="kicker">${esc(mem.sub)}</div>` : ''}<div style="margin:4px 0">${status}</div>
       <div class="muted small">${a[0] + a[1] ? pct(a) + '% win rate' : (w.managed ? 'Manager' : '')}</div></div></div>
     ${profTabs(id, 'profile')}
-    ${(w.music || []).find(t => t.kind === 'entrance') ? (t => `<div class="card themeline"><div class="row theme"><div class="tnote">🎵</div><div class="grow"><div class="kicker">Entrance theme</div><b>${esc(t.song)}</b>${t.team ? ` <span class="muted small">with ${esc(t.team)}</span>` : ''}</div><button class="btn gold" onclick="D.playTheme(this,'${esc(t.yt)}')">▶ Play</button></div><a class="small" href="#/w/${esc(id)}/timeline?s=themes">All themes</a></div>`)((w.music || []).find(t => t.kind === 'entrance')) : ''}
+    ${themeLine(w, id)}
     ${a[0] + a[1] + a[2] ? `<div class="stats"><div class="stat w"><b>${a[0]}</b><span>Wins</span></div><div class="stat l"><b>${a[1]}</b><span>Losses</span></div>
       <div class="stat"><b>${a[2]}</b><span>Draws</span></div><div class="stat"><b>${a[0] + a[1] + a[2]}</b><span>Matches</span></div></div>
     ${recBlock(a)}
@@ -995,7 +995,7 @@ async function wrestlerTimeline(id, q = {}) {
     if (yv.winner === id) ms.push({ d: fin?.d || `${yv.year}-12-31`, icon: '🏆', t: `Won Continental Classic ${yv.year}`, href: `#/cc?y=${yv.year}`, gold: true });
     else if (yv.leagues?.some(l => l.rows.some(r => r.id === id))) ms.push({ d: (yv.matches?.find(m => m.ids.includes(id)) || {}).d || `${yv.year}-11-20`, icon: 'C²', t: `Continental Classic ${yv.year}`, href: `#/cc?y=${yv.year}` });
   }
-  for (const th of w.themes?.list || []) if (th.from) ms.push({ d: `${th.from}-01-01`, icon: '🎵', t: `Theme: ${th.song}`, approx: true });
+  for (const th of w.music || []) if (th.from) ms.push({ d: th.from, icon: '🎵', t: `New theme: “${th.song}”${th.artist ? ` by ${th.artist}` : ''}${th.team ? ` (with ${th.team})` : ''}` });
   for (const m of ms) { m.x0 = X(m.d); m.x1 = m.x0 + 26 + m.t.length * 6.2; }
   const mRows = packRows(ms, 8);
   lane('Milestones', 12 + mRows * 26, ms.map(m => `<a class="tflag${m.gold ? ' gold' : ''}" ${m.href ? `href="${m.href}"` : ''} style="left:${m.x0}px;top:${6 + m.row * 26}px" title="${esc(fmtDate(m.d) + (m.approx ? ' (approx.)' : '') + ' · ' + m.t)}"><i>${m.icon}</i>${esc(m.t)}</a>`).join(''));
@@ -1052,8 +1052,8 @@ async function wrestlerTimeline(id, q = {}) {
     o => `${esc(name(o.id))} <small>${o.n}</small>`, o => `#/w/${esc(o.id)}`);
   bars('Rivalries', span('o', t => t[6]).filter(o => o.n >= 3).sort((a, b) => b.n - a.n).slice(0, 10), 'rival',
     o => `vs ${esc(name(o.id))} <small>${o.w}-${o.l}</small>`, o => `#/h2h/${esc(id)}/${esc(o.id)}`);
-  const themed = (w.themes?.list || []).filter(t => t.from);
-  if (themed.length) bars('Themes', themed.map(t => ({ ...t, first: `${t.from}-01-01`, last: t.to ? `${t.to}-12-31` : today })), 'theme',
+  const themed = (w.music || []).filter(t => t.from);
+  if (themed.length) bars('Themes', themed.map(t => ({ ...t, first: t.from, last: t.to || today })), 'theme',
     o => `🎵 ${esc(o.song)}`, () => `#/w/${esc(id)}/timeline?s=themes`);
 
   const years = [];
@@ -1072,22 +1072,34 @@ async function wrestlerTimeline(id, q = {}) {
   wrap.scrollLeft = wrap.scrollWidth;  // start at the most recent
   if (q.s === 'themes') setTimeout(() => document.getElementById('themes')?.scrollIntoView(), 50);
 }
-const normSong = x => (x || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+// "Aug 2024 – now", "2021 – 2024"
+function themeDates(t) {
+  const f = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  const span = (a, b) => !b ? `${f(a)} – now` : f(a) === f(b) ? f(a) : `${f(a)} – ${f(b)}`;
+  return [[t.from, t.to], ...(t.also || [])].filter(x => x[0]).map(x => span(...x)).join(' · ');
+}
+const ytSearch = (nm, t) => `https://www.youtube.com/results?search_query=${encodeURIComponent(t.artist && !/rukus|ruckus/i.test(t.artist) ? `${t.song} ${t.artist.replace(/\(.*\)/, '')}` : `AEW ${nm} ${t.song} theme`)}`;
+function themeLine(w, id) {
+  const t = (w.music || []).find(x => x.main) || (w.music || []).find(x => x.from) || (w.music || []).find(x => x.kind === 'entrance');
+  if (!t) return '';
+  const n = w.music.filter(x => x.kind !== 'variant').length;
+  return `<div class="card themeline"><div class="row theme"><div class="tnote">🎵</div><div class="grow"><div class="kicker">Entrance theme</div><b>${esc(t.song)}</b>${t.artist ? `<div class="muted small">by ${esc(t.artist)}</div>` : ''}${t.team ? `<div class="muted small">with ${esc(t.team)}</div>` : ''}</div>${t.yt ? `<button class="btn gold" onclick="D.playTheme(this,'${esc(t.yt)}')">▶ Play</button>` : `<a class="btn" href="${ytSearch(w.name, t)}" target="_blank" rel="noopener">Find it ↗</a>`}</div><a class="small" href="#/w/${esc(id)}/timeline?s=themes">${n > 1 ? `All ${n} themes` : 'Theme details'}</a></div>`;
+}
+
 function themeSection(w, nm) {
-  const official = w.music || [];
-  const main = official.filter(t => t.kind === 'entrance'), extra = official.filter(t => t.kind !== 'entrance');
-  const known = new Set(official.map(t => normSong(t.song)));
-  const fandom = (w.themes?.list || []).filter(t => !known.has(normSong(t.song)));
-  const row = (t, i, label) => `<div class="row theme"><div class="tnote">${i === 0 && label ? '★' : '🎵'}</div><div class="grow"><b>${esc(t.song)}</b>
-      ${i === 0 && label ? ' <span class="chip on-roster">Latest</span>' : ''}${t.team ? ` <span class="muted small">with <a href="#/t/${esc(t.team_key)}">${esc(t.team)}</a></span>` : ''}
-      ${t.ver ? `<div class="muted small">${esc(t.ver)}</div>` : ''}${t.artist ? `<div class="muted small">by ${esc(t.artist)}</div>` : ''}${t.published ? `<div class="muted small">Released ${fmtDate(t.published)}</div>` : ''}</div>
-      ${t.yt ? `<button class="btn gold" onclick="D.playTheme(this,'${esc(t.yt)}')">▶ Play</button>` : `<a class="btn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(`AEW ${nm} ${t.song}`)}" target="_blank" rel="noopener">▶ Search</a>`}</div>`;
-  if (!official.length && !fandom.length) return '<div class="muted small">No AEW theme songs on record for this wrestler yet.</div>';
-  return `${main.length ? `<div class="card">${main.map((t, i) => row(t, i, true)).join('')}</div>` : ''}
-    ${extra.length ? `<details class="card"><summary>Other versions (${extra.length}) · symphony, acoustic, 8-bit…</summary>${extra.map(t => row(t, 1)).join('')}</details>` : ''}
-    ${fandom.length ? `<div class="card">${fandom.map(t => row(t, 1)).join('')}</div>` : ''}
-    <div class="foot">${official.length ? 'Newest first. Official uploads from <a href="https://www.youtube.com/@aewmusic" target="_blank" rel="noopener">AEW Music on YouTube</a>.' : ''}
-      ${fandom.length ? ` Other songs from the <a href="https://prowrestling.fandom.com/wiki/${encodeURIComponent((w.themes.page || '').replace(/ /g, '_'))}" target="_blank" rel="noopener">Pro Wrestling Wiki</a> (CC BY-SA).` : ''}</div>`;
+  const all = w.music || [], extra = all.filter(t => t.kind === 'variant');
+  const dated = all.filter(t => t.from), rest = all.filter(t => !t.from && t.kind !== 'variant');
+  const row = t => `<div class="row theme"><div class="tnote">${t.main ? '★' : '🎵'}</div><div class="grow"><b>${esc(t.song)}</b>
+      ${t.now ? ' <span class="chip on-roster">In use</span>' : ''}${t.artist ? `<div class="muted small">by ${esc(t.artist)}</div>` : ''}
+      ${t.team ? `<div class="muted small">with ${t.team_key ? `<a href="#/t/${esc(t.team_key)}">${esc(t.team)}</a>` : esc(t.team)}</div>` : ''}
+      ${t.from ? `<div class="muted small">${themeDates(t)}</div>` : t.published ? `<div class="muted small">Released ${fmtDate(t.published)}</div>` : ''}${t.note ? `<div class="muted small">${esc(t.note)}</div>` : ''}${t.ver ? `<div class="muted small">${esc(t.ver)}</div>` : ''}</div>
+      ${t.yt ? `<button class="btn gold" onclick="D.playTheme(this,'${esc(t.yt)}')">▶ Play</button>` : `<a class="btn" href="${ytSearch(nm, t)}" target="_blank" rel="noopener">Find it ↗</a>`}</div>`;
+  if (!all.length) return '<div class="muted small">No AEW theme songs on record for this wrestler yet.</div>';
+  const wiki = all.find(t => t.wiki)?.wiki;
+  return `${dated.length ? `<div class="card">${dated.map(row).join('')}</div>` : ''}
+    ${rest.length ? `${dated.length ? `<h3 class="small muted">${wiki ? '' : 'Also released by AEW Music'}</h3>` : ''}<div class="card">${rest.map(row).join('')}</div>` : ''}
+    ${extra.length ? `<details class="card"><summary>Other versions (${extra.length}) · symphony, acoustic, 8-bit…</summary>${extra.map(row).join('')}</details>` : ''}
+    <div class="foot">${dated.length ? 'Songs and dates from <a href="https://www.thesmackdownhotel.com/roster/wrestlers-entrance-themes" target="_blank" rel="noopener">TheSmackDownHotel</a>, limited to their time in AEW. ' : ''}Play buttons use official uploads from <a href="https://www.youtube.com/@aewmusic" target="_blank" rel="noopener">AEW Music</a>; the rest open a YouTube search.${wiki ? ` Songs from the <a href="https://prowrestling.fandom.com/wiki/${encodeURIComponent(wiki.replace(/ /g, '_'))}" target="_blank" rel="noopener">Pro Wrestling Wiki</a> (CC BY-SA).` : ''}</div>`;
 }
 D.playTheme = (btn, vid) => {
   const row = btn.closest('.theme');

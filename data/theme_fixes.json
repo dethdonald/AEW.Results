@@ -1,0 +1,312 @@
+{
+ "_about": "Hand-checked theme decisions for scraper/theme_book.py. drop: songs from the same years that belong to another promotion (name, or name@year it started). same: titles that are one song. add: themes no source page has. end: when an older song really stopped.",
+ "profile": {
+  "black-taurus": "the-beast-mortos",
+  "steven-borden": "steven-borden",
+  "brian-pillman-jr": "brian-pillman",
+  "big-cass": "big-bill",
+  "fenix": "rey-fenix",
+  "taynara-conti": "tay-melo",
+  "sin-cara-mistico-caristico": "mistico",
+  "luke-gallows": "doc-gallows",
+  "mike-kanellis-michael-bennett": "mike-bennett",
+  "pac-neville": "pac",
+  "kevin-matthews-km": "kevin-matthews"
+ },
+ "drop": {
+  "jon-moxley": [
+   "DEATH RIDER@2019"
+  ],
+  "orange-cassidy": [
+   "Jane@2011"
+  ],
+  "kyle-fletcher": [
+   "Bring It Down",
+   "Close Your Eyes"
+  ],
+  "mark-davis": [
+   "Bring It Down",
+   "Close Your Eyes"
+  ],
+  "kris-statlander": [
+   "More Than a Woman"
+  ],
+  "brody-king": [
+   "Divine Injustice"
+  ],
+  "kevin-knight": [
+   "Young Lion"
+  ],
+  "sammy-guevara": [
+   "I Am Jesus"
+  ],
+  "max-caster": [
+   "Grim Fears"
+  ],
+  "hikaru-shida": [
+   "Hikaru, Hishou"
+  ],
+  "will-ospreay": [
+   "Empirical Anthem"
+  ],
+  "jamie-hayter": [
+   "Heads Will Roll"
+  ],
+  "jay-white": [
+   "Shot'Em"
+  ],
+  "thunder-rosa": [
+   "The Beautiful People",
+   "Thunder Rosa Go Go"
+  ],
+  "anna-jay": [
+   "Crawl"
+  ],
+  "komander": [
+   "¿Quién"
+  ],
+  "bandido": [
+   "0 to 60"
+  ],
+  "lee-moriarty": [
+   "Boa Noite"
+  ],
+  "chuck-taylor": [
+   "I'm Gonna Put"
+  ],
+  "john-silver": [
+   "Now You're a Man",
+   "I Just Had Sex"
+  ],
+  "alex-reynolds": [
+   "Epic",
+   "I Just Had Sex"
+  ],
+  "juice-robinson": [
+   "Shot 'Em",
+   "Rock Hard"
+  ],
+  "bryan-keith": [
+   "Still Tippin'"
+  ],
+  "the-blade": [
+   "The Downfall"
+  ],
+  "lena-kross": [
+   "you should see"
+  ],
+  "alex-windsor": [
+   "E.T.",
+   "London Boys"
+  ],
+  "clark-connors": [
+   "The Proof",
+   "Turn Up",
+   "War Dogs"
+  ],
+  "gabe-kidd": [
+   "War Dogs"
+  ],
+  "david-finlay": [
+   "Shot'Em",
+   "War Dogs"
+  ],
+  "christopher-daniels": [
+   "Uncensored"
+  ],
+  "dralistico": [
+   "Sadness"
+  ],
+  "persephone": [
+   "Get Dangerous"
+  ],
+  "bear-bronson": [
+   "I am the Beast"
+  ],
+  "taya-valkyrie": [
+   "Death Dollz"
+  ],
+  "deonna-purrazzo": [
+   "The Virtuosa"
+  ],
+  "blake-christian": [
+   "Last Minute"
+  ],
+  "ace-austin": [
+   "Bullet"
+  ],
+  "anthony-henry": [
+   "Dead Silence",
+   "No Easy Way",
+   "Die Mother"
+  ],
+  "el-hijo-del-vikingo": [
+   "Warcraft"
+  ],
+  "karl-anderson": [
+   "Gun Stun",
+   "Devil in your"
+  ],
+  "doc-gallows": [
+   "Devil in",
+   "Gun Stun"
+  ],
+  "alex-shelley": [
+   "Motorcity@2020"
+  ],
+  "chris-sabin": [
+   "Hail Sabin"
+  ],
+  "vertvixen": [
+   "HeadBangers",
+   "Change of Basis"
+  ],
+  "jeff-cobb": [
+   "Empirical",
+   "Bring It Down",
+   "The Chosen"
+  ],
+  "jimmy-havoc": [
+   "I Hope You"
+  ],
+  "hiromu-takahashi": [
+   "Hybridize"
+  ],
+  "el-phantasmo": [
+   "Shoot 'Em"
+  ],
+  "bea-priestley": [
+   "Blasphemy"
+  ],
+  "alec-price": [
+   "All My Friends"
+  ],
+  "allysin-kay": [
+   "Virus",
+   "The Empress",
+   "Gangsta"
+  ],
+  "the-beast-mortos": [
+   "Left of You"
+  ],
+  "brian-pillman": [
+   "King",
+   "3 Kings",
+   "Creepy Tales"
+  ]
+ },
+ "rename": {
+  "Wild Things": "Wild Thing",
+  "T.P.K.": "T.P.K. (Total Party Kill)",
+  "Dark Side of T.R.": "Darkside of TR",
+  "Pinnacle": "The Pinnacle",
+  "Acclaimed Theme": "The Acclaimed",
+  "Voel De Vibe": "Voel Die Vibe Vandag",
+  "Super Bad Girl": "Superbad Girl"
+ },
+ "same": {
+  "Take A Ride With Me": "Take A Ride",
+  "Double Prelude & Battle Cry": "Battle Cry",
+  "TPK (Total Party Kill)": "T.P.K. (Total Party Kill)",
+  "The Factory": "Grinding Gears",
+  "The Hardys": "Loaded",
+  "Natural": "The Natural",
+  "SuperBad 2.0": "Super Bad",
+  "Cold World (remastered)": "Cold World",
+  "Hardy Family Office": "Hardy Family Office",
+  "Dr. Britt Baker, D.M.D.": "The Epic",
+  "Beast Bomb 2.0": "Beast Bomb",
+  "CEO (Remix)": "CEO",
+  "Two Point OH!": "Two Point OH!",
+  "Nick Wayne": "NICK WAYNE",
+  "My World & Circumstance": "My World and Circumstance",
+  "Locked & Loaded": "Locked and Loaded",
+  "Path of Cage (Team Taz version)": "Path of Cage",
+  "Take Over": "Take Over",
+  "Private Party": "Private Party",
+  "Death Triangle": "Death Triangle",
+  "Dig Deep & Take Flight": "Dig Deep & Take Flight",
+  "Better Than You, Bay-Bay": "Better Than You, Bay-Bay",
+  "Fight!": "FIGHT!",
+  "Resurrection of Perfection": "Resurrection of Perfection",
+  "Queenslayer": "Queen Slayer"
+ },
+ "artist": {
+  "Wild Thing": "X (first used in The Troggs' version, May 12, 2021)",
+  "Take Over": "Dale Oliver"
+ },
+ "end": {
+  "mark-davis": {
+   "AUSSIE, AUSSIE, AUSSIE": "2024-12-22"
+  },
+  "konosuke-takeshita": {
+   "Curtain Rises -TypeFable-": "2022-11-18"
+  },
+  "jake-hager": {}
+ },
+ "add": {
+  "cody-rhodes": [
+   {
+    "song": "Kingdom",
+    "artist": "Downstait",
+    "from": "2019-05-25",
+    "to": "9999"
+   }
+  ],
+  "matthew-jackson": [
+   {
+    "song": "MMMBop",
+    "artist": "Hanson",
+    "from": "2025-08-24",
+    "to": "2025-08-24",
+    "team": "The Young Bucks",
+    "note": "One night only, at Forbidden Door"
+   }
+  ],
+  "nicholas-jackson": [
+   {
+    "song": "MMMBop",
+    "artist": "Hanson",
+    "from": "2025-08-24",
+    "to": "2025-08-24",
+    "team": "The Young Bucks",
+    "note": "One night only, at Forbidden Door"
+   }
+  ],
+  "minoru-suzuki": [
+   {
+    "song": "Kaze ni Nare",
+    "artist": "Ayumi Nakamura",
+    "from": "2021-09-08",
+    "to": "9999"
+   }
+  ],
+  "mistico": [
+   {
+    "song": "Me Muero",
+    "artist": "La Quinta Estación",
+    "from": "2025-06-18",
+    "to": "2025-06-18",
+    "note": "Grand Slam Mexico"
+   }
+  ],
+  "ross-von-erich": [
+   {
+    "song": "Stranglehold",
+    "artist": "Ted Nugent",
+    "from": "2023-12-15",
+    "to": "9999",
+    "team": "The Von Erichs"
+   }
+  ],
+  "marshall-von-erich": [
+   {
+    "song": "Stranglehold",
+    "artist": "Ted Nugent",
+    "from": "2023-12-15",
+    "to": "9999",
+    "team": "The Von Erichs"
+   }
+  ]
+ }
+}

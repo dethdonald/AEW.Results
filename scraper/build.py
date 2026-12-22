@@ -9,7 +9,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import aew_archive, aew_parse, aewmusic, aewresults, crosscheck, moderation, wiki
+from . import aew_archive, aew_parse, aewmusic, aewresults, crosscheck, moderation, theme_book, wiki
 from .common import category, norm_name, slugify
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -901,9 +901,6 @@ def build_all():
             # match-by-match for the timeline: [date, event, match #, W/L/D, PPV?, title, opponents, partners, managers]
             "tl": sorted(r["tl"] + tl_extra.get(wid, []), key=lambda t: (t[0], t[1], t[2])),
         }
-        th = themes.get(wid) or {}
-        if th.get("themes"):
-            detail["themes"] = {"page": th["page"], "list": th["themes"]}
         if g:
             detail["managed"] = {"n": g["n"], "rec": g["rec"], "clients": [[c, k] for c, k in g["clients"].most_common(15)],
                                  "m": list(reversed(g["m"]))}
@@ -1131,6 +1128,12 @@ def build_all():
         if a_.get("wid"):
             music_names.setdefault(a_["wid"], a_["name"])
     music = aewmusic.match(aewmusic.load_videos(_load(SRC / "aew_music_feed.json", [])), music_names, teams_out)
+    tl_days = {wid: sorted({t[0] for t in rec[wid]["tl"] + tl_extra.get(wid, [])}) for wid in rec}
+    music = theme_book.build(music_names, _load(ROOT / "data" / "name_overrides.json", {}), tl_days, music,
+                             {a_["wid"] for a_ in active if a_.get("wid")})
+    for wid, th in themes.items():  # the fan wiki only fills in people nobody else covers
+        if wid not in music and th.get("themes"):
+            music[wid] = [{"song": t["song"], "artist": t.get("artist"), "wiki": th["page"]} for t in th["themes"]]
     # current champions: every AEW title, plus ROH titles for anyone on AEW TV/PPV lately or on the roster
     champs = defaultdict(list)
     for t in title_tl.values():
@@ -1155,7 +1158,7 @@ def build_all():
             if champs.get(wid):
                 d["champ"] = champs[wid]
             if music.get(wid):
-                d["music"] = [{k: v for k, v in x.items() if k != "rank"} | {"order": x["rank"]} for x in music[wid]]
+                d["music"] = [{k: v for k, v in x.items() if v is not None} for x in music[wid]]
             _save(pth, d)
     _save(DATA / "teams.json", teams_out)
     for a in active:  # roster cards that are teams (e.g. Young Bucks) link to the team page
