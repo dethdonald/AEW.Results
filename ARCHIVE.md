@@ -1,6 +1,6 @@
 # Elite Archive — what's saved
 
-*This page rebuilds itself every time the data updates. Last rebuilt **Dec 23, 2026 5:05 PM EST** · results data from **Dec 23, 2026 5:05 PM EST**.*
+*This page rebuilds itself every time the data updates. Last rebuilt **Dec 23, 2026 5:07 PM EST** · results data from **Dec 23, 2026 5:07 PM EST**.*
 
 **Open the app:** https://dethdonald.github.io/AEW.Results/
 
@@ -450,6 +450,7 @@ Automatic data updates: **78** in the last 7 days (latest Dec 23, 2026 5:04 PM E
 
 | Date | Change |
 |---|---|
+| Dec 23, 2026 | Segments: team members, links to AEW's write-up, no doubled matches |
 | Dec 23, 2026 | Announced cards: promos, appearances, interviews, TV start time and channel |
 | Dec 21, 2026 | Entrance themes: full dated history with artists, corrected matches, and songs not on YouTube |
 | Dec 21, 2026 | wip |
@@ -489,5 +490,4 @@ Automatic data updates: **78** in the last 7 days (latest Dec 23, 2026 5:04 PM E
 | Dec 20, 2026 | Moxley: blood red with barbed wire and dripping blood on his title reigns |
 | Dec 20, 2026 | Wrestler colours on title timelines (Fletcher pink, Ospreay green, MJF tan plaid); battle royals for a title shot aren't title matches |
 | Dec 20, 2026 | Title reigns: match results correct wrong champion-list entries; vacated rows count as vacant |
-| Dec 20, 2026 | Moderator: AEW Worlds End 2026 |
 
