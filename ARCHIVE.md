@@ -1,6 +1,6 @@
 # Elite Archive — what's saved
 
-*This page rebuilds itself every time the data updates. Last rebuilt **Dec 23, 2026 5:04 PM EST** · results data from **Dec 23, 2026 5:04 PM EST**.*
+*This page rebuilds itself every time the data updates. Last rebuilt **Dec 23, 2026 5:05 PM EST** · results data from **Dec 23, 2026 5:05 PM EST**.*
 
 **Open the app:** https://dethdonald.github.io/AEW.Results/
 
@@ -50,7 +50,6 @@
   - *Promo:* We'll Hear From Four-Time AEW World Champion MJF
 - **Jan 1, 2027** — AEW Dynamite: New Year's Smash · Gateway Arena, Atlanta, GA · 3:30pm ET
   - Konosuke Takeshita vs. MJF (c)
-  - MJF vs. Konosuke Takeshita
 - **Jan 2, 2027** — AEW Collision: New Year's Smash · Gateway Arena, Atlanta, GA · 7:30pm ET
 - **Jan 6, 2027** — AEW Dynamite: Cedar Park · H-E-B Center, Cedar Park, TX · 6:30pm CT
 - **Jan 9, 2027** — AEW Collision: Arlington · Arlington Expo Center, Arlington, TX · 6:30pm CT
@@ -447,7 +446,7 @@ Matches where the recap never clearly says who won. These can be set in moderato
 
 ## Change log
 
-Automatic data updates: **77** in the last 7 days (latest Dec 23, 2026 4:26 PM EST).
+Automatic data updates: **78** in the last 7 days (latest Dec 23, 2026 5:04 PM EST).
 
 | Date | Change |
 |---|---|

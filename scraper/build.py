@@ -986,9 +986,9 @@ def build_all():
     shows = {}
     for a in aew_events:
         card = announced_for(a["date"], a["name"]) or []
+        now_champion(card)  # first, so the same match on AEW's event page isn't added again
         x = extras(a["date"], card, arch_by_url.get(a["url"]))
         card += x["matches"]
-        now_champion(card)
         a.update({k: v for k, v in (("card", card), ("segs", x["segs"]), ("also", x["also"])) if v})
         shows.setdefault(a["date"], {"date": a["date"], "aew": [], "cards": []})["aew"].append(a)
     for e in upcoming_cards:  # a PPV Wikipedia hasn't filled in yet: AEW's own card

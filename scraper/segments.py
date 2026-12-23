@@ -15,6 +15,9 @@ from .aew_parse import MULTI_MAN, VS, Names, _month_day, _tokens, card_line, tit
 
 ET = ZoneInfo("America/New_York")
 TEAMS = json.loads((Path(__file__).resolve().parent.parent / "data" / "team_members.json").read_text(encoding="utf-8"))
+_t = Path(__file__).resolve().parent.parent / "docs" / "data" / "teams.json"
+TEAM_NAMES = {tuple(w for w in _tokens(t["name"]) if w != "the"): t["core"]
+              for t in (json.loads(_t.read_text(encoding="utf-8")) if _t.exists() else {}).values() if len(t.get("core") or []) > 1}
 KINDS = [
     ("Contract signing", r"contract signing|signs? (?:the|their) contract"),
     ("Face to face", r"face[- ]to[- ]face|face[- ]off|confront"),
@@ -45,6 +48,12 @@ def link_people(text: str, names: Names) -> tuple[str, list[str]]:
     out, ids, at, i = "", [], 0, 0
     while i < len(words):
         hit = None
+        team = next(((n, TEAM_NAMES[k]) for n in range(min(5, len(words) - i), 0, -1)
+                     if words[i][3][:1].isupper() and (k := tuple(w[2] for w in words[i:i + n] if w[2] != "the")) in TEAM_NAMES), None)
+        if team:  # a team keeps its name as text; its members' faces show
+            ids += [x for x in team[1] if x not in ids]
+            i += team[0]
+            continue
         for n in range(min(names.maxn, len(words) - i), 0, -1):
             part = words[i:i + n]
             if not part[0][3][:1].isupper():
@@ -73,7 +82,8 @@ def link_people(text: str, names: Names) -> tuple[str, list[str]]:
                 ids.append(sid)
         else:
             i += 1
-    return (out + text[at:]).strip(), ids
+    lab = (out + text[at:]).strip()
+    return lab, sorted(ids, key=lambda x: "{%s}" % x not in lab)  # people named in the line before their teams' members
 
 
 def segment(text: str, names: Names, people: dict, loose: bool = True) -> dict | None:

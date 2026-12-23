@@ -586,7 +586,7 @@ function segsHtml(x) {
   const segs = x?.segs || [], also = x?.also || [];
   if (!segs.length && !also.length) return '';
   return `<div class="segs">${segs.map(g => `<div class="seg"><div class="segi" aria-hidden="true">${SEG_ICON[g.kind] || '⭐'}</div>
-      <div class="grow"><div class="mtype">${esc(g.kind)}</div><div>${label(g.text)}</div></div>
+      <div class="grow"><div class="mtype">${esc(g.kind)}</div><div>${label(g.text)}</div>${g.url ? `<a class="small muted" href="${esc(g.url)}" target="_blank" rel="noopener">Details on AEW.com ↗</a>` : ''}</div>
       <div class="segf">${(g.ids || []).slice(0, 3).map(i => avatar(i, 'mini', false)).join('')}</div></div>`).join('')}
     ${also.length ? `<div class="seg"><div class="segi" aria-hidden="true">📍</div><div class="grow"><div class="mtype">Also advertised</div><div>${label(also.map(i => `{${i}}`).join(', '))}</div></div></div>` : ''}</div>`;
 }
