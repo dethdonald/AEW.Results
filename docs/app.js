@@ -70,7 +70,7 @@ async function getEvent(id) {
   if (s) e = (await year(s.d.slice(0, 4)))[id];
   if (!e) for (const sh of D.up.shows) for (const c of sh.cards) if (c.id == id && !c.done) e = { ...c, date: sh.date, upcoming: true };
   if (!e) for (const sh of D.up.shows) for (const a of sh.aew) if (schedId(a) === id)
-    e = { id, name: a.name, date: a.date, cat: catOf(a.name), venue: a.venue, loc: a.city, matches: structuredClone(a.card || []), upcoming: true, poster: a.poster };
+    e = { id, name: a.name, date: a.date, cat: catOf(a.name), venue: a.venue, loc: a.city, matches: structuredClone(a.card || []), segs: a.segs, also: a.also, upcoming: true, poster: a.poster };
   const ov = D.ov?.events?.[id];
   if (!e && ov?.show) e = { id, ...ov.show, matches: [], upcoming: true };
   return e && ov ? applyOv(e, ov) : e;
@@ -455,7 +455,7 @@ function home() {
     const a = next.aew?.[0];
     html += `<a class="card hero" href="#/upcoming">
       ${a?.poster ? `<img src="${esc(a.poster)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
-      <div class="body"><div class="kicker">Next show · ${fmtDate(next.date, { weekday: 1 })}${a?.time ? ' · ' + esc(a.time) : ''}</div>
+      <div class="body"><div class="kicker">Next show · ${fmtDate(next.date, { weekday: 1 })}${a?.time ? ' · ' + esc(a.time) : ''}${a?.on?.length ? ' · ' + esc(a.on.join(' & ')) : ''}</div>
       <h1>${esc(showTitle(next))}</h1>
       <div class="muted small">${esc([a?.venue, a?.city].filter(Boolean).join(' · ') || next.cards[0]?.loc || '')}</div>
       ${a?.start_utc ? `<div class="countdown" id="cd">${countdown(a.start_utc)}</div>` : ''}</div></a>`;
@@ -464,9 +464,9 @@ function home() {
   // what's announced for the next show, right under it
   if (next) {
     const cardsHtml = next.cards.filter(c => !c.done).map(c => D.ov.events[c.id] ? applyOv({ ...c, date: next.date }, D.ov.events[c.id]) : c)
-      .filter(c => (c.matches || []).length).map(c => (next.cards.length > 1 ? `<div class="kicker">${esc(c.name)}</div>` : '') + c.matches.map(matchHtml).join('')).join('')
-      || (next.aew || []).filter(x => x.card?.length).map(x => ((next.aew || []).length > 1 ? `<div class="kicker">${esc(x.name)}</div>` : '') + x.card.map(matchHtml).join('')).join('');
-    html += `<h2>Announced for ${esc(showTitle(next).replace(/^AEW /, ''))}</h2><div class="card">${cardsHtml || '<div class="muted small">No matches announced yet.</div>'}</div>`;
+      .filter(c => (c.matches || []).length || segsHtml(c)).map(c => (next.cards.length > 1 ? `<div class="kicker">${esc(c.name)}</div>` : '') + (c.matches || []).map(matchHtml).join('') + segsHtml(c)).join('')
+      || (next.aew || []).filter(x => x.card?.length || segsHtml(x)).map(x => ((next.aew || []).length > 1 ? `<div class="kicker">${esc(x.name)}</div>` : '') + (x.card || []).map(matchHtml).join('') + segsHtml(x)).join('');
+    html += `<h2>Announced for ${esc(showTitle(next).replace(/^AEW /, ''))}</h2><div class="card">${cardsHtml || '<div class="muted small">Nothing announced yet.</div>'}</div>`;
   }
   if (modToken() && liveShows().length) {
     html += `<div class="card modcall"><div class="kicker">Moderator</div>${liveShows().map(x => `<a class="btn gold" href="#/e/${esc(x.id)}?edit=1">✎ ${esc(x.name)}</a>`).join('')}</div>`;
@@ -580,6 +580,18 @@ function matchHtml(m) {
   return `<div class="match">${belt || rest ? `<div class="mtype">${belt}${esc(rest)}</div>` : ''}${faces(m)}${body}${meta.length ? `<div class="meta">${meta.join(' · ')}</div>` : ''}</div>`;
 }
 
+// promos, appearances, interviews… announced for a coming show
+const SEG_ICON = { Promo: '🎤', 'Face to face': '⚡', Interview: '🎙️', Ceremony: '🎉', Return: '↩️', 'Contract signing': '✍️', 'In action': '🤼', Announcement: '📢', Appearance: '⭐' };
+function segsHtml(x) {
+  const segs = x?.segs || [], also = x?.also || [];
+  if (!segs.length && !also.length) return '';
+  return `<div class="segs">${segs.map(g => `<div class="seg"><div class="segi" aria-hidden="true">${SEG_ICON[g.kind] || '⭐'}</div>
+      <div class="grow"><div class="mtype">${esc(g.kind)}</div><div>${label(g.text)}</div></div>
+      <div class="segf">${(g.ids || []).slice(0, 3).map(i => avatar(i, 'mini', false)).join('')}</div></div>`).join('')}
+    ${also.length ? `<div class="seg"><div class="segi" aria-hidden="true">📍</div><div class="grow"><div class="mtype">Also advertised</div><div>${label(also.map(i => `{${i}}`).join(', '))}</div></div></div>` : ''}</div>`;
+}
+const cardCount = a => [[a.card?.length, 'match', 'matches'], [a.segs?.length, 'segment', 'segments']].filter(x => x[0]).map(([n, o, m]) => `${n} ${n === 1 ? o : m}`).join(' · ') || 'Advertised';
+
 // a PPV's Zero Hour pre-show lives on the PPV's page
 const zhParent = id => /-zero-hour$/.test(id) && D.index.events.find(x => x.id === id.replace(/-zero-hour$/, '')) ? id.replace(/-zero-hour$/, '') : null;
 const zhOf = id => D.index.events.find(x => x.id === `${id}-zero-hour`);
@@ -606,7 +618,8 @@ async function eventView([id], q = {}) {
     ${zhHtml}
     ${e.upcoming ? `<h2>${zh ? 'Main card' : 'Announced card'}</h2>` : `<h2>${zh ? 'Main show' : 'Results'}</h2>`}
     ${(zh ? [...e.matches, ...zh.matches] : e.matches).some(m => m.inferred) ? `<div class="muted small">Results marked <span class="chip auto">auto-read</span> were read automatically from AEW's play-by-play recap and haven't been confirmed by a second source yet, so they aren't counted in records. New shows are usually confirmed within a day or two.</div>` : ''}
-    <div class="card">${e.matches.length ? e.matches.map(matchHtml).join('') : '<div class="empty">Nothing announced yet.</div>'}</div>
+    <div class="card">${e.matches.length ? e.matches.map(matchHtml).join('') : `<div class="empty">${e.upcoming ? 'No matches announced yet.' : 'Nothing announced yet.'}</div>`}</div>
+    ${e.upcoming && segsHtml(e) ? `<h2>Promos &amp; appearances</h2><div class="card">${segsHtml(e)}</div>` : ''}
     ${modToken() ? `<a class="btn gold" href="#/e/${esc(e.id)}?edit=1">✎ Edit results</a>` : ''}
     <div id="ccbox"></div>
     <div class="foot">${sourceLink(e)}</div>`;
@@ -687,13 +700,13 @@ function upcoming() {
     const live = modToken() && s.date >= ydayIso() && s.date <= todayIso();
     const cards = s.cards.map(c => D.ov.events[c.id] && !c.done ? applyOv({ ...c, date: s.date }, D.ov.events[c.id]) : c).map(c => c.done
       ? `<a class="btn" href="#/e/${c.id}">${esc(c.name)} — results</a>`
-      : `<div style="margin-top:10px">${logoImg(c.logo, 'cardlogo')}<div class="kicker">${esc(c.name)} ${chip(c.cat)}</div>${(c.matches || []).length ? c.matches.map(matchHtml).join('') : '<div class="muted small">No matches announced yet.</div>'}${c.wiki ? `<div class="meta">${sourceLink(c)}</div>` : ''}${live ? `<a class="btn gold" href="#/e/${esc(c.id)}?edit=1">✎ Enter results</a>` : ''}</div>`).join('')
-      + (!s.cards.length ? (s.aew || []).filter(a => a.card?.length).map(a => `<div style="margin-top:10px"><div class="kicker">Announced card · <a href="#/e/${esc(schedId(a))}">${a.card.length} match${a.card.length === 1 ? '' : 'es'}</a></div>${a.card.map(matchHtml).join('')}</div>`).join('') : '')
+      : `<div style="margin-top:10px">${logoImg(c.logo, 'cardlogo')}<div class="kicker">${esc(c.name)} ${chip(c.cat)}</div>${(c.matches || []).length ? c.matches.map(matchHtml).join('') : '<div class="muted small">No matches announced yet.</div>'}${segsHtml(c)}${c.wiki ? `<div class="meta">${sourceLink(c)}</div>` : ''}${live ? `<a class="btn gold" href="#/e/${esc(c.id)}?edit=1">✎ Enter results</a>` : ''}</div>`).join('')
+      + (!s.cards.length ? (s.aew || []).filter(a => a.card?.length || segsHtml(a)).map(a => `<div style="margin-top:10px"><div class="kicker">Announced · <a href="#/e/${esc(schedId(a))}">${cardCount(a)}</a></div>${(a.card || []).map(matchHtml).join('')}${segsHtml(a)}</div>`).join('') : '')
       + (live && !s.cards.length ? (s.aew || []).map(a => `<a class="btn gold" href="#/e/${esc(schedId(a))}?edit=1">✎ Enter results: ${esc(a.name)}</a>`).join('') : '');
     const banners = (s.aew || []).filter(x => x.poster).map(x => `<a href="#/e/${esc(schedId(x))}"><img class="upbanner" src="${esc(x.poster)}" alt="${esc(x.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></a>`).join('');
     return `<div class="card">
       ${banners}
-      <div class="kicker">${fmtDate(s.date, { weekday: 1 })}${a?.time ? ' · ' + esc(a.time) : ''}</div>
+      <div class="kicker">${fmtDate(s.date, { weekday: 1 })}${a?.time ? ' · ' + esc(a.time) : ''}${a?.on?.length ? ' · ' + esc(a.on.join(' & ')) : ''}</div>
       <h3 style="margin:4px 0 2px">${esc(showTitle(s))}</h3>
       <div class="muted small">${esc([a?.venue, a?.city].filter(Boolean).join(' · ') || s.cards[0]?.loc || '')}</div>
       ${cards}

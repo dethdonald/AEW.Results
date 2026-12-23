@@ -88,7 +88,9 @@ def blocks_from_html(html: str) -> list[list[str]]:
     return out
 
 
-CARD_TITLE = re.compile(r"(?i)preview|breaking|announced|set for|match card|added to|lineup|card for")
+CARD_TITLE = re.compile(r"(?i)preview|breaking|announced|set for|match card|added to|lineup|card for|"
+                        r"\b(?:to speak|hear from|face to face|appears?|returns?|clash|in action)\b.*\b(?:dynamite|collision)\b|"
+                        r"\b(?:at|for|on|to) (?:aew )?(?:dynamite|collision)\b")
 
 
 def is_card_news(a: dict, today: str | None = None) -> bool:

@@ -187,7 +187,19 @@ def parse_aew_event_page(html: str, url: str) -> dict | None:
     months = "January February March April May June July August September October November December".split()
     d = f"{m.group(3)}-{months.index(m.group(1)) + 1:02d}-{int(m.group(2)):02d}" if m and m.group(1) in months else when[:10]
     venue = soup.select_one(".events-location__venue")
-    return {"name": clean(h1.get_text()), "date": d, "start_utc": when or None, "url": url,
+
+    def under(title: str) -> list[str]:
+        h = next((h for h in soup.find_all(["h2", "h3"]) if clean(h.get_text()).lower() == title), None)
+        ul = h and h.find_next("ul")
+        out = []
+        for li in ul.find_all("li", recursive=False) if ul else []:
+            im = li.find("img")
+            t_ = clean((im.get("alt") or "") if im and title == "matches" else li.get_text(" ")) or clean(li.get_text(" "))
+            if t_ and t_ not in out:
+                out.append(t_)
+        return out
+    extra = {k: v for k, v in (("appear", under("scheduled to appear")), ("matches", under("matches"))) if v}
+    return {**extra, "name": clean(h1.get_text()), "date": d, "start_utc": when or None, "url": url,
             "poster": img, "venue": clean(venue.get_text()) if venue else None}
 
 

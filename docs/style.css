@@ -502,3 +502,11 @@ details.card summary { cursor: pointer; color: var(--muted); font-size: 14px; pa
 
 /* upcoming: each show's banner from AEW.com/events */
 .upbanner { display: block; width: 100%; height: auto; border-radius: 10px; margin: 0 0 10px; background: #111; }
+
+/* promos & appearances on announced cards */
+.seg{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.segs>.seg:first-child{border-top:0}
+.match+.segs>.seg:first-child{border-top:1px solid var(--line)}
+.segi{flex:none;width:26px;text-align:center;font-size:18px}
+.segf{display:flex;flex:none}
+.segf>*+*{margin-left:-8px}

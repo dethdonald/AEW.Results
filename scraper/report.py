@@ -167,6 +167,10 @@ def write_report():
                 txt = c if isinstance(c, str) else " vs. ".join(_plain(x, names) for x in c.get("sides", [])) or c.get("text", "")
                 if txt:
                     add(f"  - {_plain(txt, names)}")
+            for g in s.get("segs") or []:
+                add(f"  - *{g['kind']}:* {_plain(g['text'], names)}")
+            if s.get("also"):
+                add("  - *Also advertised:* " + ", ".join(names.get(i, i) if isinstance(names.get(i, i), str) else names[i][0] for i in s["also"]))
             shown += 1
     if not shown:
         add("*Nothing announced yet.*")

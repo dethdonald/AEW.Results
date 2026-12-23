@@ -9,7 +9,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import aew_archive, aew_parse, aewmusic, aewresults, crosscheck, moderation, theme_book, wiki
+from . import aew_archive, aew_parse, aewmusic, aewresults, crosscheck, moderation, segments, theme_book, wiki
 from .common import category, norm_name, slugify
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -98,11 +98,14 @@ def collect_events(today: str):
             nm, c_ = aew_parse.show_of(re.sub(r"(?i)\s*preview\b.*?(?=:|$)", "", a_["title"]))
             if c_ not in ("Special", "PPV"):
                 previews.setdefault(a_["date"], []).append((a_["title"].lower(), nm, c_))
+    ANNOUNCED.update(found=[], names=finder, people=aew_people)
     announced = []  # matches AEW has officially announced for coming shows
     soon = (date.fromisoformat(today) - timedelta(days=45)).isoformat()
     for path in sorted((SRC / "aew_articles").glob("*.json")):
         art = json.loads(path.read_text(encoding="utf-8"))
         if art.get("date", "") >= soon:
+            if sg := segments.announcements(art, finder, aew_people):
+                ANNOUNCED["found"].append(sg)
             for c in aew_parse.card_announcements(art, finder, aew_people):
                 if (c["date"] or today) >= today:
                     announced.append({**c, "art": art.get("id")})
@@ -387,6 +390,7 @@ def fix_inferred_title_results(titles: dict, events: list[dict]) -> list[str]:
 
 
 ROH_CURRENT: dict[str, list[str]] = {}
+ANNOUNCED: dict = {}  # promos and appearances for coming shows, with the name finder that read them
 CHECK_LOG: list[list] = []  # what the second source confirmed, corrected, filled in or added
 
 
@@ -929,7 +933,14 @@ def build_all():
     # ---- upcoming schedule (AEW dates + Wikipedia PPV cards)
     arch_by_url = {a["url"]: a for a in _load(SRC / "aew_event_archive.json", {}).values() if a}
     aew_events = [a for a in _load(SRC / "aew_events.json", []) if a.get("date") and a["date"] >= today]
-    _save(DATA / "schedule.json", show_schedule(_load(SRC / "aew_events.json", []), upcoming_cards, _load(DATA / "schedule.json", {})))
+    listed = _load(SRC / "aew_events.json", [])
+    for a in [*listed, *aew_events]:  # event pages give the arena's start; previews give the TV start
+        tv = next((x["tv"] for x in reversed(ANNOUNCED["found"]) if x["date"] == a.get("date") and x["tv"]), None)
+        if tv and category(a["name"]) in SHOW_HOURS:
+            t = datetime.fromisoformat(tv["start_utc"].replace("Z", "+00:00")).astimezone(ET)
+            a["start_utc"], a["time"] = tv["start_utc"], re.sub(":00", "", t.strftime("%-I:%M%p").lower()) + " ET"
+            a["on"] = tv["on"]
+    _save(DATA / "schedule.json", show_schedule(listed, upcoming_cards, _load(DATA / "schedule.json", {})))
     for a in aew_events:  # list cards lower on AEW's page only have lazy-load placeholders
         if not a.get("poster") or "data:image" in a["poster"]:
             a["poster"] = (arch_by_url.get(a["url"]) or {}).get("poster")
@@ -958,11 +969,27 @@ def build_all():
                 if mkey(m) not in have:
                     have.add(mkey(m)); card.append(m)
         return card or None
+    def now_champion(card: list[dict]) -> None:
+        """"AEW World Champion (TBA)" was right when announced; show whoever holds the title now."""
+        for m in card:
+            holder = next((r for r in reversed(titles.get(m.get("title") or "", [])) if not r.get("end")), None)
+            for i, side_ in enumerate(m["sides"]):
+                if holder and holder.get("ids") and not m["ids"][i] and side_.endswith("(TBA)") and \
+                        not any(set(holder["ids"]) & set(x) for x in m["ids"]):
+                    m["sides"][i], m["ids"][i] = holder["label"] + " (c)", list(holder["ids"])
+
+    def extras(day: str, card: list[dict], page: dict | None) -> dict:
+        x = segments.for_show(day, ANNOUNCED["found"], page, ANNOUNCED["names"], ANNOUNCED["people"], card)
+        for i in {i for g in x["segs"] for i in g["ids"]} | set(x["also"]):
+            names.setdefault(i, ANNOUNCED["names"].name_of.get(i, i))
+        return x
     shows = {}
     for a in aew_events:
-        card = announced_for(a["date"], a["name"])
-        if card:
-            a["card"] = card
+        card = announced_for(a["date"], a["name"]) or []
+        x = extras(a["date"], card, arch_by_url.get(a["url"]))
+        card += x["matches"]
+        now_champion(card)
+        a.update({k: v for k, v in (("card", card), ("segs", x["segs"]), ("also", x["also"])) if v})
         shows.setdefault(a["date"], {"date": a["date"], "aew": [], "cards": []})["aew"].append(a)
     for e in upcoming_cards:  # a PPV Wikipedia hasn't filled in yet: AEW's own card
         if e["date"] >= today and not e.get("matches"):
@@ -977,7 +1004,9 @@ def build_all():
         if e["id"] in done_ids:
             s["cards"].append({"id": e["id"], "name": e["name"], "cat": e["cat"], "done": True})
         else:
-            s["cards"].append({k: e.get(k) for k in ("id", "name", "cat", "type", "venue", "loc", "matches", "wiki", "logo", "poster")})
+            x = extras(e["date"], e.get("matches") or [], next((arch_by_url.get(a["url"]) for a in aew_events if a["date"] == e["date"]), None))
+            s["cards"].append({k: e.get(k) for k in ("id", "name", "cat", "type", "venue", "loc", "matches", "wiki", "logo", "poster")}
+                              | {k: x[k] for k in ("segs", "also") if x[k]})
     upcoming = sorted(shows.values(), key=lambda s: s["date"])
 
     # ---- roster: active (AEW's current roster page) and inactive (everyone else with AEW matches)
