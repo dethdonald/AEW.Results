@@ -102,6 +102,16 @@
   "venue": "The O2"
  },
  "26": {
+  "appear": [
+   "Konosuke Takeshita",
+   "MJF",
+   "Nick Wayne",
+   "Wardlow"
+  ],
+  "matches": [
+   "MJF",
+   "Nick Wayne vs Konosuke Takeshita vs Wardlow"
+  ],
   "name": "AEW Dynamite/Collision: Holiday Bash",
   "date": "2026-12-23",
   "start_utc": "2026-12-24T01:30:00.000000Z",
@@ -182,6 +192,13 @@
   "venue": "WJCT Studios"
  },
  "36": {
+  "appear": [
+   "Konosuke Takeshita",
+   "MJF"
+  ],
+  "matches": [
+   "MJF vs Konosuke Takeshita"
+  ],
   "name": "AEW Dynamite: New Year's Smash",
   "date": "2027-01-01",
   "start_utc": "2027-01-01T20:30:00.000000Z",

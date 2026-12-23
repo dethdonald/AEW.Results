@@ -1,6 +1,6 @@
 # Elite Archive — what's saved
 
-*This page rebuilds itself every time the data updates. Last rebuilt **Dec 23, 2026 5:02 PM EST** · results data from **Dec 23, 2026 5:02 PM EST**.*
+*This page rebuilds itself every time the data updates. Last rebuilt **Dec 23, 2026 5:04 PM EST** · results data from **Dec 23, 2026 5:04 PM EST**.*
 
 **Open the app:** https://dethdonald.github.io/AEW.Results/
 
@@ -45,9 +45,12 @@
 
 ## Coming up
 
-- **Dec 23, 2026** — AEW Dynamite/Collision: Holiday Bash · Wintrust Arena, Chicago, IL · 7:30pm CT
+- **Dec 23, 2026** — AEW Dynamite/Collision: Holiday Bash · Wintrust Arena, Chicago, IL · 8pm ET
+  - Konosuke Takeshita vs. Wardlow vs. Nick Wayne
+  - *Promo:* We'll Hear From Four-Time AEW World Champion MJF
 - **Jan 1, 2027** — AEW Dynamite: New Year's Smash · Gateway Arena, Atlanta, GA · 3:30pm ET
   - Konosuke Takeshita vs. MJF (c)
+  - MJF vs. Konosuke Takeshita
 - **Jan 2, 2027** — AEW Collision: New Year's Smash · Gateway Arena, Atlanta, GA · 7:30pm ET
 - **Jan 6, 2027** — AEW Dynamite: Cedar Park · H-E-B Center, Cedar Park, TX · 6:30pm CT
 - **Jan 9, 2027** — AEW Collision: Arlington · Arlington Expo Center, Arlington, TX · 6:30pm CT
@@ -448,6 +451,7 @@ Automatic data updates: **77** in the last 7 days (latest Dec 23, 2026 4:26 PM E
 
 | Date | Change |
 |---|---|
+| Dec 23, 2026 | Announced cards: promos, appearances, interviews, TV start time and channel |
 | Dec 21, 2026 | Entrance themes: full dated history with artists, corrected matches, and songs not on YouTube |
 | Dec 21, 2026 | wip |
 | Dec 21, 2026 | Theme book |
@@ -487,5 +491,4 @@ Automatic data updates: **77** in the last 7 days (latest Dec 23, 2026 4:26 PM E
 | Dec 20, 2026 | Wrestler colours on title timelines (Fletcher pink, Ospreay green, MJF tan plaid); battle royals for a title shot aren't title matches |
 | Dec 20, 2026 | Title reigns: match results correct wrong champion-list entries; vacated rows count as vacant |
 | Dec 20, 2026 | Moderator: AEW Worlds End 2026 |
-| Dec 20, 2026 | Moderator: undo unsaved calls on a failed save; explain key permission errors |
 
