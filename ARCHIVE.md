@@ -1,6 +1,6 @@
 # Elite Archive — what's saved
 
-*This page rebuilds itself every time the data updates. Last rebuilt **Dec 22, 2026 7:32 PM EST** · results data from **Dec 22, 2026 7:31 PM EST**.*
+*This page rebuilds itself every time the data updates. Last rebuilt **Dec 22, 2026 9:38 PM EST** · results data from **Dec 22, 2026 9:38 PM EST**.*
 
 **Open the app:** https://dethdonald.github.io/AEW.Results/
 
@@ -444,7 +444,7 @@ Matches where the recap never clearly says who won. These can be set in moderato
 
 ## Change log
 
-Automatic data updates: **71** in the last 7 days (latest Dec 22, 2026 6:51 AM EST).
+Automatic data updates: **73** in the last 7 days (latest Dec 22, 2026 7:32 PM EST).
 
 | Date | Change |
 |---|---|
@@ -488,3 +488,4 @@ Automatic data updates: **71** in the last 7 days (latest Dec 22, 2026 6:51 AM E
 | Dec 20, 2026 | Title reigns: match results correct wrong champion-list entries; vacated rows count as vacant |
 | Dec 20, 2026 | Moderator: AEW Worlds End 2026 |
 | Dec 20, 2026 | Moderator: undo unsaved calls on a failed save; explain key permission errors |
+
