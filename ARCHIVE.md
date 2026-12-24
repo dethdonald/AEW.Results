@@ -1,6 +1,6 @@
 # Elite Archive — what's saved
 
-*This page rebuilds itself every time the data updates. Last rebuilt **Dec 23, 2026 9:47 PM EST** · results data from **Dec 23, 2026 9:47 PM EST**.*
+*This page rebuilds itself every time the data updates. Last rebuilt **Dec 24, 2026 6:45 AM EST** · results data from **Dec 24, 2026 6:45 AM EST**.*
 
 **Open the app:** https://dethdonald.github.io/AEW.Results/
 
@@ -10,19 +10,19 @@
 
 | | |
 |---|---|
-| Shows saved | **836** (May 25, 2019 – Dec 19, 2026) |
+| Shows saved | **837** (May 25, 2019 – Dec 23, 2026) |
 | · PPV | 55 |
-| · Dynamite | 373 |
+| · Dynamite | 374 |
 | · Collision | 167 |
 | · Rampage | 168 |
 | · Special | 6 |
 | · Pre-show | 55 |
 | · Other | 12 |
-| Matches saved | **4,553** |
-| · with a winner | 4,514 (7 of them auto-read from recaps) |
+| Matches saved | **4,558** |
+| · with a winner | 4,519 (7 of them auto-read from recaps) |
 | · draws / no contests | 37 |
 | · result not recorded | 2 |
-| Wrestlers with a record | 947 |
+| Wrestlers with a record | 948 |
 | Title histories | 11 titles, 164 reigns |
 | Shows entered by hand | 1 (`data/manual_events.json`) |
 | Results set in moderator mode | 1 |
@@ -54,6 +54,16 @@
 - **Jan 16, 2027** — AEW Collision: Arlington · Arlington Expo Center, Arlington, TX · 6:30pm CT
 
 ## Latest results
+
+<details><summary><b>Dec 23, 2026 — AEW Dynamite: Holiday Bash</b> (5 matches)</summary>
+
+- **AEW National Championship:** Ilja Dragunov (c) def. Lee Moriarty
+- **Non-Title Trios Match:** Triangle of Madness (Thekla, Skye Blue & Julia Hart) def. Harley Cameron, Kris Statlander & Marina Shafir
+- **TNT Championship:** Darby Allin (c) def. Ricochet
+- Top Guy Enterprises (Mustafa Ali, Dax Harwood & Cash Wheeler) def. El Sky Team (Místico & Máscara Dorada)
+- Konosuke Takeshita def. Wardlow & Nick Wayne
+
+</details>
 
 <details><summary><b>Dec 19, 2026 — AEW Worlds End 2026</b> · Target Center (9 matches)</summary>
 
@@ -118,20 +128,6 @@
 
 </details>
 
-<details><summary><b>Dec 2, 2026 — AEW Dynamite & Collision</b> · Sames Auto Arena (9 matches)</summary>
-
-- Tommaso Ciampa def. Jon Moxley
-- Brody King def. Jay White
-- Adam Page def. Konosuke Takeshita
-- **AEW World Championship Eliminator 3-Way Match:** Kyle Fletcher def. Místico, Mark Davis
-- **No Holds Barred AEW Women’s World Championship Match:** Mercedes Moné (c) def. Marina Shafir
-- Orange Cassidy def. Nick Wayne
-- Kazuchika Okada, Jake Doyle, Josh Alexander, Rocky Romero, Trent Beretta, Wardlow, Brian Cage, El Clon & Hechicero def. 9 Poor Souls
-- **TBS Championship Match:** Queen Aminata (c) def. Billie Starkz
-- Drew Kasper, Jacob Kasper, Dax Harwood & Cash Wheeler def. Matt Jackson, Nick Jackson, Alex Shelley & Chris Sabin
-
-</details>
-
 ## Most wins
 
 Counts only results that are known (auto-read ones included).
@@ -140,13 +136,13 @@ Counts only results that are known (auto-read ones included).
 |---|---|---|---|---|
 | 1 | Jon Moxley | 224–58–4 | Jon Moxley | 53 |
 | 2 | Orange Cassidy | 173–85–3 | Kevin Knight | 31 |
-| 3 | Darby Allin | 139–57–3 | Andrade El Idolo | 31 |
-| 4 | Nick Jackson | 136–75–0 | Darby Allin | 30 |
+| 3 | Darby Allin | 140–57–3 | Darby Allin | 31 |
+| 4 | Nick Jackson | 136–75–0 | Andrade El Idolo | 31 |
 | 5 | Matt Jackson | 135–71–0 | Megan Bayne | 29 |
 | 6 | Adam Page | 125–52–2 | Orange Cassidy | 29 |
 | 7 | Claudio Castagnoli | 115–62–6 | Matt Jackson | 28 |
-| 8 | Dax Harwood | 107–67–7 | Nick Jackson | 28 |
-| 9 | Cash Wheeler | 105–52–5 | Will Ospreay | 27 |
+| 8 | Dax Harwood | 108–67–7 | Nick Jackson | 28 |
+| 9 | Cash Wheeler | 106–52–5 | Will Ospreay | 27 |
 | 10 | Chris Jericho | 101–55–1 | Kyle Fletcher | 24 |
 
 ## Title histories
@@ -416,7 +412,7 @@ Matches where the recap never clearly says who won. These can be set in moderato
 | 2023 | 150 | 0 |
 | 2024 | 165 | 1 |
 | 2025 | 121 | 1 |
-| 2026 | 117 | 0 |
+| 2026 | 118 | 0 |
 
 ## Where the data comes from
 
@@ -444,7 +440,7 @@ Matches where the recap never clearly says who won. These can be set in moderato
 
 ## Change log
 
-Automatic data updates: **79** in the last 7 days (latest Dec 23, 2026 5:07 PM EST).
+Automatic data updates: **80** in the last 7 days (latest Dec 23, 2026 9:47 PM EST).
 
 | Date | Change |
 |---|---|
