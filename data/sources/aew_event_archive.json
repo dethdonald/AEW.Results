@@ -90,15 +90,15 @@
   "date": "2027-02-07",
   "start_utc": "2027-02-07T17:00:00.000000Z",
   "url": "https://www.allelitewrestling.com/events/24",
-  "poster": "https://www.allelitewrestling.com/imgproxy/mSGJIMsdDnXtAshSpZBlUZrztanBvWXkv0SjIhmNNbI/rs:fit:3000:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMDkvMTQvOGJiYWJlNDctYTIyYy00M2UxLTllODktNmY4YmE3MmIwN2Y0LmpwZw.jpg",
+  "poster": "https://www.allelitewrestling.com/imgproxy/HAfZiFkE4T0YJZ8pfh-NIeyutmAK6KA0MyyUzyhlCm4/rs:fit:3000:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTIvMjQvZWJmNGExYzktZDBiYS00ODMzLThhNTAtNTFiZTYxNDA4NzI3LmpwZw.jpg",
   "venue": "M&S Bank Arena"
  },
  "25": {
-  "name": "AEW Dynamite/Collision: London",
+  "name": "AEW Grand Slam: London",
   "date": "2027-02-10",
   "start_utc": "2027-02-10T17:00:00.000000Z",
   "url": "https://www.allelitewrestling.com/events/25",
-  "poster": "https://www.allelitewrestling.com/imgproxy/yMbLGLqWY4tranG10rLKLygiJ3wDpDZ7UxqRUp76y8w/rs:fit:3000:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTIvMTMvMWMyZWI0NGUtMzU5OS00MzU5LWJlM2EtZTdiNGUwNmNkNjA1LmpwZw.jpg",
+  "poster": "https://www.allelitewrestling.com/imgproxy/8BXQehznt4tfbNC0oX1MNpuJ4mFvKsD4aw9j8rhTfjY/rs:fit:3000:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTIvMjQvNTg0YjM3ZWQtZWMyNS00NTJhLWExMDctNDI0ZDBjMDc2OWJlLmpwZw.jpg",
   "venue": "The O2"
  },
  "26": {
@@ -193,11 +193,17 @@
  },
  "36": {
   "appear": [
+   "Brody King",
+   "Darby Allin",
+   "Ilja Dragunov",
    "Konosuke Takeshita",
+   "Kyle Fletcher",
    "MJF"
   ],
   "matches": [
-   "MJF vs Konosuke Takeshita"
+   "MJF vs Konosuke Takeshita",
+   "Darby Allin vs Kyle Fletcher",
+   "Ilja Dragunov vs Brody King"
   ],
   "name": "AEW Dynamite: New Year's Smash",
   "date": "2027-01-01",
