@@ -11,17 +11,6 @@
   "tickets": "https://www.ticketmaster.com/event/0A006581EABE8A68"
  },
  {
-  "name": "AEW Dynamite/Collision: Holiday Bash",
-  "date": "2026-12-23",
-  "start_utc": "2026-12-24T01:30:00.000000Z",
-  "time": "7:30pm CT",
-  "venue": "Wintrust Arena",
-  "city": "Chicago, IL",
-  "url": "https://www.allelitewrestling.com/events/26",
-  "poster": "https://www.allelitewrestling.com/imgproxy/v_nYPsYKYOE5HMDVPFXCeAQr6h4mw-f9bjfYbP6awPA/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTAvMTkvMGNkNzdkYzUtZTFiYS00ODgzLTg0YWItN2VmMDI4OTg5MzcxLmpwZw.jpg",
-  "tickets": "https://www.ticketmaster.com/event/07006541BE425E92"
- },
- {
   "name": "AEW Dynamite: New Year's Smash",
   "date": "2027-01-01",
   "start_utc": "2027-01-01T20:30:00.000000Z",
@@ -51,7 +40,7 @@
   "venue": "H-E-B Center",
   "city": "Cedar Park, TX",
   "url": "https://www.allelitewrestling.com/events/39",
-  "poster": null,
+  "poster": "https://www.allelitewrestling.com/imgproxy/jhQ-VjfrjYC0lYsm6K1sC_uhVVlpaSnY-NatBNSV0-c/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTEvMTYvZDc0NGNjNTUtMjJlMS00YTdiLTgzMzEtY2RiYmY3ZDNlOTI3LmpwZw.jpg",
   "tickets": "https://www.ticketmaster.com/event/3A006563991C5413"
  },
  {
@@ -139,6 +128,17 @@
   "venue": "M&S Bank Arena",
   "city": "Liverpool",
   "url": "https://www.allelitewrestling.com/events/24",
+  "poster": null,
+  "tickets": "https://www.livenation.co.uk/all-elite-wrestling-tickets-adp1416841"
+ },
+ {
+  "name": "AEW Dynamite/Collision: London",
+  "date": "2027-02-10",
+  "start_utc": "2027-02-10T17:00:00.000000Z",
+  "time": "5:00pm GMT",
+  "venue": "The O2",
+  "city": "London",
+  "url": "https://www.allelitewrestling.com/events/25",
   "poster": null,
   "tickets": "https://www.livenation.co.uk/all-elite-wrestling-tickets-adp1416841"
  }
