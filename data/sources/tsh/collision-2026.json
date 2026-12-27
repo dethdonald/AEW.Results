@@ -1,6 +1,6 @@
 {
 "url": "https://www.thesmackdownhotel.com/events-results/aew/aew-collision-2026",
-"fetched": "2026-12-26T20:13:19+00:00",
+"fetched": "2026-12-27T20:48:42+00:00",
 "shows": [
 {
 "date": "2026-01-03",
@@ -1639,6 +1639,108 @@
 [
 "AEW National Championship",
 "Ilja Dragunov (c) defeat Josh Alexander to retain the title"
+]
+]
+},
+{
+"date": "2026-12-16",
+"show": "Collision",
+"name": "",
+"matches": [
+[
+"",
+"The Dangerous New Level (Swerve Strickland, Kofi & Austin Creed) & Ilja Dragunov defeat The Don Callis Family (Mark Davis, Jake Doyle, Brian Cage & El Clon)"
+],
+[
+"Continental Classic - Gold League",
+"Mike Bailey [7] vs. Kevin Knight [7] ends in a No Contest via Time limit"
+],
+[
+"Continental Classic - Blue League",
+"Jay White [9] defeats Bandido [7]"
+],
+[
+"",
+"Marina Shafir & Starlight Kid defeat Sisters of Sin (Julia Hart & Skye Blue)"
+]
+]
+},
+{
+"date": "2026-12-26",
+"show": "Collision",
+"name": "Holiday Bash",
+"matches": [
+[
+"",
+"The Dogs (David Finlay & Clark Connors) defeat The Conglomeration (Kyle O'Reilly & Roderick Strong)"
+],
+[
+"",
+"Marina Shafir defeats Laynie Luck"
+],
+[
+"",
+"Kevin Knight defeats Darius Martin"
+],
+[
+"",
+"Shane Taylor Promotions (Shane Taylor, Shawn Dean, Carlie Bravo & Trish Adora) defeat Victor Iniestra, CJ Martin, David A. & Lili Ruiz"
+],
+[
+"",
+"The Rascalz (Dezmond Xavier & Myron Reed) defeat The Swirl (Blake Christian & Lee Johnson)"
+],
+[
+"",
+"Divine Dominion (Megan Bayne & Lena Kross) defeat Queen Aminata & Thunder Rosa"
+],
+[
+"Trios Match",
+"The Death Riders (Jon Moxley, Claudio Castagnoli & Wheeler Yuta) defeat The Cut (Ace Austin, Austin & Colten Gunn)"
+],
+[
+"",
+"Comment"
+],
+[
+"",
+"Login This site Facebook Google Twitter"
+],
+[
+"",
+"This site"
+],
+[
+"",
+"Facebook"
+],
+[
+"",
+"Google"
+],
+[
+"",
+"Twitter"
+],
+[
+"",
+"Newest Best Popular Newest Oldest"
+],
+[
+"",
+"Best"
+],
+[
+"",
+"Popular"
+],
+[
+"",
+"Newest"
+],
+[
+"",
+"Oldest"
 ]
 ]
 }

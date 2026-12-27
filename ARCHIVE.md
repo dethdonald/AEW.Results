@@ -1,6 +1,6 @@
 # Elite Archive — what's saved
 
-*This page rebuilds itself every time the data updates. Last rebuilt **Dec 27, 2026 6:18 AM EST** · results data from **Dec 27, 2026 6:18 AM EST**.*
+*This page rebuilds itself every time the data updates. Last rebuilt **Dec 27, 2026 3:49 PM EST** · results data from **Dec 27, 2026 3:49 PM EST**.*
 
 **Open the app:** https://dethdonald.github.io/AEW.Results/
 
@@ -18,9 +18,9 @@
 | · Special | 6 |
 | · Pre-show | 55 |
 | · Other | 12 |
-| Matches saved | **4,565** |
+| Matches saved | **4,566** |
 | · with a winner | 4,526 (7 of them auto-read from recaps) |
-| · draws / no contests | 37 |
+| · draws / no contests | 38 |
 | · result not recorded | 2 |
 | Wrestlers with a record | 952 |
 | Title histories | 11 titles, 164 reigns |
@@ -93,7 +93,7 @@
 
 </details>
 
-<details><summary><b>Dec 16, 2026 — AEW Dynamite & Collision</b> · OG&E Coliseum (8 matches)</summary>
+<details><summary><b>Dec 16, 2026 — AEW Dynamite & Collision</b> · OG&E Coliseum (9 matches)</summary>
 
 - Jon Moxley def. Nick Wayne
 - Konosuke Takeshita def. Ricochet
@@ -101,6 +101,7 @@
 - **AEW TBS Championship:** Queen Aminata (c) def. Thunder Rosa
 - Adam Page def. Brody King
 - The Dangerous New Level, Austin Creed, Kofi & Ilja Dragunov def. Mark Davis, Jake Doyle, Brian Cage & El Clon
+- Mike Bailey vs. Kevin Knight — draw (No Contest via Time limit)
 - Jay White def. Bandido
 - Marina Shafir & Starlight Kid def. Sisters of Sin (Julia Hart & Skye Blue)
 
@@ -443,7 +444,7 @@ Matches where the recap never clearly says who won. These can be set in moderato
 
 ## Change log
 
-Automatic data updates: **41** in the last 7 days (latest Dec 26, 2026 8:43 PM EST).
+Automatic data updates: **33** in the last 7 days (latest Dec 27, 2026 6:18 AM EST).
 
 | Date | Change |
 |---|---|
