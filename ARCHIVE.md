@@ -1,6 +1,6 @@
 # Elite Archive — what's saved
 
-*This page rebuilds itself every time the data updates. Last rebuilt **Dec 26, 2026 8:43 PM EST** · results data from **Dec 26, 2026 8:43 PM EST**.*
+*This page rebuilds itself every time the data updates. Last rebuilt **Dec 27, 2026 6:18 AM EST** · results data from **Dec 27, 2026 6:18 AM EST**.*
 
 **Open the app:** https://dethdonald.github.io/AEW.Results/
 
@@ -10,19 +10,19 @@
 
 | | |
 |---|---|
-| Shows saved | **837** (May 25, 2019 – Dec 23, 2026) |
+| Shows saved | **838** (May 25, 2019 – Dec 26, 2026) |
 | · PPV | 55 |
 | · Dynamite | 374 |
-| · Collision | 167 |
+| · Collision | 168 |
 | · Rampage | 168 |
 | · Special | 6 |
 | · Pre-show | 55 |
 | · Other | 12 |
-| Matches saved | **4,558** |
-| · with a winner | 4,519 (7 of them auto-read from recaps) |
+| Matches saved | **4,565** |
+| · with a winner | 4,526 (7 of them auto-read from recaps) |
 | · draws / no contests | 37 |
 | · result not recorded | 2 |
-| Wrestlers with a record | 948 |
+| Wrestlers with a record | 952 |
 | Title histories | 11 titles, 164 reigns |
 | Shows entered by hand | 1 (`data/manual_events.json`) |
 | Results set in moderator mode | 1 |
@@ -56,6 +56,18 @@
 - **Jan 16, 2027** — AEW Collision: Arlington · Arlington Expo Center, Arlington, TX · 6:30pm CT
 
 ## Latest results
+
+<details><summary><b>Dec 26, 2026 — AEW Collision: Holiday Bash</b> (7 matches)</summary>
+
+- Clark Connors & David Finlay def. The Conglomeration (Kyle O'Reilly & Roderick Strong)
+- Marina Shafir def. Layne Luck
+- Kevin Knight def. Darius Martin
+- Shane Taylor Promotions (Shane Taylor, Shawn Dean, Carlie Bravo & Trish Adora) def. Victor Iniestra, CJ Martin, David A & Lili Ruiz
+- The Rascalz (Myron Reed & Dezmond Xavier) def. The Swirl (Lee Johnson & Blake Christian)
+- Divine Dominion (Lena Kross & Megan Bayne) def. Queen Aminata & Thunder Rosa
+- Death Riders (Jon Moxley, Claudio Castagnoli & Wheeler Yuta) def. The Cut (Austin Gunn, Colten Gunn & Ace Austin)
+
+</details>
 
 <details><summary><b>Dec 23, 2026 — AEW Dynamite: Holiday Bash</b> (5 matches)</summary>
 
@@ -119,33 +131,22 @@
 
 </details>
 
-<details><summary><b>Dec 5, 2026 — AEW Collision</b> · Boeing Center at Tech Port (6 matches)</summary>
-
-- Jon Moxley def. Mike Bailey
-- Ricochet def. Bandido
-- **AEW Women’s World Championship Match:** Mercedes Moné (c) def. AZM
-- Athena & Billie Starkz def. Charity King & Danni Bee
-- Persephone def. Maya World
-- Nick Wayne def. Kevin Knight
-
-</details>
-
 ## Most wins
 
 Counts only results that are known (auto-read ones included).
 
 | # | All-time | W–L–D | 2026 | Wins |
 |---|---|---|---|---|
-| 1 | Jon Moxley | 224–58–4 | Jon Moxley | 53 |
-| 2 | Orange Cassidy | 173–85–3 | Kevin Knight | 31 |
+| 1 | Jon Moxley | 225–58–4 | Jon Moxley | 54 |
+| 2 | Orange Cassidy | 173–85–3 | Kevin Knight | 32 |
 | 3 | Darby Allin | 140–57–3 | Darby Allin | 31 |
 | 4 | Nick Jackson | 136–75–0 | Andrade El Idolo | 31 |
-| 5 | Matt Jackson | 135–71–0 | Megan Bayne | 29 |
+| 5 | Matt Jackson | 135–71–0 | Megan Bayne | 30 |
 | 6 | Adam Page | 125–52–2 | Orange Cassidy | 29 |
-| 7 | Claudio Castagnoli | 115–62–6 | Matt Jackson | 28 |
+| 7 | Claudio Castagnoli | 116–62–6 | Matt Jackson | 28 |
 | 8 | Dax Harwood | 108–67–7 | Nick Jackson | 28 |
 | 9 | Cash Wheeler | 106–52–5 | Will Ospreay | 27 |
-| 10 | Chris Jericho | 101–55–1 | Kyle Fletcher | 24 |
+| 10 | Chris Jericho | 101–55–1 | Lena Kross | 25 |
 
 ## Title histories
 
@@ -414,7 +415,7 @@ Matches where the recap never clearly says who won. These can be set in moderato
 | 2023 | 150 | 0 |
 | 2024 | 165 | 1 |
 | 2025 | 121 | 1 |
-| 2026 | 118 | 0 |
+| 2026 | 119 | 0 |
 
 ## Where the data comes from
 
@@ -442,7 +443,7 @@ Matches where the recap never clearly says who won. These can be set in moderato
 
 ## Change log
 
-Automatic data updates: **66** in the last 7 days (latest Dec 26, 2026 3:14 PM EST).
+Automatic data updates: **41** in the last 7 days (latest Dec 26, 2026 8:43 PM EST).
 
 | Date | Change |
 |---|---|
