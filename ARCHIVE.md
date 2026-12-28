@@ -1,6 +1,6 @@
 # Elite Archive — what's saved
 
-*This page rebuilds itself every time the data updates. Last rebuilt **Dec 27, 2026 9:15 PM EST** · results data from **Dec 27, 2026 9:15 PM EST**.*
+*This page rebuilds itself every time the data updates. Last rebuilt **Dec 28, 2026 8:28 AM EST** · results data from **Dec 28, 2026 8:27 AM EST**.*
 
 **Open the app:** https://dethdonald.github.io/AEW.Results/
 
@@ -22,7 +22,7 @@
 | · with a winner | 4,526 (7 of them auto-read from recaps) |
 | · draws / no contests | 38 |
 | · result not recorded | 2 |
-| Wrestlers with a record | 953 |
+| Wrestlers with a record | 952 |
 | Title histories | 11 titles, 164 reigns |
 | Shows entered by hand | 1 (`data/manual_events.json`) |
 | Results set in moderator mode | 1 |
@@ -49,6 +49,9 @@
   - Konosuke Takeshita vs. MJF (c)
   - Darby Allin vs. Kyle Fletcher
   - Ilja Dragunov vs. Brody King
+  - queen-aminiata vs. Megan Bayne
+  - *Appearance:* Mercedes Moné to appear
+  - *Also advertised:* Queen Aminata
 - **Jan 2, 2027** — AEW Collision: New Year's Smash · Gateway Arena, Atlanta, GA · 7:30pm ET
 - **Jan 6, 2027** — AEW Dynamite: Cedar Park · H-E-B Center, Cedar Park, TX · 6:30pm CT
 - **Jan 9, 2027** — AEW Collision: Arlington · Arlington Expo Center, Arlington, TX · 6:30pm CT
@@ -444,7 +447,7 @@ Matches where the recap never clearly says who won. These can be set in moderato
 
 ## Change log
 
-Automatic data updates: **31** in the last 7 days (latest Dec 27, 2026 3:49 PM EST).
+Automatic data updates: **31** in the last 7 days (latest Dec 27, 2026 9:15 PM EST).
 
 | Date | Change |
 |---|---|
