@@ -472,5 +472,13 @@
   "url": "https://www.allelitewrestling.com/events/124",
   "poster": "https://www.allelitewrestling.com/imgproxy/dtIzhHaU6QZY7QjRFUCEk_1N0aSHpw2Isrj-3BnTmk4/rs:fit:3000:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTIvMjEvYmJiMzk4YjYtYzFiMC00OWFmLTg1ZjYtMzc4ODUyMDYzZmViLmpwZw.jpg",
   "venue": null
+ },
+ "125": {
+  "name": "AEW x Cascade Skating",
+  "date": "2027-01-01",
+  "start_utc": "2027-01-02T00:00:00.000000Z",
+  "url": "https://www.allelitewrestling.com/events/125",
+  "poster": "https://www.allelitewrestling.com/imgproxy/zxO3ye7Y1-k8V6UZ0U91XDNfj2xI4tYXJOPoppPlTlA/rs:fit:3000:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTIvMzAvNzgwMGM1YTktN2E2OS00OGZiLTg0ZTItNDE2ZGM3MjVlOWU0LmpwZw.jpg",
+  "venue": "Cascade Skating"
  }
 }

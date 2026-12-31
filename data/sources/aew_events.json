@@ -22,6 +22,17 @@
   "tickets": "https://www.ticketmaster.com/artist/2661174?venueId=115858"
  },
  {
+  "name": "AEW x Cascade Skating",
+  "date": "2027-01-01",
+  "start_utc": "2027-01-02T00:00:00.000000Z",
+  "time": "7:00pm ET",
+  "venue": "Cascade Skating",
+  "city": "Atlanta, GA",
+  "url": "https://www.allelitewrestling.com/events/125",
+  "poster": "https://www.allelitewrestling.com/imgproxy/CqGUScM-h6IkXInwSToPZpUtrSFkeeH5g00OYnBZCKw/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTIvMzAvNzgwMGM1YTktN2E2OS00OGZiLTg0ZTItNDE2ZGM3MjVlOWU0LmpwZw.jpg",
+  "tickets": "https://eventflow.eztransition.com/event/0bd80bae-33c9-425e-9c8b-bd76de9eef79"
+ },
+ {
   "name": "AEW Collision: New Year's Smash",
   "date": "2027-01-02",
   "start_utc": "2027-01-03T00:30:00.000000Z",
@@ -40,7 +51,7 @@
   "venue": "H-E-B Center",
   "city": "Cedar Park, TX",
   "url": "https://www.allelitewrestling.com/events/39",
-  "poster": "https://www.allelitewrestling.com/imgproxy/jhQ-VjfrjYC0lYsm6K1sC_uhVVlpaSnY-NatBNSV0-c/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTEvMTYvZDc0NGNjNTUtMjJlMS00YTdiLTgzMzEtY2RiYmY3ZDNlOTI3LmpwZw.jpg",
+  "poster": null,
   "tickets": "https://www.ticketmaster.com/event/3A006563991C5413"
  },
  {
@@ -128,17 +139,6 @@
   "venue": "M&S Bank Arena",
   "city": "Liverpool",
   "url": "https://www.allelitewrestling.com/events/24",
-  "poster": null,
-  "tickets": "https://www.livenation.co.uk/all-elite-wrestling-tickets-adp1416841"
- },
- {
-  "name": "AEW Grand Slam: London",
-  "date": "2027-02-10",
-  "start_utc": "2027-02-10T17:00:00.000000Z",
-  "time": "5:00pm GMT",
-  "venue": "The O2",
-  "city": "London",
-  "url": "https://www.allelitewrestling.com/events/25",
   "poster": null,
   "tickets": "https://www.livenation.co.uk/all-elite-wrestling-tickets-adp1416841"
  }

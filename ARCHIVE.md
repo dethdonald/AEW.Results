@@ -1,6 +1,6 @@
 # Elite Archive — what's saved
 
-*This page rebuilds itself every time the data updates. Last rebuilt **Dec 31, 2026 7:32 AM EST** · results data from **Dec 31, 2026 7:32 AM EST**.*
+*This page rebuilds itself every time the data updates. Last rebuilt **Dec 31, 2026 5:00 PM EST** · results data from **Dec 31, 2026 4:59 PM EST**.*
 
 **Open the app:** https://dethdonald.github.io/AEW.Results/
 
@@ -52,11 +52,16 @@
   - Queen Aminata (c) vs. Megan Bayne
   - queen-aminiata vs. Megan Bayne
   - *Promo:* We’ll Hear From AEW Women’s World Champion Mercedes Moné
+- **Jan 1, 2027** — AEW x Cascade Skating · Cascade Skating, Atlanta, GA · 7:00pm ET
+  - Konosuke Takeshita vs. MJF (c)
+  - Darby Allin (c) vs. Kyle Fletcher
+  - Ilja Dragunov (c) vs. Brody King
+  - Queen Aminata (c) vs. Megan Bayne
+  - *Promo:* We’ll Hear From AEW Women’s World Champion Mercedes Moné
 - **Jan 2, 2027** — AEW Collision: New Year's Smash · Gateway Arena, Atlanta, GA · 7:30pm ET
 - **Jan 6, 2027** — AEW Dynamite: Cedar Park · H-E-B Center, Cedar Park, TX · 6:30pm CT
 - **Jan 9, 2027** — AEW Collision: Arlington · Arlington Expo Center, Arlington, TX · 6:30pm CT
 - **Jan 13, 2027** — AEW Dynamite: Hidalgo · Payne Arena, Hidalgo, TX · 6:30pm CT
-- **Jan 16, 2027** — AEW Collision: Arlington · Arlington Expo Center, Arlington, TX · 6:30pm CT
 
 ## Latest results
 
@@ -447,7 +452,7 @@ Matches where the recap never clearly says who won. These can be set in moderato
 
 ## Change log
 
-Automatic data updates: **19** in the last 7 days (latest Dec 30, 2026 9:52 PM EST).
+Automatic data updates: **19** in the last 7 days (latest Dec 31, 2026 7:32 AM EST).
 
 | Date | Change |
 |---|---|
