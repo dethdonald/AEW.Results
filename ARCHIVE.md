@@ -1,6 +1,6 @@
 # Elite Archive — what's saved
 
-*This page rebuilds itself every time the data updates. Last rebuilt **Jan 1, 2027 7:59 AM EST** · results data from **Jan 1, 2027 7:59 AM EST**.*
+*This page rebuilds itself every time the data updates. Last rebuilt **Jan 1, 2027 5:23 PM EST** · results data from **Jan 1, 2027 5:22 PM EST**.*
 
 **Open the app:** https://dethdonald.github.io/AEW.Results/
 
@@ -10,16 +10,16 @@
 
 | | |
 |---|---|
-| Shows saved | **838** (May 25, 2019 – Dec 26, 2026) |
+| Shows saved | **839** (May 25, 2019 – Dec 31, 2026) |
 | · PPV | 55 |
 | · Dynamite | 374 |
 | · Collision | 168 |
 | · Rampage | 168 |
-| · Special | 6 |
+| · Special | 7 |
 | · Pre-show | 55 |
 | · Other | 12 |
-| Matches saved | **4,566** |
-| · with a winner | 4,526 (7 of them auto-read from recaps) |
+| Matches saved | **4,567** |
+| · with a winner | 4,527 (7 of them auto-read from recaps) |
 | · draws / no contests | 38 |
 | · result not recorded | 2 |
 | Wrestlers with a record | 952 |
@@ -45,25 +45,25 @@
 
 ## Coming up
 
-- **Jan 1, 2027** — AEW Dynamite: New Year's Smash · Gateway Arena, Atlanta, GA · 3:45pm ET
-  - Konosuke Takeshita vs. MJF (c)
-  - Darby Allin (c) vs. Kyle Fletcher
-  - Ilja Dragunov (c) vs. Brody King
-  - Queen Aminata (c) vs. Megan Bayne
-  - queen-aminiata vs. Megan Bayne
-  - *Promo:* We’ll Hear From AEW Women’s World Champion Mercedes Moné
 - **Jan 1, 2027** — AEW x Cascade Skating · Cascade Skating, Atlanta, GA · 7:00pm ET
   - Konosuke Takeshita vs. MJF (c)
   - Darby Allin (c) vs. Kyle Fletcher
   - Ilja Dragunov (c) vs. Brody King
   - Queen Aminata (c) vs. Megan Bayne
-  - *Promo:* We’ll Hear From AEW Women’s World Champion Mercedes Moné
+  - *Promo:* We'll Hear From AEW Women's World Champion Mercedes Moné
 - **Jan 2, 2027** — AEW Collision: New Year's Smash · Gateway Arena, Atlanta, GA · 7:30pm ET
 - **Jan 6, 2027** — AEW Dynamite: Cedar Park · H-E-B Center, Cedar Park, TX · 6:30pm CT
 - **Jan 9, 2027** — AEW Collision: Arlington · Arlington Expo Center, Arlington, TX · 6:30pm CT
 - **Jan 13, 2027** — AEW Dynamite: Hidalgo · Payne Arena, Hidalgo, TX · 6:30pm CT
+- **Jan 16, 2027** — AEW Collision: Arlington · Arlington Expo Center, Arlington, TX · 6:30pm CT
 
 ## Latest results
+
+<details><summary><b>Dec 31, 2026 — AEW Presents The Onion Holiday Bash: Halftime Havoc</b> · Snapdragon Stadium (1 matches)</summary>
+
+- Death Riders & The Conglomeration def. Shane Taylor & The Cut
+
+</details>
 
 <details><summary><b>Dec 26, 2026 — AEW Collision: Holiday Bash</b> (7 matches)</summary>
 
@@ -125,18 +125,6 @@
 - **AEW Women's World Tag Team Championship:** Wrathlander (Kris Statlander & Harley Cameron) (c) def. Billie Starkz & Athena
 - United Empire (Andrade El Idolo & Mike Bailey) def. Los Hermanos Calavera (Calavera Jr. I & II)
 - **AEW National Championship:** Ilja Dragunov (c) def. Josh Alexander
-
-</details>
-
-<details><summary><b>Dec 9, 2026 — AEW Dynamite: Winter Is Coming</b> · Arena Monterrey (7 matches)</summary>
-
-- The Cut (David Finlay, Clark Connors, Austin Gunn & Colten Gunn) & Mercedes Moné def. The Death Riders (Jon Moxley, Claudio Castagnoli, Gabe Kidd, Wheeler Yuta & Marina Shafir)
-- Konosuke Takeshita def. Jay White
-- Andrade El Idolo def. Rocky Romero
-- Bandido def. Brody King
-- Kevin Knight def. Orange Cassidy
-- **Non-Title Match:** Persephone def. Robbie X
-- Adam Page def. Ricochet
 
 </details>
 
@@ -424,7 +412,7 @@ Matches where the recap never clearly says who won. These can be set in moderato
 | 2023 | 150 | 0 |
 | 2024 | 165 | 1 |
 | 2025 | 121 | 1 |
-| 2026 | 119 | 0 |
+| 2026 | 120 | 0 |
 
 ## Where the data comes from
 
@@ -452,7 +440,7 @@ Matches where the recap never clearly says who won. These can be set in moderato
 
 ## Change log
 
-Automatic data updates: **19** in the last 7 days (latest Dec 31, 2026 9:55 PM EST).
+Automatic data updates: **19** in the last 7 days (latest Jan 1, 2027 7:59 AM EST).
 
 | Date | Change |
 |---|---|
