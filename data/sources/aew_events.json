@@ -11,17 +11,6 @@
   "tickets": "https://www.ticketmaster.com/event/0A006581EABE8A68"
  },
  {
-  "name": "AEW x Cascade Skating",
-  "date": "2027-01-01",
-  "start_utc": "2027-01-02T00:00:00.000000Z",
-  "time": "7:00pm ET",
-  "venue": "Cascade Skating",
-  "city": "Atlanta, GA",
-  "url": "https://www.allelitewrestling.com/events/125",
-  "poster": "https://www.allelitewrestling.com/imgproxy/CqGUScM-h6IkXInwSToPZpUtrSFkeeH5g00OYnBZCKw/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTIvMzAvNzgwMGM1YTktN2E2OS00OGZiLTg0ZTItNDE2ZGM3MjVlOWU0LmpwZw.jpg",
-  "tickets": "https://eventflow.eztransition.com/event/0bd80bae-33c9-425e-9c8b-bd76de9eef79"
- },
- {
   "name": "AEW Collision: New Year's Smash",
   "date": "2027-01-02",
   "start_utc": "2027-01-03T00:30:00.000000Z",
@@ -51,7 +40,7 @@
   "venue": "Arlington Expo Center",
   "city": "Arlington, TX",
   "url": "https://www.allelitewrestling.com/events/40",
-  "poster": null,
+  "poster": "https://www.allelitewrestling.com/imgproxy/Bzq5JXlGSvo6YjmmuOR6nceTl3O66XgZGzeSH_Wd-Xc/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTEvMTYvMjY1NDA5OTQtMTVmMy00Y2MwLTg4NzYtNWEyMDNjNTI1NzkyLmpwZw.jpg",
   "tickets": "https://www.etix.com/ticket/v/34362/arlington-esports-stadiumperformance_id=72871278&country=US&language=en"
  },
  {
@@ -141,5 +130,16 @@
   "url": "https://www.allelitewrestling.com/events/25",
   "poster": null,
   "tickets": "https://www.livenation.co.uk/all-elite-wrestling-tickets-adp1416841"
+ },
+ {
+  "name": "AEW Dynamite : Milwaukee",
+  "date": "2027-02-17",
+  "start_utc": "2027-02-18T00:30:00.000000Z",
+  "time": "6:30pm CT",
+  "venue": "UW-Milwaukee Panther Arena",
+  "city": "Milwaukee, WI",
+  "url": "https://www.allelitewrestling.com/events/113",
+  "poster": null,
+  "tickets": "https://www.ticketmaster.com/event/07006587DD925A3B"
  }
 ]

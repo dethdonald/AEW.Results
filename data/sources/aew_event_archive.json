@@ -86,6 +86,13 @@
   "venue": "Resch Center"
  },
  "24": {
+  "appear": [
+   "Andrade El Idolo",
+   "MJF"
+  ],
+  "matches": [
+   "MJF vs Andrade El Idolo"
+  ],
   "name": "AEW Dynasty",
   "date": "2027-02-07",
   "start_utc": "2027-02-07T17:00:00.000000Z",
@@ -218,6 +225,20 @@
   "venue": "Gateway Arena"
  },
  "37": {
+  "appear": [
+   "Austin Creed",
+   "Bishop Kaun",
+   "Cash Wheeler",
+   "Dax Harwood",
+   "Kevin Knight",
+   "Mustafa Ali",
+   "Ricochet",
+   "Toa Liona"
+  ],
+  "matches": [
+   "TGE vs Demand",
+   "Kevin Knight vs Austin Creed"
+  ],
   "name": "AEW Collision: New Year's Smash",
   "date": "2027-01-02",
   "start_utc": "2027-01-03T00:30:00.000000Z",
@@ -234,6 +255,13 @@
   "venue": "OG&E Coliseum"
  },
  "39": {
+  "appear": [
+   "Marina Shafir",
+   "Mercedes Moné"
+  ],
+  "matches": [
+   "Mercedes Mone vs Marina Shafir"
+  ],
   "name": "AEW Dynamite: Cedar Park",
   "date": "2027-01-06",
   "start_utc": "2027-01-07T00:30:00.000000Z",

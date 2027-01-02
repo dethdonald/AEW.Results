@@ -39,7 +39,7 @@
   "name": "Kyle Fletcher",
   "sub": "TNT CHAMPION",
   "url": "https://www.allelitewrestling.com/roster/91",
-  "img": "https://www.allelitewrestling.com/imgproxy/YnWmCiHNp2Ccx2Qp7q2ZaATkcUvgImE_Kh_Iu1kBHtM/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMDkvMTQvYzVjZGVkZjEtYmRiZS00YjZlLWJkZjktMjU2NDM3NGZiZjA0LmpwZw.jpg",
+  "img": "https://www.allelitewrestling.com/imgproxy/U-AMg2x5hQPHh3wGjWjgUstkrNnVszZyKd6uD0FQYJo/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjcvMDEvMDEvYjM3NjNlZDItYTM1Ni00ZTg3LTkwMWItZjgxMWU4MjUwZmFkLmpwZw.jpg",
   "cats": [
    "Men"
   ]
@@ -54,10 +54,10 @@
   ]
  },
  {
-  "name": "Queen Aminata",
+  "name": "Megan Bayne",
   "sub": "TBS CHAMPION",
-  "url": "https://www.allelitewrestling.com/roster/141",
-  "img": "https://www.allelitewrestling.com/imgproxy/j7cgfdg5WCky06I31jib8nIpg_8V11CyearWKTBAlko/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTEvMjUvNGY4MzE1M2ItNjgxOS00OTdhLThjZjctMzliMDNmYWU1ZjA2LmpwZw.jpg",
+  "url": "https://www.allelitewrestling.com/roster/115",
+  "img": "https://www.allelitewrestling.com/imgproxy/QxyMtRJlkNQtKZeeDN44Sd38w8OYjRYiFsQ2HPKlpmw/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMDkvMTQvODRmNjE1NDktOGRjOS00NDQzLTlhZTMtMDE4NDNjZTgxNjQ5LmpwZw.jpg",
   "cats": [
    "Women"
   ]
@@ -1330,15 +1330,6 @@
   ]
  },
  {
-  "name": "Megan Bayne",
-  "sub": null,
-  "url": "https://www.allelitewrestling.com/roster/115",
-  "img": "https://www.allelitewrestling.com/imgproxy/QxyMtRJlkNQtKZeeDN44Sd38w8OYjRYiFsQ2HPKlpmw/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMDkvMTQvODRmNjE1NDktOGRjOS00NDQzLTlhZTMtMDE4NDNjZTgxNjQ5LmpwZw.jpg",
-  "cats": [
-   "Women"
-  ]
- },
- {
   "name": "Michael Nakazawa",
   "sub": null,
   "url": "https://www.allelitewrestling.com/roster/117",
@@ -1597,6 +1588,15 @@
   "img": "https://www.allelitewrestling.com/imgproxy/SkyrdW821LBS7Q7WSxhux1nGtonPR0ddeOX7t3h2Tis/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTEvMjUvZWNiMzI2NDQtMTllYS00ZDFiLTk2NDYtMWI1ZWNmODJmNWY4LmpwZw.jpg",
   "cats": [
    "Men"
+  ]
+ },
+ {
+  "name": "Queen Aminata",
+  "sub": null,
+  "url": "https://www.allelitewrestling.com/roster/141",
+  "img": "https://www.allelitewrestling.com/imgproxy/Ue635RsVAvEYOQPjET95v7MrjYODJxJOKWENo4YnUFI/rs:fit:768:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjcvMDEvMDEvZWZjYWJjOTUtZDUyNS00ZGNkLTkwOTMtNTU2NjRkM2U5YzE5LmpwZw.jpg",
+  "cats": [
+   "Women"
   ]
  },
  {
