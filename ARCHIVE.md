@@ -1,6 +1,6 @@
 # Elite Archive — what's saved
 
-*This page rebuilds itself every time the data updates. Last rebuilt **Jan 1, 2027 7:57 PM EST** · results data from **Jan 1, 2027 7:57 PM EST**.*
+*This page rebuilds itself every time the data updates. Last rebuilt **Jan 1, 2027 9:48 PM EST** · results data from **Jan 1, 2027 9:48 PM EST**.*
 
 **Open the app:** https://dethdonald.github.io/AEW.Results/
 
@@ -10,20 +10,20 @@
 
 | | |
 |---|---|
-| Shows saved | **839** (May 25, 2019 – Dec 31, 2026) |
+| Shows saved | **840** (May 25, 2019 – Jan 1, 2027) |
 | · PPV | 55 |
-| · Dynamite | 374 |
+| · Dynamite | 375 |
 | · Collision | 168 |
 | · Rampage | 168 |
 | · Special | 7 |
 | · Pre-show | 55 |
 | · Other | 12 |
-| Matches saved | **4,567** |
-| · with a winner | 4,527 (7 of them auto-read from recaps) |
+| Matches saved | **4,573** |
+| · with a winner | 4,533 (7 of them auto-read from recaps) |
 | · draws / no contests | 38 |
 | · result not recorded | 2 |
 | Wrestlers with a record | 952 |
-| Title histories | 11 titles, 164 reigns |
+| Title histories | 11 titles, 166 reigns |
 | Shows entered by hand | 1 (`data/manual_events.json`) |
 | Results set in moderator mode | 1 |
 
@@ -33,8 +33,8 @@
 |---|---|---|---|---|
 | AEW World Title | **MJF** | Dec 19, 2026 | 14 | Worlds End |
 | AEW Women's World Title | **Mercedes Moné** | Aug 30, 2026 | 125 | All In |
-| AEW TNT Title | **Darby Allin** | Aug 30, 2026 | 125 | All In |
-| AEW TBS Title | **Queen Aminata** | Oct 28, 2026 | 66 | Fright Night Dynamite |
+| AEW TNT Title | **Kyle Fletcher** | Jan 1, 2027 | 1 | Dynamite: New Year's Smash |
+| AEW TBS Title | **Megan Bayne** | Jan 1, 2027 | 1 | Dynamite: New Year's Smash |
 | AEW International Title | **Kazuchika Okada** | Aug 30, 2026 | 125 | All In |
 | AEW Continental Title | **Jon Moxley** | Dec 27, 2025 | 371 | Worlds End |
 | AEW National Title | **Ilja Dragunov** | Nov 14, 2026 | 49 | Full Gear |
@@ -56,6 +56,17 @@
 - **Jan 20, 2027** — AEW Dynamite: Maximum Carnage · UNO Lakefront Arena, New Orleans, LA · 6:30pm CT
 
 ## Latest results
+
+<details><summary><b>Jan 1, 2027 — AEW Dynamite: New Year's Smash</b> (6 matches)</summary>
+
+- **TNT Championship:** Kyle Fletcher def. Darby Allin
+- **AEW National Championship:** Ilja Dragunov (c) def. Brody King
+- Death Riders & Conglomeration def. Shane Taylor & The Cut
+- **TBS Championship:** Megan Bayne def. Queen Aminata
+- **AEW World Championship:** MJF (c) def. Konosuke Takeshita
+- Death Riders & Conglomeration def. Shane Taylor
+
+</details>
 
 <details><summary><b>Dec 31, 2026 — AEW Presents The Onion Holiday Bash: Halftime Havoc</b> · Snapdragon Stadium (1 matches)</summary>
 
@@ -113,29 +124,16 @@
 
 </details>
 
-<details><summary><b>Dec 12, 2026 — AEW Collision: Winter Is Coming</b> · Arena Monterrey (8 matches)</summary>
-
-- Kazuchika Okada & Mark Davis def. Darby Allin & Steven Borden
-- Thunder Rosa & Queen Aminata def. VertVixen & Candela
-- Matt Jackson, Nick Jackson, Chris Sabin, Alex Shelley & Jack Perry def. Jay Lethal, Blake Christian, Lee Johnson, Rocky Romero & Trent Beretta
-- **ROH World Tag Team Championship:** El Sky Team (Místico & Máscara Dorada) (c) def. The Rascalz (Myron Reed & Dezmond Xavier)
-- **AEW World Trios Championship:** The Dangerous New Level (Swerve Strickland, Austin Creed & Kofi) (c) def. The Beast Mortos, Black Tiger & Rugido
-- **AEW Women's World Tag Team Championship:** Wrathlander (Kris Statlander & Harley Cameron) (c) def. Billie Starkz & Athena
-- United Empire (Andrade El Idolo & Mike Bailey) def. Los Hermanos Calavera (Calavera Jr. I & II)
-- **AEW National Championship:** Ilja Dragunov (c) def. Josh Alexander
-
-</details>
-
 ## Most wins
 
 Counts only results that are known (auto-read ones included).
 
 | # | All-time | W–L–D | 2027 | Wins |
 |---|---|---|---|---|
-| 1 | Jon Moxley | 225–58–4 |  |  |
-| 2 | Orange Cassidy | 173–85–3 |  |  |
-| 3 | Darby Allin | 140–57–3 |  |  |
-| 4 | Nick Jackson | 136–75–0 |  |  |
+| 1 | Jon Moxley | 225–58–4 | Kyle Fletcher | 1 |
+| 2 | Orange Cassidy | 173–85–3 | Ilja Dragunov | 1 |
+| 3 | Darby Allin | 140–58–3 | Megan Bayne | 1 |
+| 4 | Nick Jackson | 136–75–0 | MJF | 1 |
 | 5 | Matt Jackson | 135–71–0 |  |  |
 | 6 | Adam Page | 125–52–2 |  |  |
 | 7 | Claudio Castagnoli | 116–62–6 |  |  |
@@ -204,7 +202,7 @@ Every reign, oldest first. Tap a title to open it.
 
 </details>
 
-<details><summary><b>AEW TNT Title</b> — 37 reigns</summary>
+<details><summary><b>AEW TNT Title</b> — 38 reigns</summary>
 
 | # | Champion | Won | Lost | Days | Event |
 |---|---|---|---|---|---|
@@ -244,11 +242,12 @@ Every reign, oldest first. Tap a title to open it.
 | 31 | Kyle Fletcher | Feb 11, 2026 | Apr 8, 2026 | 56 | Dynamite |
 |  | *Vacant* | Apr 8, 2026 | Apr 12, 2026 | 4 | – |
 | 32 | Kevin Knight | Apr 12, 2026 | Aug 30, 2026 | 140 | Dynasty |
-| 33 | Darby Allin | Aug 30, 2026 | **current** | 125 | All In |
+| 33 | Darby Allin | Aug 30, 2026 | Jan 1, 2027 | 124 | All In |
+| 34 | Kyle Fletcher | Jan 1, 2027 | **current** | 1 | Dynamite: New Year's Smash |
 
 </details>
 
-<details><summary><b>AEW TBS Title</b> — 11 reigns</summary>
+<details><summary><b>AEW TBS Title</b> — 12 reigns</summary>
 
 | # | Champion | Won | Lost | Days | Event |
 |---|---|---|---|---|---|
@@ -262,7 +261,8 @@ Every reign, oldest first. Tap a title to open it.
 | 7 | Hikaru Shida | Jul 1, 2026 | Jul 26, 2026 | 25 | Dynamite |
 | 8 | Maya World | Jul 26, 2026 | Aug 30, 2026 | 35 | Redemption |
 | 9 | Persephone | Aug 30, 2026 | Oct 28, 2026 | 59 | All In |
-| 10 | Queen Aminata | Oct 28, 2026 | **current** | 66 | Fright Night Dynamite |
+| 10 | Queen Aminata | Oct 28, 2026 | Jan 1, 2027 | 65 | Fright Night Dynamite |
+| 11 | Megan Bayne | Jan 1, 2027 | **current** | 1 | Dynamite: New Year's Smash |
 
 </details>
 
@@ -411,6 +411,7 @@ Matches where the recap never clearly says who won. These can be set in moderato
 | 2024 | 165 | 1 |
 | 2025 | 121 | 1 |
 | 2026 | 120 | 0 |
+| 2027 | 1 | 0 |
 
 ## Where the data comes from
 
@@ -438,7 +439,7 @@ Matches where the recap never clearly says who won. These can be set in moderato
 
 ## Change log
 
-Automatic data updates: **19** in the last 7 days (latest Jan 1, 2027 7:59 AM EST).
+Automatic data updates: **20** in the last 7 days (latest Jan 1, 2027 7:57 PM EST).
 
 | Date | Change |
 |---|---|
@@ -482,3 +483,4 @@ Automatic data updates: **19** in the last 7 days (latest Jan 1, 2027 7:59 AM ES
 | Dec 20, 2026 | Moxley: blood red with barbed wire and dripping blood on his title reigns |
 | Dec 20, 2026 | Wrestler colours on title timelines (Fletcher pink, Ospreay green, MJF tan plaid); battle royals for a title shot aren't title matches |
 | Dec 20, 2026 | Title reigns: match results correct wrong champion-list entries; vacated rows count as vacant |
+
